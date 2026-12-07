@@ -34,6 +34,10 @@ header .wrap{display:block}
 .hp{position:relative;display:flex;align-items:center;justify-content:space-between;height:58px;padding:0 7px;border-radius:16px;background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line),0 8px 24px rgba(11,35,80,.07)}
 .hp nav{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
 .ct{flex:none;width:44px;height:44px;border-radius:9px;display:grid;place-items:center;color:#fff;background:var(--navy);transition:background .2s}.ct:hover{background:#163A78}.ct svg{width:20px;height:20px}
+.nb,.mb{display:none}
+.mb{flex:none;width:40px;height:40px;border:0;border-radius:9px;cursor:pointer;place-items:center;align-content:center;gap:4px;background:var(--navy);padding:0}
+.mb i{display:block;width:18px;height:2px;border-radius:2px;background:#fff;transition:transform .3s,opacity .2s}
+.hp.open .mb i:nth-child(1){transform:translateY(6px) rotate(45deg)}.hp.open .mb i:nth-child(2){opacity:0}.hp.open .mb i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 .hp .logo{padding-right:14px}
 .logo{display:flex;align-items:center;gap:11px;font:700 13px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--navy)}
 .logo i{width:44px;height:44px;flex:none;border-radius:9px;display:grid;place-items:center;font:700 12px var(--serif);font-style:normal;letter-spacing:0;color:#fff;background:var(--navy)}
@@ -77,9 +81,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:26p
 .backl svg{width:17px;height:17px}.backl:hover{color:var(--navy)}
 .medal{width:auto;max-width:none}
 .book img{height:auto}
-@media(max-width:820px){.wrap{padding:0 18px}header{padding:8px 0}.hp{height:50px;padding:0 5px;border-radius:14px}.logo i,.ct{width:40px;height:40px}.ct svg{width:18px;height:18px}.hp .logo{padding:0}.hp nav{position:static;transform:none;margin:0 auto;gap:0}nav a{padding:7px 9px;font-size:12.5px}nav:not(.secs) a.on::after{left:9px;right:9px;bottom:1px}.logo span{display:none}.phead{flex-direction:column;align-items:flex-start;padding:36px 0 22px}.phead p{text-align:left}footer .wrap{flex-direction:column}}
+@media(max-width:820px){.wrap{padding:0 18px}header{padding:18px 0 8px}.hp{height:52px;padding:0 6px;border-radius:15px}.logo i{width:40px;height:40px}.hp .logo{padding:0}.ct{display:none}.mb{display:grid}.hp nav{display:none}.hp.open nav{display:flex;flex-direction:column;position:absolute;left:0;right:0;top:calc(100% + 8px);transform:none;margin:0;padding:6px;gap:2px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px var(--line),0 18px 40px rgba(11,35,80,.16)}.hp nav a{padding:13px 14px;border-radius:var(--r);font-size:15px}.hp nav a.on{background:var(--bg)}nav:not(.secs) a.on::after{display:none}.hp nav .nb{display:flex;justify-content:center;margin-top:6px;padding:14px;color:#fff;background:var(--navy)!important;font-weight:700}.hp nav .nb:hover{color:#fff}.logo span{display:none}.phead{flex-direction:column;align-items:flex-start;padding:36px 0 22px}.phead p{text-align:left}footer .wrap{flex-direction:column}}
 @media(min-width:821px) and (max-width:1100px){.wrap{padding:0 36px}}
-@media(max-width:380px){nav a{padding:7px 7px;font-size:12px}nav:not(.secs) a.on::after{left:7px;right:7px}.logo i,.ct{width:36px;height:36px;font-size:11px}}@media(max-width:350px){.wrap{padding:0 12px}nav a{padding:6px 5px;font-size:11.5px}nav:not(.secs) a.on::after{left:5px;right:5px}.logo i,.ct{width:34px;height:34px}}
+@media(max-width:350px){.wrap{padding:0 12px}header{padding-top:12px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 '''
 def mag_html(m,mw=None):
@@ -88,8 +92,8 @@ def mag_html(m,mw=None):
 def clip_html(p,cw=None):
     st=f' style="--cw:{cw}"' if cw else ''
     return f'<div class="clip"{st}><div class="o">{e(p[0])}</div><div class="d">{e(p[1])}</div><hr><div class="h">{e(p[2])}</div></div>'
-NAVHTML=f'<nav><a href="{B}/library/">Books</a><a href="{B}/award-room/">Awards</a><a href="{B}/cover-room/">Magazines</a></nav>'
-SECNAV='<nav class="secs" id="secnav"><a href="#me" class="on">About</a><a href="#books">Books</a><a href="#awards">Awards</a><a href="#magazines">Magazines</a><span class="ind" id="ind"></span></nav>'
+NAVHTML=f'<nav><a href="{B}/library/">Books</a><a href="{B}/award-room/">Awards</a><a href="{B}/cover-room/">Magazines</a><a class="nb" href="{B}/contact/">Contact</a></nav>'
+SECNAV='<nav class="secs" id="secnav"><a href="#me" class="on">About</a><a href="#books">Books</a><a href="#awards">Awards</a><a href="#magazines">Magazines</a><a class="nb" href="/manuel-aragon/contact/">Contact</a><span class="ind" id="ind"></span></nav>'
 SFX_JS=r"""<script>window.SFX=(()=>{let a=null,nb=null;const C=window.AudioContext||window.webkitAudioContext;
 const get=()=>{if(!C)return null;if(!a){a=new C();const n=a.sampleRate*1.2;nb=a.createBuffer(1,n,a.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1}if(a.state!=='running')a.resume();return a};
 ['pointerdown','touchstart','keydown','wheel'].forEach(ev=>addEventListener(ev,get,{passive:true,capture:true}));
@@ -122,8 +126,9 @@ def page(title,desc,body,extra_css='',active=''):
 </head>
 <body>
 <header><div class="wrap"><div class="hp"><a class="logo" href="{B}/"><i>MA</i><span>Manuel R. Aragon</span></a>
-<nav>{na("library","Books")}{na("award-room","Awards")}{na("cover-room","Magazines")}</nav><a class="ct" href="{B}/contact/" aria-label="Contact" title="Contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a></div></div></header>
+<nav>{na("library","Books")}{na("award-room","Awards")}{na("cover-room","Magazines")}<a class="nb" href="{B}/contact/">Contact</a></nav><a class="ct" href="{B}/contact/" aria-label="Contact" title="Contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a><button class="mb" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button></div></div></header>
 {body}
+<script>(()=>{{const h=document.querySelector('.hp'),b=h.querySelector('.mb');const set=o=>{{h.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}};b.onclick=e=>{{e.stopPropagation();set(!h.classList.contains('open'))}};h.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>set(false)));addEventListener('click',e=>{{if(!h.contains(e.target))set(false)}});addEventListener('keydown',e=>{{if(e.key==='Escape')set(false)}})}})()</script>
 <footer><div class="wrap"><span>© 2026 Manuel R. Aragon</span><span>Tax specialist · Author · Entrepreneur</span></div></footer>
 </body>
 </html>
@@ -460,14 +465,15 @@ GW_CSS=r"""
 .awc .gi{display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 10px;border:0;border-radius:var(--r);background:#fff;box-shadow:inset 0 0 0 1px var(--line);font:600 13px/1.25 var(--sans);color:var(--mut);cursor:pointer;transition:color .25s,background .25s,box-shadow .25s}
 .awc .gi:hover{color:var(--navy)}.awc .gi.on{color:#fff;background:var(--navy);box-shadow:0 6px 16px rgba(11,35,80,.18)}
 @media(max-width:820px) and (orientation:portrait){
- .gwx{--gw:min(86vw,calc((100svh - 360px)*.8))}.gw{aspect-ratio:1122/1402}
- .awc{width:min(100%,420px);grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}.awc .gi{padding:7px 10px;font-size:12px}
+ .gwx{--gw:min(calc(100vw - 36px),calc((100svh - 330px)/1.08))}.gw{aspect-ratio:1/1.08}.gw .gwm{object-position:50% 0}
+ .awc{width:min(calc(100vw - 36px),420px);grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}.awc .gi{padding:7px 10px;font-size:12px}
  .gw .gwi:not(.gwm){display:none}.gw .gwm{display:block}
- .gw .slots{--sp:100%;--fwp:54%}.gw .fx{top:20%;--fw:calc(var(--gw)*.54)}
+ .gw .slots{--sp:100%;--fwp:54%}.gw .fx{top:calc(var(--gw)*.25);--fw:calc(var(--gw)*.54)}
  .gw .arr{width:38px;height:38px;margin-top:-19px}.gw .arr.l{left:8px}.gw .arr.r{right:8px}
  .gwx .awg{--fw:min(10vw,6.5svh);grid-template-columns:repeat(8,var(--fw));gap:calc(var(--fw)*.22)}
 }
-@media(max-width:820px) and (orientation:portrait) and (max-height:740px){.gwx{--gw:min(86vw,calc((100svh - 410px)*.8))}.awc{gap:5px;margin-top:10px}.awc .gi{padding:6px 8px;font-size:11.5px}}
+@media(max-width:350px) and (orientation:portrait){.awc{width:calc(100vw - 24px)}}
+@media(max-width:820px) and (orientation:portrait) and (max-height:740px){.gwx{--gw:min(calc(100vw - 36px),calc((100svh - 380px)/1.08))}.awc{gap:5px;margin-top:10px}.awc .gi{padding:6px 8px;font-size:11.5px}}
 @media(max-height:500px){.gwx{--gw:min(92vw,calc((100svh - 150px)*1.778))}.gwx .awc{display:none}.gwx .rcap{margin-top:6px}}
 """
 WSL_CSS=r"""
@@ -676,7 +682,7 @@ header{position:fixed;left:0;right:0;background:transparent;border:0;-webkit-bac
 .secs .ind{position:absolute;z-index:0;bottom:6px;height:2px;left:0;width:0;border-radius:2px;background:var(--navy);transition:transform .5s cubic-bezier(.6,0,.2,1),width .5s cubic-bezier(.6,0,.2,1)}
 @media(min-width:821px) and (max-width:1100px){.halo.seat .chip.c2,.halo.seat .chip.c3{right:-6%!important}.halo.seat .chip.c1{left:-12%!important}.g{gap:36px}.halo{height:auto;width:min(100%,66svh)}.chip.c1{left:-4%}.chip.c2,.chip.c3{right:-2%}}
 @media(max-width:820px){
- .scr{padding:62px 0 44px}
+ .scr{padding:78px 0 44px}
  .g,.hero .g{grid-template-columns:1fr;gap:18px;text-align:center}
  .panel{height:42svh;order:-1;border-radius:var(--R)}
  .fan.books .book{--bw:min(27vw,calc(42svh*.36))}.fan.mags .mag{--mw:calc(42svh*.37)}.fan.clips .clip{--cw:min(64vw,calc(42svh*.6))}
@@ -686,8 +692,8 @@ header{position:fixed;left:0;right:0;background:transparent;border:0;-webkit-bac
  .hero h1{font-size:44px}.hero .role{font-size:14.5px;margin:12px auto 0}.stats{justify-content:center;gap:26px;margin-top:18px}.stats b{font-size:26px}
  .marq{display:none}
  .hint{right:auto;left:50%;transform:translateX(-50%);bottom:12px}
-.secs{gap:0;padding:0} .hp nav.secs{position:relative;left:auto;top:auto}.secs a{padding:7px 9px;font-size:12.5px}.secs .ind{bottom:4px}}
-@media(max-width:380px){.secs a{padding:7px 7px;font-size:12px}}@media(max-width:350px){.secs{padding:0}.secs a{padding:6px 5px;font-size:11.5px}}
+.secs .ind{display:none}}
+
 @media(max-width:820px) and (max-height:700px){.panel{height:34svh}.halo{height:min(37svh,80vw)}.fan.books .book{--bw:min(27vw,calc(34svh*.36))}.fan.mags .mag{--mw:calc(34svh*.37)}.fan.clips .clip{--cw:min(64vw,calc(34svh*.6))}.hero h1{font-size:36px}.hero .role{font-size:13.5px;margin-top:8px}.ttl{font-size:24px}.stats{margin-top:12px;gap:22px}.stats b{font-size:22px}.stats span{font-size:12px;margin-top:3px}.hint{display:none}}
 @media(max-height:560px) and (orientation:landscape){.scr{overflow-y:auto;align-items:flex-start;padding:70px 0 30px;touch-action:pan-y}.g,.hero .g{grid-template-columns:1fr 1fr;gap:28px;text-align:left}.panel,.halo{height:70svh;order:0}.acts,.stats{justify-content:flex-start}.hint,.marq{display:none}
  .fan.books .book{--bw:calc(70svh*.3)}.fan.mags .mag{--mw:calc(70svh*.37)}.fan.clips .clip{--cw:calc(70svh*.6)}.hero h1{font-size:40px}}
@@ -738,7 +744,7 @@ LIBHOME=r"""
 @media(max-width:820px){.lhead{margin-bottom:2svh}.libscr .ttl{font-size:28px}}
 """
 HOME_JS=r"""<style>html,body{overscroll-behavior:none}</style><script>
-const track=document.getElementById('track'),secs=[...track.children],dl=[...document.querySelectorAll('#dots a')],sn=[...document.querySelectorAll('#secnav a')],ind=document.getElementById('ind');
+const track=document.getElementById('track'),secs=[...track.children],dl=[...document.querySelectorAll('#dots a')],sn=[...document.querySelectorAll('#secnav a:not(.nb)')],ind=document.getElementById('ind');
 function mark(i){sn.forEach((a,k)=>a.classList.toggle('on',k===i));const a=sn[i];if(a){const pd=parseFloat(getComputedStyle(a).paddingLeft)||0;ind.style.width=(a.offsetWidth-2*pd)+'px';ind.style.transform=`translateX(${a.offsetLeft+pd}px)`}}
 sn.forEach((a,k)=>a.onclick=e=>{e.preventDefault();go(k)});addEventListener('resize',()=>mark(cur));let cur=0,lock=0,wl=0,armed=true,acc=0,la=0;
 function go(i){i=Math.max(0,Math.min(secs.length-1,i));if(i===cur)return;secs[cur].classList.remove('on');cur=i;secs[i].classList.add('on');dl.forEach((d,k)=>d.classList.toggle('on',k===i));mark(i);lock=performance.now()+800;history.replaceState(null,'',i?'#'+secs[i].id:location.pathname)}
