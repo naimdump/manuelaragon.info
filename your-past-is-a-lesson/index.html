@@ -239,7 +239,7 @@ const drawLid=a=>{const sa=Math.sin(a),ca=Math.cos(a),yf=49+98*ca-300*sa,hw=563-
 const chips=FACTS.map((f,k)=>{const c=document.createElement('span');c.className='chip';c.innerHTML=f;intro.appendChild(c);return{c,k,t0:CH.start+k*CH.gap,side:k%2?1:-1,row:k%3,dropped:false}});
 let lastGrp=-1,t0=0,started=false,last=performance.now(),done=false,raf,openAt=0,lastL=0,openFrom=null,openTo=0,flags={};
 const once=(k,fn)=>{if(!flags[k]){flags[k]=1;fn()}};
-const tick=now=>{const e=started?now-t0:-1,dt=now-last;last=now;O=((H-P.h)/2-P.y)*(1-ease(cl((e-T.zoomOut)/800)));
+const tick=now=>{const e0=started?now-t0:-1,e=started?e0-1500:-1,dt=now-last;last=now;O=((H-P.h)/2-P.y)*(1-ease(cl((e0-350)/1000)));
   // ---- the lid: opens like a box, stays open while the career goes in, then shuts
   const ao=out(cl((e-T.lidOpen)/800)),ac2=ease(cl((e-T.lidClose)/750)),a=LIDMAX*ao*(1-ac2);
   drawLid(a);
