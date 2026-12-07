@@ -79,7 +79,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
 #intro .open.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 #intro.opening .open{opacity:0;pointer-events:none}
 #intro .open:hover{background:#173E86}
-#intro .tap{position:absolute;left:50%;transform:translate(-50%,0);display:inline-flex;align-items:center;gap:10px;white-space:nowrap;font:600 15px Inter,system-ui,sans-serif;color:#FFFFFF;background:#0B2350;border:0;border-radius:10px;padding:14px 24px;cursor:pointer;box-shadow:0 10px 26px rgba(11,35,80,.3);z-index:6;transition:opacity .45s,transform .45s;animation:tapb 2.2s ease-in-out infinite}
+#intro .tap{display:none!important;position:absolute;left:50%;transform:translate(-50%,0);display:inline-flex;align-items:center;gap:10px;white-space:nowrap;font:600 15px Inter,system-ui,sans-serif;color:#FFFFFF;background:#0B2350;border:0;border-radius:10px;padding:14px 24px;cursor:pointer;box-shadow:0 10px 26px rgba(11,35,80,.3);z-index:6;transition:opacity .45s,transform .45s;animation:tapb 2.2s ease-in-out infinite}
 #intro .tap svg{width:18px;height:18px;color:#E2B850}
 #intro .tap.gone{opacity:0;transform:translate(-50%,8px);pointer-events:none;animation:none}
 @keyframes tapb{0%,100%{box-shadow:0 10px 26px rgba(11,35,80,.3),0 0 0 0 rgba(226,184,80,.45)}50%{box-shadow:0 10px 26px rgba(11,35,80,.3),0 0 0 10px rgba(226,184,80,0)}}
@@ -196,7 +196,7 @@ const passS=(dur,pan)=>{if(!live())return;const t=ac.currentTime,fade=Math.min(.
   let c=n.connect(bp).connect(og);if(pn){pn.pan.setValueAtTime(-pan*.5,t);pn.pan.linearRampToValueAtTime(pan*.5,t+dur);c=c.connect(pn)}c.connect(master);n.start(t,Math.random()*.5);n.stop(t+dur+.02)};
 const tick2=()=>{if(!live())return;tone(1300,ac.currentTime,.03,.035,'triangle',800)};
 // ---- layout
-const G=38;let W,H,s,P={},slot={},bk={},cas={},Z=1,D=8,chipH=40;
+const G=38;let O=0,W,H,s,P={},slot={},bk={},cas={},Z=1,D=8,chipH=40;
 const layout=()=>{W=innerWidth;H=innerHeight;
   const pw=Math.min(560,W*.9,(H-140-G)/1.336),ph=pw*380/1200;s=pw/1200;
   const bw=pw*.775*.96,bh=bw*1.5;D=Math.max(8,bw*.075);
@@ -239,7 +239,7 @@ const drawLid=a=>{const sa=Math.sin(a),ca=Math.cos(a),yf=49+98*ca-300*sa,hw=563-
 const chips=FACTS.map((f,k)=>{const c=document.createElement('span');c.className='chip';c.innerHTML=f;intro.appendChild(c);return{c,k,t0:CH.start+k*CH.gap,side:k%2?1:-1,row:k%3,dropped:false}});
 let lastGrp=-1,t0=0,started=false,last=performance.now(),done=false,raf,openAt=0,lastL=0,openFrom=null,openTo=0,flags={};
 const once=(k,fn)=>{if(!flags[k]){flags[k]=1;fn()}};
-const tick=now=>{const e=started?now-t0:-1,dt=now-last;last=now;
+const tick=now=>{const e=started?now-t0:-1,dt=now-last;last=now;O=((H-P.h)/2-P.y)*(1-ease(cl((e-T.zoomOut)/800)));
   // ---- the lid: opens like a box, stays open while the career goes in, then shuts
   const ao=out(cl((e-T.lidOpen)/800)),ac2=ease(cl((e-T.lidClose)/750)),a=LIDMAX*ao*(1-ac2);
   drawLid(a);
@@ -252,13 +252,13 @@ const tick=now=>{const e=started?now-t0:-1,dt=now-last;last=now;
     const k1=out(cl(u/CH.inn)),kd=cl((u-CH.inn-CH.hold)/CH.drop),d2=kd*kd;
     let x=sx+(cx-sx)*k1,y=ry-(1-k1)*40+Math.sin(u*.004+ch.k)*2*(1-kd),r=(1-k1)*ch.side*-9,sc=1,op=cl(u/220);
     if(kd>0){x=x+(into.x-x)*d2;y=y+(into.y-y)*d2;sc=1-.82*d2;r=ch.side*6*d2;op=1-cl((kd-.6)/.4)}
-    c.style.transform=`translate3d(${(x-w/2).toFixed(1)}px,${(y-h/2).toFixed(1)}px,0) scale(${sc.toFixed(3)}) rotate(${r.toFixed(1)}deg)`;c.style.opacity=op.toFixed(3);
+    c.style.transform=`translate3d(${(x-w/2).toFixed(1)}px,${(y-h/2+O).toFixed(1)}px,0) scale(${sc.toFixed(3)}) rotate(${r.toFixed(1)}deg)`;c.style.opacity=op.toFixed(3);
     if(u>0&&!ch.came){ch.came=true;swish(ch.side)}
     if(kd>.8&&!ch.dropped){ch.dropped=true;plip(ch.side)}if(kd>=1)ch.gone=true});
   // ---- the camera: in to the print window, fast-forward the printing, back out
   const zi=ease(cl((e-T.zoomIn)/850)),zo=ease(cl((e-T.zoomOut)/800)),zk=zi*(1-zo),Zc=1+(Z-1)*zk;
-  const c0={x:cas.x+cas.w/2,y:cas.y+cas.h/2},ck={x:c0.x+(W/2-c0.x)*zk,y:c0.y+(H*.5-c0.y)*zk},tx=ck.x-Zc*c0.x,ty=ck.y-Zc*c0.y;
-  cam.style.transform=zk>0?`translate3d(${tx.toFixed(2)}px,${ty.toFixed(2)}px,0) scale(${Zc.toFixed(4)})`:'';
+  const c0={x:cas.x+cas.w/2,y:cas.y+cas.h/2},ck={x:c0.x+(W/2-c0.x)*zk,y:c0.y+(H*.5-c0.y)*zk},tx=ck.x-Zc*c0.x,ty=ck.y-Zc*c0.y+O*(1-zk);
+  cam.style.transform=(zk>0||O)?`translate3d(${tx.toFixed(2)}px,${ty.toFixed(2)}px,0) scale(${Zc.toFixed(4)})`:'';
   if(zk>0){orbT=0;
     const wx=tx+Zc*(cas.x+cas.w*.06),wy=ty+Zc*(cas.y+cas.h*.13),ww=Zc*cas.w*.88,wh=Zc*cas.h*.74;
     Object.assign(win.style,{transform:`translate3d(${wx.toFixed(1)}px,${wy.toFixed(1)}px,0)`,width:ww+'px',height:wh+'px',borderRadius:(8*s*Zc)+'px'});
@@ -307,10 +307,10 @@ const tick=now=>{const e=started?now-t0:-1,dt=now-last;last=now;
     if(u>2700)finish()}
   // ---- stars around the printer
   orbVis+=(orbT-orbVis)*(1-Math.pow(.88,dt/16.7));
-  const cx=P.x+P.w/2,cy=P.y+P.h*.52,Rx=Math.min(P.w*.62,W/2-18),Ry=P.h*1.15,sz=Math.max(14,P.w*.042);
+  const cx=P.x+P.w/2,cy=P.y+P.h*.52+O,Rx=Math.min(P.w*.62,W/2-18),Ry=P.h*1.15,sz=Math.max(14,P.w*.042);
   orbs.forEach(o=>{const th=o.off+now*(o.ring?-.00048:.00062),c=Math.cos(th),sn=Math.sin(th),tl=(o.ring?13:-11)*Math.PI/180,ex=Rx*c,ey=Ry*.42*sn;
     const x=cx+ex*Math.cos(tl)-ey*Math.sin(tl),y=cy+ex*Math.sin(tl)+ey*Math.cos(tl),dp=(sn+1)/2,sm=dp*dp*(3-2*dp),sc=(.55+.55*sm)*(1+.06*Math.sin(now*.0016+o.off*2));
-    let op=(.45+.55*dp)*orbVis;if(sn<0){const ix=Math.min(x-P.x,P.x+P.w-x),iy=Math.min(y-(P.y+P.h*.13),P.y+P.h*.94-y);if(ix>0&&iy>0)op*=Math.max(0,1-Math.min(ix,iy)/(sz*1.2))}
+    let op=(.45+.55*dp)*orbVis;if(sn<0){const ix=Math.min(x-P.x,P.x+P.w-x),iy=Math.min(y-(P.y+O+P.h*.13),P.y+O+P.h*.94-y);if(ix>0&&iy>0)op*=Math.max(0,1-Math.min(ix,iy)/(sz*1.2))}
     o.e.style.width=o.e.style.height=sz+'px';o.e.style.transform=`translate3d(${x-sz/2}px,${y-sz/2}px,0) scale(${sc.toFixed(3)}) rotate(${(th*40).toFixed(1)}deg)`;o.e.style.opacity=op.toFixed(3)});
   if(!done)raf=requestAnimationFrame(tick)};
 const burst=()=>{const r0=book.getBoundingClientRect(),cx=r0.left+r0.width/2,cy=r0.top+r0.height/2;for(let k=0;k<12;k++){const sp2=document.createElement('i');sp2.className='spark';sp2.innerHTML=STAR;intro.appendChild(sp2);
@@ -319,7 +319,7 @@ const burst=()=>{const r0=book.getBoundingClientRect(),cx=r0.left+r0.width/2,cy=
 raf=requestAnimationFrame(tick);
 let starting=false;const begin=()=>{if(started||starting)return;starting=true;unlock();tapB.classList.add('gone');const go=()=>{if(started)return;started=true;t0=performance.now()};
   try{if(ac&&ac.state!=='running'){ac.resume().then(go,go);setTimeout(go,400)}else go()}catch(e){go()}};
-tapB.addEventListener('click',begin);intro.addEventListener('pointerdown',e=>{if(e.target.closest('.open'))return;begin()});addEventListener('keydown',e=>{if(!started&&(e.key==='Enter'||e.key===' '))begin()});
+tapB.addEventListener('click',begin);intro.addEventListener('pointerdown',e=>{if(e.target.closest('.open'))return;begin()});addEventListener('keydown',e=>{if(!started&&(e.key==='Enter'||e.key===' '))begin()});const snd=()=>{unlock();try{ac&&ac.state!=='running'&&ac.resume()}catch(e){}};addEventListener('pointerdown',snd,{capture:true});addEventListener('keydown',snd,{capture:true});setTimeout(begin,350);
 // ---- open the book: the cover swings open, the camera moves into the page, and the reader takes over on that very page
 const finish=()=>{if(done)return;done=true;cancelAnimationFrame(raf);intro.classList.add('gone');root.classList.remove('intro-on');setTimeout(()=>intro.remove(),900)};
 let target=2,R=null;
