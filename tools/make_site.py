@@ -710,17 +710,15 @@ header{position:fixed;left:0;right:0;background:transparent;border:0;-webkit-bac
 @media (prefers-reduced-motion:reduce){.chip,.ring,.marq div,.medals img{animation:none!important}}
 .halo .me2{z-index:1}
 .belt{position:absolute;left:50%;top:50%;width:150%;height:40%;transform:translate(-50%,-50%);perspective:1500px;perspective-origin:50% 0%;pointer-events:none;z-index:0;
- --bw:min(980px,calc(var(--hw,600px)*1.5));--N:18;--sw:calc(var(--bw)*3.1416/var(--N) + 1px);--bh:clamp(30px,5.2svh,50px);
+ --bw:min(980px,calc(var(--hw,600px)*1.5));--N:72;--sw:calc(var(--bw)*3.1416/var(--N) + 2px);--bh:clamp(40px,6.8svh,64px);
  -webkit-mask-image:linear-gradient(90deg,transparent 2%,#000 24%,#000 76%,transparent 98%);mask-image:linear-gradient(90deg,transparent 2%,#000 24%,#000 76%,transparent 98%);opacity:0;transition:opacity 1.2s .5s}
 .hero.on .belt{opacity:1}
 .bring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;animation:belt 60s linear infinite}
 @keyframes belt{from{transform:rotateX(-13deg) rotateY(0deg)}to{transform:rotateX(-13deg) rotateY(-360deg)}}
-.belt .sg{position:absolute;left:0;top:0;width:var(--sw);height:var(--bh);margin:calc(var(--bh)/-2) 0 0 calc(var(--sw)/-2);display:flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;overflow:hidden;
+.belt .sg{position:absolute;left:0;top:0;width:var(--sw);height:var(--bh);margin:calc(var(--bh)/-2) 0 0 calc(var(--sw)/-2);
  transform:rotateY(var(--a)) translateZ(calc(var(--bw)/2)) rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;
- background:linear-gradient(180deg,#123068,#0B2350 45%,#081A3C);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.35);
- font:700 clamp(10px,1.45svh,13.5px) var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#E7C980}
-.belt .sg::after{content:"✦";color:#C99A45;font-size:.9em;position:absolute;right:-.35em}
-@media(max-width:820px){.belt{width:118vw;top:50%;--bw:min(118vw,calc(var(--hw,360px)*1.9));--bh:clamp(22px,3.4svh,30px)}.belt .sg{font-size:9px;letter-spacing:.12em}}
+ background:#0B2350 var(--tex,none) no-repeat;background-size:var(--tw,100%) 100%;background-position:var(--bx,0) 0}
+@media(max-width:820px){.belt{width:118vw;top:50%;--bw:min(118vw,calc(var(--hw,360px)*1.9));--bh:clamp(30px,4.6svh,40px)}}
 @media (prefers-reduced-motion:reduce){.bring{animation:none;transform:rotateX(-16deg)}}
 
 """
@@ -731,7 +729,7 @@ def scr(id_,stage,kick,ttl,meta,acts):
 <div class="panel">{stage}</div></div></div></section>"""
 MED=lambda i:f'<img src="{B}/img/cut/medal_{i}.webp" alt="{e(AWARDS[i][0])}" width="388" height="986" decoding="async">'
 BELTN=["IAOTP","Global Tax Leaders","Marquis Who's Who","Azteca University","The Silicon Review","Passion Vista","Brainz Magazine","Benzinga","Under30CEO"]*2
-BELT='<div class="belt" aria-hidden="true"><div class="bring">'+''.join(f'<span class="sg" style="--a:{k*360/len(BELTN):.2f}deg">{e(x)}</span>' for k,x in enumerate(BELTN))+'</div></div>'
+BELT='<div class="belt" aria-hidden="true"><div class="bring">'+''.join(f'<span class="sg" style="--a:{k*360/72:.3f}deg;--k:{k}"></span>' for k in range(72))+'</div></div>'
 home=f"""<div class="dots" id="dots"><a href="#me"></a><a href="#books"></a><a href="#awards"></a><a href="#magazines"></a></div>
 <div id="track"><section class="scr hero" id="me"><div class="wrap"><div class="g"><div>
 <h1><span><i>Manuel R.</i></span><span><i>Aragon</i></span></h1>
@@ -767,10 +765,27 @@ addEventListener('keydown',e=>{if(document.body.classList.contains('ov'))return;
 let sx=null,sy=0;addEventListener('touchstart',e=>{if(e.target.closest('a,button'))return;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
 addEventListener('touchend',e=>{if(sx===null||document.body.classList.contains('ov')){sx=null;return}const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dy)<50||Math.abs(dy)<Math.abs(dx)*1.2||performance.now()<lock)return;const sc=inner(e);if(sc)return;go(cur+(dy<0?1:-1))});
 const hl=document.querySelector('.halo.seat');const hw=()=>hl&&hl.style.setProperty('--hw',hl.offsetWidth+'px');hw();addEventListener('resize',hw);
+(()=>{const belt=document.querySelector('.belt');if(!belt)return;const sg=[...belt.querySelectorAll('.sg')],N=sg.length,NAMES=__BELTNAMES__;
+const draw=()=>{const sw=sg[0].getBoundingClientRect().width||sg[0].offsetWidth;const bh=sg[0].offsetHeight;if(!bh)return;const step=parseFloat(getComputedStyle(belt).getPropertyValue('--bw'))||0;
+ const circ=(parseFloat(getComputedStyle(sg[0]).width)-2)*N,dpr=Math.min(2,devicePixelRatio||1),cv=document.createElement('canvas');cv.width=Math.round(circ*dpr);cv.height=Math.round(bh*dpr);const c=cv.getContext('2d');c.scale(dpr,dpr);
+ const g=c.createLinearGradient(0,0,0,bh);g.addColorStop(0,'#16397A');g.addColorStop(.48,'#0B2350');g.addColorStop(1,'#071833');c.fillStyle=g;c.fillRect(0,0,circ,bh);
+ c.fillStyle='rgba(255,255,255,.16)';c.fillRect(0,0,circ,1.2);c.fillStyle='rgba(231,201,128,.55)';c.fillRect(0,2.4,circ,.8);c.fillRect(0,bh-3.2,circ,.8);c.fillStyle='rgba(0,0,0,.35)';c.fillRect(0,bh-1.2,circ,1.2);
+ const reps=Math.max(1,Math.floor(circ/(NAMES.length*230))),LIST=Array.from({length:reps},()=>NAMES).flat().map(t=>t.toUpperCase());
+ let f=Math.round(bh*.3);const ls=.16,minGap=bh*1.1;
+ const tw=(t,f)=>{c.font=`700 ${f}px Inter,system-ui,sans-serif`;let w=0;for(const ch of t)w+=c.measureText(ch).width+f*ls;return w-f*ls};
+ const tot=f=>LIST.reduce((a,t)=>a+tw(t,f),0);while(f>7&&tot(f)+minGap*LIST.length>circ)f-=.5;
+ const ws=LIST.map(t=>tw(t,f)),gap=(circ-ws.reduce((a,b)=>a+b,0))/LIST.length;let x0=gap/2;
+ c.textBaseline='middle';
+ LIST.forEach((t,k)=>{c.font=`700 ${f}px Inter,system-ui,sans-serif`;c.fillStyle='#E7C980';let x=x0;for(const ch of t){c.fillText(ch,x,bh/2+.5);x+=c.measureText(ch).width+f*ls}
+  const sx=x0+ws[k]+gap/2,sy=bh/2,R=bh*.11;c.fillStyle='#C99A45';c.beginPath();for(let a=0;a<8;a++){const rr=a%2?R*.32:R,an=a*Math.PI/4-Math.PI/2;c.lineTo(sx+Math.cos(an)*rr,sy+Math.sin(an)*rr)}c.closePath();c.fill();x0+=ws[k]+gap});
+ const url=cv.toDataURL('image/webp',.92);belt.style.setProperty('--tex',`url(${url})`);belt.style.setProperty('--tw',circ+'px');
+ const seg=circ/N;sg.forEach((e,k)=>e.style.setProperty('--bx',(1-((N-1-k)*seg)).toFixed(2)+'px'))};
+const run=()=>requestAnimationFrame(draw);(document.fonts&&document.fonts.load?document.fonts.load('700 16px Inter').then(run,run):run());let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,200)})})();
+
 secs[0].classList.add('on');document.fonts.ready.then(()=>mark(cur));mark(0);
 const h=location.hash&&secs.findIndex(x=>'#'+x.id===location.hash);if(h>0){secs.forEach(x=>x.style.transition='none');go(h);track.offsetHeight;secs.forEach(x=>x.style.transition='')}
 </script>"""
-write(f'{ROOT}/index.html',page("Manuel R. Aragon","Manuel R. Aragon: tax specialist, author, entrepreneur.",home+HOME_JS+RACK_JS+AW3_JS+bov_js(),HOME_CSS+SHELF_CSS+LIBHOME+RACK_CSS+WALL_CSS+AW3_CSS+NEWS_CSS+BOV_CSS+WSL_CSS+GW_CSS).replace('<footer>','<footer style="display:none">').replace(NAVHTML,SECNAV))
+write(f'{ROOT}/index.html',page("Manuel R. Aragon","Manuel R. Aragon: tax specialist, author, entrepreneur.",home+HOME_JS.replace('__BELTNAMES__',json.dumps(BELTN[:len(BELTN)//2]))+RACK_JS+AW3_JS+bov_js(),HOME_CSS+SHELF_CSS+LIBHOME+RACK_CSS+WALL_CSS+AW3_CSS+NEWS_CSS+BOV_CSS+WSL_CSS+GW_CSS).replace('<footer>','<footer style="display:none">').replace(NAVHTML,SECNAV))
 
 # ---------------- rooms: one screen, swipe sideways ----------------
 ROOM_CSS=r"""
