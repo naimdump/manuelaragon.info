@@ -85,13 +85,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:26p
 @media(max-width:820px){.wrap{padding:0 18px}header{padding:18px 0 8px}.hp{height:52px;padding:0 6px;border-radius:15px}.logo i{width:40px;height:40px}.hp .logo{padding:0}.ct{display:none}.mb{display:grid}.hp nav{display:none}.hp.open nav{display:flex;flex-direction:column;position:absolute;left:0;right:0;top:calc(100% + 8px);transform:none;margin:0;padding:6px;gap:2px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px var(--line),0 18px 40px rgba(11,35,80,.16)}.hp nav a{padding:13px 14px;border-radius:var(--rad);font-size:15px}.hp nav a.on{background:var(--bg)}nav:not(.secs) a.on::after{display:none}.hp nav .nb{display:flex;justify-content:center;margin-top:6px;padding:14px;color:#fff;background:var(--navy)!important;font-weight:700}.hp nav .nb:hover{color:#fff}.logo{gap:10px;font-size:12px;letter-spacing:.14em}.phead{flex-direction:column;align-items:flex-start;padding:36px 0 22px}.phead p{text-align:left}footer .wrap{flex-direction:column}}
 @media(min-width:821px) and (max-width:1100px){.wrap{padding:0 36px}}
 @media(max-width:350px){.wrap{padding:0 12px}header{padding-top:12px}.logo{font-size:11px;letter-spacing:.1em}}
-.hp{justify-content:center;padding:0 9px}
-.hp nav{position:static;left:auto;top:auto;transform:none;display:flex;gap:4px}
+.hp{justify-content:space-between;padding:0 7px}
+.hp nav{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:4px}
+.hp .ni{display:none}.hp .logo{display:flex}.hp .ct{display:grid}.ct.on{background:#163A78}
 nav a{padding:12px 18px;border-radius:7px;color:var(--mut);transition:color .3s,background .3s}
 nav a:hover{color:var(--navy)}.hp nav a.on{color:#fff;background:var(--navy)}
 nav:not(.secs) a.on::after{display:none}
-@media(max-width:820px){.hp{padding:0 8px}.hp nav{display:flex!important;position:static!important;flex-direction:row!important;margin:0!important;background:none!important;box-shadow:none!important;padding:0!important;gap:2px}.hp nav a{padding:9px 13px;font-size:13px;border-radius:6px}}
-@media(max-width:380px){.hp nav a{padding:9px 10px;font-size:12.5px}}@media(max-width:340px){.hp nav a{padding:9px 7px;font-size:12px}}
+@media(max-width:820px){.hp{padding:0 8px;justify-content:center}.hp .logo,.hp .ct{display:none}.hp .ni{display:block}.hp nav{display:flex!important;position:static!important;left:auto;top:auto;transform:none!important;flex-direction:row!important;margin:0!important;background:none!important;box-shadow:none!important;padding:0!important;gap:2px}.hp nav a{padding:9px 13px;font-size:13px;border-radius:6px}}
+@media(max-width:400px){.hp nav a{padding:9px 9px;font-size:12.5px}}@media(max-width:360px){.hp nav a{padding:9px 7px;font-size:12px}}@media(max-width:330px){.hp nav a{padding:9px 5px;font-size:11.5px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 '''
 def mag_html(m,mw=None):
@@ -100,8 +101,8 @@ def mag_html(m,mw=None):
 def clip_html(p,cw=None):
     st=f' style="--cw:{cw}"' if cw else ''
     return f'<div class="clip"{st}><div class="o">{e(p[0])}</div><div class="d">{e(p[1])}</div><hr><div class="h">{e(p[2])}</div></div>'
-NAVHTML=f'<nav><a href="{B}/">About</a><a href="{B}/library/">Books</a><a href="{B}/award-room/">Awards</a><a href="{B}/cover-room/">Magazines</a></nav>'
-SECNAV='<nav class="secs" id="secnav"><a href="#me" class="on">About</a><a href="#books">Books</a><a href="#awards">Awards</a><a href="#magazines">Magazines</a><span class="ind" id="ind"></span></nav>'
+NAVHTML=f'<nav><a href="{B}/">About</a><a href="{B}/library/">Books</a><a href="{B}/award-room/">Awards</a><a href="{B}/cover-room/">Magazines</a><a class="ni" href="{B}/info/">Info</a></nav>'
+SECNAV='<nav class="secs" id="secnav"><a href="#me" class="on">About</a><a href="#books">Books</a><a href="#awards">Awards</a><a href="#magazines">Magazines</a><a class="ni" href="/manuel-aragon/info/">Info</a><span class="ind" id="ind"></span></nav>'
 SFX_JS=r"""<script>window.SFX=(()=>{let a=null,nb=null;const C=window.AudioContext||window.webkitAudioContext;
 const get=()=>{if(!C)return null;if(!a){a=new C();const n=a.sampleRate*1.2;nb=a.createBuffer(1,n,a.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1}if(a.state!=='running')a.resume();return a};
 ['pointerdown','touchstart','keydown','wheel'].forEach(ev=>addEventListener(ev,get,{passive:true,capture:true}));
@@ -133,7 +134,7 @@ def page(title,desc,body,extra_css='',active=''):
 <style>{extra_css}</style>
 </head>
 <body>
-<header><div class="wrap"><div class="hp"><nav><a href="{B}/">About</a>{na("library","Books")}{na("award-room","Awards")}{na("cover-room","Magazines")}</nav></div></div></header>
+<header><div class="wrap"><div class="hp"><a class="logo" href="{B}/"><i>MA</i><span>Manuel R. Aragon</span></a><nav><a href="{B}/">About</a>{na("library","Books")}{na("award-room","Awards")}{na("cover-room","Magazines")}<a class="ni{" on" if active=="info" else ""}" href="{B}/info/">Info</a></nav><a class="ct{" on" if active=="info" else ""}" href="{B}/info/" aria-label="Info and contact" title="Info and contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a></div></div></header>
 {body}
 <footer><div class="wrap"><span>© 2026 Manuel R. Aragon</span><span>Tax specialist · Author · Entrepreneur</span></div></footer>
 </body>
@@ -685,7 +686,7 @@ header{position:fixed;left:0;right:0;background:transparent;border:0;-webkit-bac
 .hint i::after{content:"";position:absolute;left:0;right:0;top:-40%;height:40%;background:var(--navy);animation:hint 1.6s ease-in-out infinite}
 @keyframes hint{to{top:100%}}
 .dots{display:none}
-.secs{display:flex;gap:4px;padding:0}.hp nav.secs{position:relative}
+.secs{display:flex;gap:4px;padding:0}.hp nav.secs{position:absolute}
 .secs a{position:relative;z-index:1;padding:12px 18px;background:none!important;border-radius:var(--rad);font:600 13.5px var(--sans);color:var(--mut);transition:color .35s}
 .secs a.on{color:#fff}
 .secs .ind{position:absolute;z-index:0;top:0;bottom:0;left:0;width:0;border-radius:7px;background:var(--navy);transition:transform .5s cubic-bezier(.6,0,.2,1),width .5s cubic-bezier(.6,0,.2,1)}
@@ -702,7 +703,7 @@ header{position:fixed;left:0;right:0;background:transparent;border:0;-webkit-bac
  .marq{display:none}
  .hint{right:auto;left:50%;transform:translateX(-50%);bottom:12px}
 .hp nav.secs{position:relative!important;padding:0!important}.secs .ind{border-radius:6px}.hp nav.secs a{padding:9px 13px;font-size:13px}}
-@media(max-width:380px){.hp nav.secs a{padding:9px 10px;font-size:12.5px}}@media(max-width:340px){.hp nav.secs a{padding:9px 7px;font-size:12px}}
+@media(max-width:400px){.hp nav.secs a{padding:9px 9px;font-size:12.5px}}@media(max-width:360px){.hp nav.secs a{padding:9px 7px;font-size:12px}}@media(max-width:330px){.hp nav.secs a{padding:9px 5px;font-size:11.5px}}
 
 @media(max-width:820px) and (max-height:700px){.panel{height:34svh}.halo{height:min(37svh,80vw)}.fan.books .book{--bw:min(27vw,calc(34svh*.36))}.fan.mags .mag{--mw:calc(34svh*.37)}.fan.clips .clip{--cw:min(64vw,calc(34svh*.6))}.hero h1{font-size:36px}.hero .role{font-size:13.5px;margin-top:8px}.ttl{font-size:24px}.stats{margin-top:12px;gap:22px}.stats b{font-size:22px}.stats span{font-size:12px;margin-top:3px}.hint{display:none}}
 @media(max-height:560px) and (orientation:landscape){.scr{overflow-y:auto;align-items:flex-start;padding:70px 0 30px;touch-action:pan-y}.g,.hero .g{grid-template-columns:1fr 1fr;gap:28px;text-align:left}.panel,.halo{height:70svh;order:0}.acts,.stats{justify-content:flex-start}.hint,.marq{display:none}
@@ -752,7 +753,7 @@ LIBHOME=r"""
 @media(max-width:820px){.lhead{margin-bottom:2svh}.libscr .ttl{font-size:28px}}
 """
 HOME_JS=r"""<style>html,body{overscroll-behavior:none}</style><script>
-const track=document.getElementById('track'),secs=[...track.children],dl=[...document.querySelectorAll('#dots a')],sn=[...document.querySelectorAll('#secnav a')],ind=document.getElementById('ind');
+const track=document.getElementById('track'),secs=[...track.children],dl=[...document.querySelectorAll('#dots a')],sn=[...document.querySelectorAll('#secnav a:not(.ni)')],ind=document.getElementById('ind');
 function mark(i){sn.forEach((a,k)=>a.classList.toggle('on',k===i));const a=sn[i];if(a){ind.style.width=a.offsetWidth+'px';ind.style.transform=`translateX(${a.offsetLeft}px)`}}
 sn.forEach((a,k)=>a.onclick=e=>{e.preventDefault();go(k)});addEventListener('resize',()=>mark(cur));let cur=0,lock=0,wl=0,armed=true,acc=0,la=0;
 function go(i){i=Math.max(0,Math.min(secs.length-1,i));if(i===cur)return;secs[cur].classList.remove('on');cur=i;document.body.dataset.sec=secs[i].id;secs[i].classList.add('on');dl.forEach((d,k)=>d.classList.toggle('on',k===i));mark(i);lock=performance.now()+800;history.replaceState(null,'',i?'#'+secs[i].id:location.pathname)}
@@ -863,8 +864,39 @@ PIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
 CLK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
 OFFS=[("Thornton, Colorado","14350 Ivanhoe St, Thornton, CO 80602"),("Houston, Texas","3120 Southwest Freeway 1st Flr, PMB 2003, Houston, TX 77098")]
 offs=''.join(f'<div class="off"><i>{PIN}</i><div><b>{e(t)}</b><span>{e(a)}</span></div></div>' for t,a in OFFS)+f'<div class="off"><i>{CLK}</i><div><b>Hours</b><span>Monday to Sunday, 24/7</span></div></div>'
-body=f"""<main class="ctp"><div class="wrap"><div class="ctg"><div><a class="backl" href="{B}/">{BACK}Home</a><div class="k" style="margin-top:22px">Contact</div><h1>Let's talk.</h1><p>For tax help, speaking, interviews or press, send Manuel a message through Aragon Tax Return Services.</p><div class="acts"><a class="btn" href="https://www.aragontaxreturnservices.com/contact" target="_blank" rel="noopener">Send a message{ARR}</a></div></div><div class="offs">{offs}</div></div></div></main>"""
-write(f'{ROOT}/contact/index.html',page("Contact · Manuel R. Aragon","Contact Manuel R. Aragon.",body,CONTACT_CSS,'contact').replace('<footer>','<footer style="display:none">'))
+INFO_CSS=r"""
+.ifo .tabs{display:inline-flex;gap:4px;margin-top:24px;padding:5px;border-radius:var(--rad2);background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.ifo .tabs button{border:0;cursor:pointer;padding:10px 16px;border-radius:9px;font:600 14px var(--sans);color:var(--mut);background:none;transition:color .25s,background .25s}
+.ifo .tabs button.on{color:#fff;background:var(--navy)}
+.ifo .pane{display:none}.ifo .pane.on{display:grid}
+.doc{max-height:min(62svh,560px);overflow:auto;padding:26px 28px;border-radius:var(--rad2);background:#fff;box-shadow:inset 0 0 0 1px var(--line),0 12px 30px rgba(11,35,80,.06);font:400 14.5px/1.65 var(--sans);color:var(--ink)}
+.doc h3{margin:18px 0 6px;font:700 15px var(--sans);color:var(--navy);letter-spacing:0}.doc h3:first-child{margin-top:0}
+.doc p{margin:0 0 10px;max-width:none;font-size:14.5px;color:var(--ink)}.doc .up{font-size:13px;color:var(--mut)}
+.ctg{align-items:start}
+@media(max-width:480px){.ifo .tabs .lg{display:none}}
+@media(max-width:820px){.ifo .tabs{display:flex}.ifo .tabs button{flex:1;padding:10px 8px;font-size:13px}.doc{max-height:none;padding:20px}}
+"""
+PRIV="""<h3>Overview</h3><p>This website shares information about Manuel R. Aragon: his books, awards and magazine features. It has no accounts, no sign-up and no forms that collect your details.</p>
+<h3>Information we collect</h3><p>We do not ask for or store personal information on this site. We do not use advertising or analytics tools, and we do not set tracking cookies.</p>
+<h3>Hosting and server logs</h3><p>The site is hosted on GitHub Pages. Like any web host, GitHub may record technical data such as your IP address, browser type and the pages you request, for security and reliability. GitHub handles that data under its own privacy statement.</p>
+<h3>Book page</h3><p>The book page for <i>Your Past Is a Lesson, Not a Life Sentence</i> saves your reading position and zoom level in your own browser so you can pick up where you left off. That data stays on your device. The purchase page loads fonts from Google Fonts, which may receive your IP address.</p>
+<h3>Contacting us</h3><p>Messages are sent through the contact form of Aragon Tax Return Services. Anything you submit there is handled under that company's own policies.</p>
+<h3>Links to other sites</h3><p>This site links to magazines, retailers and other websites. We are not responsible for how those sites handle your information.</p>
+<h3>Changes</h3><p>We may update this policy from time to time. The date below shows the latest version.</p><p class="up">Last updated: December 8, 2026</p>"""
+TERMS="""<h3>Use of this site</h3><p>The content on this site is provided for general information about Manuel R. Aragon and his work. You may browse and share links to it for personal, non-commercial use.</p>
+<h3>Not professional advice</h3><p>Nothing on this site is tax, legal or financial advice. For advice about your situation, contact a qualified professional.</p>
+<h3>Content and trademarks</h3><p>Text and design on this site belong to Manuel R. Aragon unless stated otherwise. Magazine covers, award marks, logos and publication names belong to their respective owners and appear here to show recognition received.</p>
+<h3>External links</h3><p>Links to other websites are provided for convenience. We do not control those sites and are not responsible for their content.</p>
+<h3>No warranty</h3><p>We aim to keep information accurate and current, but the site is provided as is, without guarantees of any kind.</p>
+<h3>Changes</h3><p>These terms may change from time to time. Continued use of the site means you accept the current version.</p><p class="up">Last updated: December 8, 2026</p>"""
+body=f"""<main class="ctp ifo"><div class="wrap"><div class="ctg"><div><a class="backl" href="{B}/">{BACK}Home</a><div class="k" style="margin-top:22px">Info</div><h1>Contact &amp; policies.</h1><p>Reach Manuel through Aragon Tax Return Services, or read how this site treats your information.</p>
+<div class="tabs" role="tablist"><button type="button" class="on" data-p="contact">Contact</button><button type="button" data-p="privacy">Privacy<span class="lg"> policy</span></button><button type="button" data-p="terms">Terms<span class="lg"> of use</span></button></div>
+<div class="acts"><a class="btn" href="https://www.aragontaxreturnservices.com/contact" target="_blank" rel="noopener">Send a message{ARR}</a></div></div>
+<div><div class="pane on offs" id="contact">{offs}</div><div class="pane" id="privacy"><div class="doc">{PRIV}</div></div><div class="pane" id="terms"><div class="doc">{TERMS}</div></div></div></div></div></main>
+<script>(()=>{{const bs=[...document.querySelectorAll('.tabs button')],ps=[...document.querySelectorAll('.pane')];const show=id=>{{bs.forEach(b=>b.classList.toggle('on',b.dataset.p===id));ps.forEach(p=>p.classList.toggle('on',p.id===id))}};bs.forEach(b=>b.onclick=()=>{{show(b.dataset.p);history.replaceState(null,'','#'+b.dataset.p)}});const h=location.hash.slice(1);if(['contact','privacy','terms'].includes(h))show(h)}})()</script>"""
+write(f'{ROOT}/info/index.html',page("Info · Manuel R. Aragon","Contact details, privacy policy and terms of use for Manuel R. Aragon's website.",body,CONTACT_CSS+INFO_CSS,'info').replace('<footer>','<footer style="display:none">'))
+os.makedirs(f'{ROOT}/contact',exist_ok=True)
+open(f'{ROOT}/contact/index.html','w').write(f'<!doctype html><meta charset="utf-8"><title>Info · Manuel R. Aragon</title><meta http-equiv="refresh" content="0;url={B}/info/"><link rel="canonical" href="{B}/info/"><a href="{B}/info/">Info</a>')
 open(f'{ROOT}/site.css','w').write(CSS)
 print('built')
 
