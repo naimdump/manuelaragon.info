@@ -412,7 +412,7 @@ document.querySelectorAll('.gwx').forEach(X=>{const fx=[...X.querySelectorAll('.
  X.querySelector('.arr.r').onclick=()=>go(1);X.querySelector('.arr.l').onclick=()=>go(-1);
  fx.forEach((e,k)=>e.onclick=()=>{const p=rel(k);if(p===0)pop(e.querySelector('.fr'),k);else to(k)});
  gs.forEach((g,k)=>g.onclick=()=>to(k));
- const gw=X.querySelector('.gw');let sx=null;gw.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});gw.addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>35){e.stopPropagation();go(d<0?1:-1)}});
+ const gw=X.querySelector('.gw');let sx=null,sy=0;gw.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});gw.addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(d)>45&&Math.abs(d)>Math.abs(dy)*2){e.stopPropagation();go(d<0?1:-1)}});
  X.go=go;place()})})()</script>
 <script>const X=document.querySelector('.awx');addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown'].includes(e.key)){e.preventDefault();X.go(1)}if(['ArrowLeft','ArrowUp'].includes(e.key)){e.preventDefault();X.go(-1)}});
 </script>
