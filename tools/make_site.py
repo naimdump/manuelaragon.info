@@ -430,10 +430,10 @@ def frame(i,t,o,y,on=False):
     return f'<div class="fr{" on" if on else ""}"><i class="wire"></i><i class="nail"></i><div class="bx"><div class="mat">{badge(i,t,o,y)}</div></div></div>'
 def aw3(pre):
     slots='<div class="slots">'+''.join(f'<div class="fx" data-i="{i}">{frame(i,t,o,y).replace(f"b{i}",f"{pre}x{i}")}</div>' for i,(t,o,y) in enumerate(AWARDS))+'</div>'
-    grid=''.join(f'<div class="gi" data-i="{i}">{frame(i,t,o,y,i==0).replace(f"b{i}",f"{pre}g{i}")}</div>' for i,(t,o,y) in enumerate(AWARDS))
-    return f'<div class="awx gwx"><div class="gw"><img class="gwi" src="/manuel-aragon/img/wall.webp" alt="Award wall" width="1600" height="900"><img class="gwi gwm" src="/manuel-aragon/img/wall-m.webp" alt="" width="1122" height="1402">{slots}<button class="arr l" type="button" aria-label="Previous">{LA}</button><button class="arr r" type="button" aria-label="Next">{RA}</button></div>{RACK_CAP}<div class="awg">{grid}</div></div>'
+    grid=''.join(f'<button class="gi{" on" if i==0 else ""}" type="button" data-i="{i}">{html.escape(t)}</button>' for i,(t,o,y) in enumerate(AWARDS))
+    return f'<div class="awx gwx"><div class="gw"><img class="gwi" src="/manuel-aragon/img/wall.webp" alt="Award wall" width="1600" height="900"><img class="gwi gwm" src="/manuel-aragon/img/wall-m.webp" alt="" width="1122" height="1402">{slots}<button class="arr l" type="button" aria-label="Previous">{LA}</button><button class="arr r" type="button" aria-label="Next">{RA}</button></div><div class="awc">{grid}</div></div>'
 GW_CSS=r"""
-.gw{--gw:min(1000px,92vw,calc((100svh - 300px)*1.778));position:relative;width:var(--gw);aspect-ratio:16/9;border-radius:14px;overflow:hidden;box-shadow:0 30px 50px -18px rgba(11,35,80,.35),0 0 0 1px rgba(60,30,10,.25)}
+.gwx{--gw:min(1000px,92vw,calc((100svh - 260px)*1.778))}.gw{position:relative;width:var(--gw);aspect-ratio:16/9;border-radius:14px;overflow:hidden;box-shadow:0 30px 50px -18px rgba(11,35,80,.35),0 0 0 1px rgba(60,30,10,.25)}
 .gw .gwi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .gw .gwm{display:none}
 .gw .slots{position:absolute;inset:0;--sp:32.35%;--fwp:22%}
@@ -455,14 +455,19 @@ GW_CSS=r"""
 .gw .arr svg{width:20px;height:20px}.gw .arr.l{left:14px}.gw .arr.r{right:14px}
 .gwx .rcap{margin-top:14px}
 .gwx .awg{margin-top:14px}
+.awc{width:var(--gw);max-width:100%;margin:16px auto 0;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:8px}
+.awc .gi{display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 10px;border:0;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font:600 13px/1.25 var(--sans);color:var(--mut);cursor:pointer;transition:color .25s,background .25s,box-shadow .25s}
+.awc .gi:hover{color:var(--navy)}.awc .gi.on{color:#fff;background:var(--navy);box-shadow:0 6px 16px rgba(11,35,80,.18)}
 @media(max-width:820px) and (orientation:portrait){
- .gw{--gw:min(86vw,calc((100svh - 330px)*.8));aspect-ratio:1122/1402}
+ .gwx{--gw:min(86vw,calc((100svh - 360px)*.8))}.gw{aspect-ratio:1122/1402}
+ .awc{width:min(100%,420px);grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}.awc .gi{padding:7px 10px;font-size:12px}
  .gw .gwi:not(.gwm){display:none}.gw .gwm{display:block}
  .gw .slots{--sp:100%;--fwp:54%}.gw .fx{top:20%;--fw:calc(var(--gw)*.54)}
  .gw .arr{width:38px;height:38px;margin-top:-19px}.gw .arr.l{left:8px}.gw .arr.r{right:8px}
  .gwx .awg{--fw:min(10vw,6.5svh);grid-template-columns:repeat(8,var(--fw));gap:calc(var(--fw)*.22)}
 }
-@media(max-height:500px){.gw{--gw:min(92vw,calc((100svh - 150px)*1.778))}.gwx .awg{display:none}.gwx .rcap{margin-top:6px}}
+@media(max-width:820px) and (orientation:portrait) and (max-height:740px){.gwx{--gw:min(86vw,calc((100svh - 410px)*.8))}.awc{gap:5px;margin-top:10px}.awc .gi{padding:6px 8px;font-size:11.5px}}
+@media(max-height:500px){.gwx{--gw:min(92vw,calc((100svh - 150px)*1.778))}.gwx .awc{display:none}.gwx .rcap{margin-top:6px}}
 """
 WSL_CSS=r"""
 .fr .wire{position:absolute;left:18%;right:18%;top:calc(var(--fw)*-.15);height:calc(var(--fw)*.15 + 4px);z-index:0;background:linear-gradient(to top left,transparent calc(50% - .8px),#7D838F calc(50% - .2px),#7D838F calc(50% + .2px),transparent calc(50% + .8px)) left/50% 100% no-repeat,linear-gradient(to top right,transparent calc(50% - .8px),#7D838F calc(50% - .2px),#7D838F calc(50% + .2px),transparent calc(50% + .8px)) right/50% 100% no-repeat}
@@ -508,8 +513,8 @@ document.querySelectorAll('.gwx').forEach(X=>{const fx=[...X.querySelectorAll('.
    const jump=o!==undefined&&Math.abs(p-o)>2;if(jump){e.classList.add('nt')}
    e.style.setProperty('--p',Math.max(-3,Math.min(3,p)));if(jump){e.offsetWidth;e.classList.remove('nt')}
    if(d)e.classList.remove('lit');e.classList.remove('swl','swr');if(d&&Math.abs(p)<=2){e.offsetWidth;e.classList.add(d>0?'swl':'swr')}prev[k]=p});clearTimeout(lt);lt=setTimeout(()=>{fx.forEach((e,k)=>e.classList.toggle('lit',Math.abs(rel(k))<=1));if(d)click()},d?820:0);
-  gs.forEach((g,k)=>g.firstElementChild.classList.toggle('on',k===i));
-  cap.classList.add('sw');setTimeout(()=>{cap.querySelector('h3').textContent=A[i][0];cap.querySelector('.s').textContent=A[i][1];cap.querySelector('.l').innerHTML='';cap.classList.remove('sw')},260)};
+  gs.forEach((g,k)=>g.classList.toggle('on',k===i));
+  if(cap){cap.classList.add('sw');setTimeout(()=>{cap.querySelector('h3').textContent=A[i][0];cap.querySelector('.s').textContent=A[i][1];cap.querySelector('.l').innerHTML='';cap.classList.remove('sw')},260)}};
  const go=d=>{if(fly)return;i=(i+d+N)%N;slide();place(d)},to=k=>{if(k===i||fly)return;const d=rel(k);i=k;slide();place(d>0?1:-1)};
  X.querySelector('.arr.r').onclick=()=>go(1);X.querySelector('.arr.l').onclick=()=>go(-1);
  fx.forEach((e,k)=>e.onclick=()=>{const p=rel(k);if(p===0)pop(e.querySelector('.fr'),k);else to(k)});
