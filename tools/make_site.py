@@ -6,9 +6,10 @@ B='/manuel-aragon'
 AWARDS=[("Top Tax Specialist of the Year","IAOTP","2026"),("#1 Global Tax Specialist","Global Tax Leaders","2026"),("Emerging Leader","Marquis Who's Who",""),
  ("Honorary Doctorate in Finance","Azteca University",""),("Upcoming Entrepreneur of the Year","Dubai","2025"),("Global Power Leader","London",""),
  ("CREA Global Awards","Honoree",""),("Brainz 500 Global Awards","Honoree","")]
-MAGS=[dict(t="The Silicon Review",s="Leading Companies of the Year · 2026",mh=["The Silicon","Review"],ft="Leading Companies of the Year",hl=["Resilience is a","daily decision"],yr="2026",bg="#0F1520",ac="#E9CF8E",u="https://thesiliconreview.com/magazine/profile/manuel-aragon-aragon-tax-return-services-founder-my-journey-taught-me-that-resilience-isnt-a-sloganits-a-daily-decision--i-bring-that-into-the-business-by-being-consistent-doing-the-right-thing-even-when-its-harder-and-treating-every-client-like-their-situation-matters-"),
- dict(t="Passion Vista",s="Men Leaders to Look Up To · 2025",mh=["Passion","Vista"],ft="Men Leaders to Look Up To",hl=["Building legacies","beyond balance sheets"],yr="2025",bg="#141019",ac="#FF7A82",u="https://www.passionvista.com/?p=13346"),
- dict(t="Brainz Magazine",s="Executive Contributor",mh=["Brainz"],ft="Executive Contributor",hl=["Tax professional","& entrepreneur"],yr="",bg="#5E1522",ac="#F2C9A0",u="https://www.brainzmagazine.com/executive-contributor/manuel-aragon")]
+MAGS=[dict(t="Finance Republic",s="December 2026 · Cover story",img="mag-finance-republic.webp",u="",bg="#111",ac="#E9B93A",ft="December 2026",yr="",mh=["Finance"],hl=[]),
+ dict(t="Titan Mag",s="December 2026 · Special issue",img="mag-titan-mag.webp",u="",bg="#222",ac="#F2C230",ft="December 2026",yr="",mh=["Titan"],hl=[]),
+ dict(t="The Statesmen",s="December 2026 · Cover story",img="mag-the-statesmen.webp",u="",bg="#222",ac="#F2C230",ft="December 2026",yr="",mh=["The Statesmen"],hl=[]),
+ dict(t="The Global Business Times",s="Cover story",img="mag-global-business-times.webp",u="",bg="#fff",ac="#1E3A8A",ft="Cover story",yr="",mh=["Business Times"],hl=[])]
 PRESS=[("Under30CEO","January 2025","What taxpayers should know about the evolving landscape of compliance","https://www.under30ceo.com/what-taxpayers-should-know-about-the-evolving-landscape-of-compliance-manuel-aragon-highlights-key-takeaways/"),
  ("Benzinga","November 2024","Aragon Tax Return Services redefines the industry with transparent, personalized support","https://benzinga.com/partner/general/24/11/42194232/aragon-tax-return-services-redefines-the-industry-with-transparent-personalized-support"),
  ("Also featured in","Syndicated coverage","USA Today · MSN · Investing.com","")]
@@ -341,6 +342,7 @@ CRATE_CSS=r"""
 .crate .floor{position:absolute;left:-6%;right:-6%;bottom:-5%;height:12%;background:radial-gradient(50% 50% at 50% 50%,rgba(11,35,80,.25),transparent 70%);filter:blur(3px)}
 .mcov{position:relative;width:100%;aspect-ratio:3/4;border-radius:2px 4px 4px 2px;overflow:hidden;background:var(--c);box-shadow:0 1px 1px rgba(0,0,0,.2),0 8px 16px rgba(0,0,0,.22)}
 .mcov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 24%}
+.mcov.im::before{display:none}.mcov.im img{object-position:50% 0}
 .mcov::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--c) 0,rgba(0,0,0,0) 32%,rgba(0,0,0,0) 62%,rgba(0,0,0,.65));z-index:1}
 .mcov::after{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(90deg,rgba(0,0,0,.3),rgba(255,255,255,.15) 3%,transparent 7%),linear-gradient(120deg,rgba(255,255,255,.22),transparent 35%)}
 .mcov .mh{position:absolute;left:7%;right:7%;top:5%;z-index:2;font:700 calc(var(--mw)*.16)/.92 var(--mf);letter-spacing:-.02em;color:#fff;text-transform:var(--tt)}
@@ -354,6 +356,7 @@ MCF={'The Silicon Review':("'Playfair Display',serif",'none'),'Passion Vista':("
 def mcov(m):
     f,tt=MCF.get(m['t'],('Inter,sans-serif','none'))
     name=m['t'].replace(' Magazine','')
+    if m.get('img'): return f'<div class="mcov im"><img src="{B}/img/{m["img"]}" alt="{e(m["t"])} cover" decoding="async"></div>'
     return f'<div class="mcov" style="--c:{m["bg"]};--a:{m["ac"]};--mf:{f};--tt:{tt}"><img src="{B}/img/portrait-sm.webp" alt="" decoding="async"><div class="mh">{e(name)}</div><div class="cl"><b>Manuel R. Aragon</b><span>{e(m["ft"])}</span></div></div>'
 def rack():
     return f'<div class="crw"><button class="arr l" type="button" aria-label="Previous">{LA}</button><div class="crate"><img class="cb" src="{B}/img/crate-back.webp" alt="" width="1000" height="692">'+''.join(f'<div class="mz" data-i="{k}">{mcov(m)}</div>' for k,m in enumerate(MAGS))+f'<img class="cfr" src="{B}/img/crate-front.webp" alt="Magazine rack" width="1000" height="692"></div><button class="arr r" type="button" aria-label="Next">{RA}</button></div>'
@@ -362,7 +365,7 @@ RACK_JS="<script>(()=>{const M="+json.dumps([dict(t=m['t'],s=m['s'],u=m['u']) fo
 const POS=[[0,0,0,1],[-20,-12,-4,.95],[20,-21,4,.9],[-10,-28,-2,.86]];
 document.querySelectorAll('.crw').forEach(W=>{const cap=W.parentElement.querySelector('.rcap .in'),ms=[...W.querySelectorAll('.mz')];let order=ms.map((_,i)=>i);
  const place=()=>{order.forEach((idx,k)=>{const p=POS[Math.min(k,POS.length-1)],el=ms[idx];el.style.zIndex=40-k;el.style.transform=`translate(${p[0]}%,${p[1]}%) rotate(${p[2]}deg) scale(${p[3]})`;el.style.filter=k?`brightness(${1-k*.07})`:'none'});
-  const m=M[order[0]];cap.classList.add('sw');setTimeout(()=>{cap.querySelector('h3').textContent=m.t;cap.querySelector('.s').textContent=m.s;cap.querySelector('.l').innerHTML=`<a href="${m.u}" target="_blank" rel="noopener">Read the feature${X}</a>`;cap.classList.remove('sw')},200)};
+  const m=M[order[0]];cap.classList.add('sw');setTimeout(()=>{cap.querySelector('h3').textContent=m.t;cap.querySelector('.s').textContent=m.s;cap.querySelector('.l').innerHTML=m.u?`<a href="${m.u}" target="_blank" rel="noopener">Read the feature${X}</a>`:'';cap.classList.remove('sw')},200)};
  const front=i=>{order=[i,...order.filter(x=>x!==i)];place()};
  W.go=d=>{if(d>0)order.push(order.shift());else order.unshift(order.pop());place()};
  ms.forEach((el,i)=>el.onclick=()=>{if(order[0]===i)W.go(1);else front(i)});
