@@ -793,9 +793,9 @@ body.sky:not(.landed) .hint{color:#fff}
 .skc{position:fixed;left:0;top:0;z-index:4;pointer-events:none;will-change:transform;transform-origin:55.94% 73.02%}
 .skc img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 24px rgba(20,40,90,.35))}.skc .kc{position:absolute;left:0;top:0}.skc.near img{filter:drop-shadow(0 1px .8px rgba(25,12,0,.3)) drop-shadow(0 2px 2.5px rgba(25,12,0,.12))}
 .skc .gl{position:absolute;inset:0;-webkit-mask:url(/manuel-aragon/img/crown-back.webp) center/100% 100% no-repeat;mask:url(/manuel-aragon/img/crown-back.webp) center/100% 100% no-repeat;background:linear-gradient(110deg,transparent 40%,rgba(255,250,215,.85) 50%,transparent 60%) 0 0/300% 100% no-repeat;animation:cgl 3.6s ease-in-out infinite;mix-blend-mode:screen}
-.skp{position:fixed;left:0;top:0;z-index:3;pointer-events:none;white-space:nowrap;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.9);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);box-shadow:0 10px 26px rgba(20,50,110,.22),inset 0 1px 0 #fff;font:600 12.5px/1 var(--sans);color:var(--navy);will-change:transform,opacity}
+.skp{position:fixed;left:0;top:0;z-index:3;pointer-events:none;white-space:nowrap;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.9);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);box-shadow:0 10px 26px rgba(20,50,110,.22),inset 0 1px 0 #fff;font:600 13.5px/1 var(--sans);color:var(--navy);will-change:transform,opacity}
 .skp b{color:var(--gold);font-weight:800;margin-right:6px}
-@media(max-width:820px){.skp{font-size:10.5px;padding:7px 10px}}
+@media(max-width:820px){.skp{font-size:11.5px;padding:8px 12px}}
 #ifx{position:fixed;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
 body.sky .hero .crown{visibility:hidden}
 body.sky:not(.landed) .hero .belt{opacity:0!important}
@@ -849,8 +849,8 @@ const render=t=>{const e=ease(p),vh=innerHeight,vw=innerWidth;
  const sw=Math.min(vw*.62,vh*.5,480),w=lerp(sw,T.w,e),h=w*934/1228;const x=lerp(vw/2-sw/2,T.x,e),y=lerp(vh*.46-sw*934/1228/2+Math.sin(t/900)*10,T.y,e);
  const rot=lerp(Math.sin(t/1300)*3,5,e);sk.style.width=w+'px';sk.style.transform=`translate(${x}px,${y}px) rotate(${rot}deg)`;
  sk.style.opacity=landed?0:1;const xf=Math.min(1,Math.max(0,(e-.55)/.4));kf.style.opacity=(1-xf).toFixed(3);kc.style.opacity=xf.toFixed(3);sk.classList.toggle('near',e>.9);
- const n=pills.length,cx=x+w/2,cy=y+h*.62,nar=vw<700,rx=lerp(nar?vw*.17:Math.max(w*.95,Math.min(vw*.42,330)),w*1.6,e),ry=lerp(nar?vh*.25:h*.42,h*.3,e),out=landed?1:0;
- const n0=Math.ceil(n/2),n1=n-n0;pills.forEach((el,i)=>{const rg=i%2,k=i>>1,cnt=rg?n1:n0,an=(rg?-1:1)*t/(rg?3400:2600)+k/cnt*Math.PI*2+(rg?.35:0),z=Math.sin(an),px=cx+Math.cos(an)*rx*(rg?(nar?1.12:1.32):1)*(1+out*.8),py=cy+z*ry*(rg?(nar?1.3:1.5):1)+(rg?h*.18:0),sc=(.78+.22*(z+1)/2)*lerp(1,.7,e);
+ const n=pills.length,cx=x+w/2,cy=y+h*.62,rx=lerp(Math.max(w*.95,Math.min(vw*.42,330)),w*1.6,e),ry=lerp(h*.42,h*.3,e),out=landed?1:0;
+ pills.forEach((el,i)=>{const an=t/2600+i/n*Math.PI*2,z=Math.sin(an),px=cx+Math.cos(an)*rx*(1+out*.8),py=cy+z*ry,sc=(.78+.22*(z+1)/2)*lerp(1,.7,e);
   el.style.transform=`translate(${px}px,${py}px) translate(-50%,-50%) scale(${sc})`;el.style.zIndex=z>0?5:3;el.style.visibility=landed?'hidden':'';el.style.opacity=((.55+.45*(z+1)/2)*(1-Math.max(0,(e-.85)/.15))).toFixed(3)});
  B.classList.toggle('skyon',e<1)};
 const tick=t=>{if(!onHero()){tp=1;p=1}const d=tp-p;p+=Math.abs(d)<.0005?d:d*.12;
@@ -927,7 +927,7 @@ const run=()=>requestAnimationFrame(draw);(document.fonts&&document.fonts.load?d
 secs[0].classList.add('on');document.fonts.ready.then(()=>mark(cur));mark(0);
 const pid=location.pathname.replace(/\/+$/,'').split('/').pop()||location.hash.slice(1);const h=pid?secs.findIndex(x=>x.id===pid):-1;if(h>0){secs.forEach(x=>x.style.transition='none');go(h);track.offsetHeight;secs.forEach(x=>x.style.transition='')}
 </script>"""
-write(f'{ROOT}/index.html',page("Manuel R. Aragon","Manuel R. Aragon: tax specialist, author, entrepreneur.",home+HOME_JS.replace('__BELTNAMES__',json.dumps(BELTN[:len(BELTN)//2]))+INTRO_JS.replace('__ACH__',json.dumps([['',t] for t,o,y in AWARDS]+[['Book',b[0]] for b in BOOKS]+[['Cover',m['t']] for m in MAGS]))+RACK_JS+AW3_JS+bov_js(),HOME_CSS+SHELF_CSS+LIBHOME+RACK_CSS+WALL_CSS+AW3_CSS+NEWS_CSS+BOV_CSS+WSL_CSS+GW_CSS).replace('<footer>','<footer style="display:none">').replace(NAVHTML,SECNAV))
+write(f'{ROOT}/index.html',page("Manuel R. Aragon","Manuel R. Aragon: tax specialist, author, entrepreneur.",home+HOME_JS.replace('__BELTNAMES__',json.dumps(BELTN[:len(BELTN)//2]))+INTRO_JS.replace('__ACH__',json.dumps([['#1','Global Tax Specialist'],['','Marquis Who\'s Who Inductee'],['','IAOTP Top Tax Specialist'],['','Honorary Doctorate in Finance'],['','Best of Mile High Gold']]))+RACK_JS+AW3_JS+bov_js(),HOME_CSS+SHELF_CSS+LIBHOME+RACK_CSS+WALL_CSS+AW3_CSS+NEWS_CSS+BOV_CSS+WSL_CSS+GW_CSS).replace('<footer>','<footer style="display:none">').replace(NAVHTML,SECNAV))
 
 # ---------------- rooms: one screen, swipe sideways ----------------
 ROOM_CSS=r"""
