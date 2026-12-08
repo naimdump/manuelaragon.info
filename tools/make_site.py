@@ -1108,3 +1108,11 @@ for d,_,fs in os.walk(ROOT):
         dst=os.path.join(OUT,os.path.relpath(src,ROOT));os.makedirs(os.path.dirname(dst),exist_ok=True);open(dst,'w',encoding='utf-8').write(t)
 shutil.rmtree(ROOT,ignore_errors=True)
 print('site written')
+# cache-bust: give every CSS file a content hash so phones never keep an old style
+import hashlib,glob
+_v={n:hashlib.md5(open(os.path.join(OUT,n),'rb').read()).hexdigest()[:8] for n in ['site.css','fonts/fonts.css']}
+for _f in glob.glob(os.path.join(OUT,'**','*.html'),recursive=True):
+    if '/tools/' in _f or '/your-past-is-a-lesson/' in _f or '/buy/' in _f:continue
+    _t=open(_f,encoding='utf-8').read();_n=_t
+    for n,h in _v.items():_n=_n.replace(f'href="/{n}"',f'href="/{n}?v={h}"')
+    if _n!=_t:open(_f,'w',encoding='utf-8').write(_n)
