@@ -1099,7 +1099,7 @@ print('built')
 
 # --- standalone post-process: serve from domain root, no outside links ---
 import shutil
-OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
+OUT=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 for d,_,fs in os.walk(ROOT):
     for f in fs:
         if not f.endswith(('.html','.css')):continue
