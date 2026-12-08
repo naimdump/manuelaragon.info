@@ -98,6 +98,7 @@ nav a:hover{color:var(--navy)}.hp nav a.on{color:#fff;background:var(--navy)}
 nav:not(.secs) a.on::after{display:none}
 @media(max-width:820px){.hp{padding:0 8px;justify-content:center}.hp .logo,.hp .ct{display:none}.hp .ni{display:block}.hp nav{display:flex!important;position:static!important;left:auto;top:auto;transform:none!important;flex-direction:row!important;margin:0!important;background:none!important;box-shadow:none!important;padding:0!important;gap:2px}.hp nav a{padding:9px 13px;font-size:13px;border-radius:6px}}
 @media(max-width:400px){.hp nav a{padding:9px 9px;font-size:12.5px}}@media(max-width:360px){.hp nav a{padding:9px 7px;font-size:12px}}@media(max-width:330px){.hp nav a{padding:9px 5px;font-size:11.5px}}
+@media(max-width:820px){header{padding-top:0!important}.hp{border-radius:0 0 16px 16px;height:calc(54px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);box-shadow:inset 0 -1px 0 var(--line),0 10px 24px -12px rgba(11,35,80,.25)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 '''
 def mag_html(m,mw=None):
