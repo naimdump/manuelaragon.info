@@ -101,8 +101,8 @@ def mag_html(m,mw=None):
 def clip_html(p,cw=None):
     st=f' style="--cw:{cw}"' if cw else ''
     return f'<div class="clip"{st}><div class="o">{e(p[0])}</div><div class="d">{e(p[1])}</div><hr><div class="h">{e(p[2])}</div></div>'
-NAVHTML=f'<nav><a href="{B}/#me">About</a><a href="{B}/#books">Books</a><a href="{B}/#awards">Awards</a><a href="{B}/#magazines">Magazines</a><a class="ni" href="{B}/info/">Info</a></nav>'
-SECNAV='<nav class="secs" id="secnav"><a href="#me" class="on">About</a><a href="#books">Books</a><a href="#awards">Awards</a><a href="#magazines">Magazines</a><a class="ni" href="/manuel-aragon/info/">Info</a><span class="ind" id="ind"></span></nav>'
+NAVHTML=f'<nav><a href="{B}/">About</a><a href="{B}/books">Books</a><a href="{B}/awards">Awards</a><a href="{B}/magazines">Magazines</a><a class="ni" href="{B}/info/">Info</a></nav>'
+SECNAV='<nav class="secs" id="secnav"><a href="/manuel-aragon/" class="on">About</a><a href="/manuel-aragon/books">Books</a><a href="/manuel-aragon/awards">Awards</a><a href="/manuel-aragon/magazines">Magazines</a><a class="ni" href="/manuel-aragon/info/">Info</a><span class="ind" id="ind"></span></nav>'
 SFX_JS=r"""<script>window.SFX=(()=>{let a=null,nb=null;const C=window.AudioContext||window.webkitAudioContext;
 const get=()=>{if(!C)return null;if(!a){a=new C();const n=a.sampleRate*1.2;nb=a.createBuffer(1,n,a.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1}if(a.state!=='running')a.resume();return a};
 ['pointerdown','touchstart','keydown','wheel'].forEach(ev=>addEventListener(ev,get,{passive:true,capture:true}));
@@ -116,7 +116,7 @@ return{whoosh:run(t=>noise(t,.6,350,2600,1.2,.2)),back:run(t=>noise(t,.5,2200,40
 def page(title,desc,body,extra_css='',active=''):
     def na(slug,label):
         sec={'library':'books','award-room':'awards','cover-room':'magazines'}[slug]
-        return f'<a href="{B}/#{sec}">{label}</a>'
+        return f'<a href="{B}/{sec}">{label}</a>'
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -135,7 +135,7 @@ def page(title,desc,body,extra_css='',active=''):
 <style>{extra_css}</style>
 </head>
 <body>
-<header><div class="wrap"><div class="hp"><a class="logo" href="{B}/"><i>MA</i><span>Manuel R. Aragon</span></a><nav><a href="{B}/#me">About</a>{na("library","Books")}{na("award-room","Awards")}{na("cover-room","Magazines")}<a class="ni{" on" if active=="info" else ""}" href="{B}/info/">Info</a></nav><a class="ct{" on" if active=="info" else ""}" href="{B}/info/" aria-label="Info and contact" title="Info and contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a></div></div></header>
+<header><div class="wrap"><div class="hp"><a class="logo" href="{B}/"><i>MA</i><span>Manuel R. Aragon</span></a><nav><a href="{B}/">About</a>{na("library","Books")}{na("award-room","Awards")}{na("cover-room","Magazines")}<a class="ni{" on" if active=="info" else ""}" href="{B}/info/">Info</a></nav><a class="ct{" on" if active=="info" else ""}" href="{B}/info/" aria-label="Info and contact" title="Info and contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a></div></div></header>
 {body}
 <footer><div class="wrap"><span>© 2026 Manuel R. Aragon</span><span>Tax specialist · Author · Entrepreneur</span></div></footer>
 </body>
@@ -757,7 +757,7 @@ HOME_JS=r"""<style>html,body{overscroll-behavior:none}</style><script>
 const track=document.getElementById('track'),secs=[...track.children],dl=[...document.querySelectorAll('#dots a')],sn=[...document.querySelectorAll('#secnav a:not(.ni)')],ind=document.getElementById('ind');
 function mark(i){sn.forEach((a,k)=>a.classList.toggle('on',k===i));const a=sn[i];if(a){ind.style.width=a.offsetWidth+'px';ind.style.transform=`translateX(${a.offsetLeft}px)`}}
 sn.forEach((a,k)=>a.onclick=e=>{e.preventDefault();go(k)});addEventListener('resize',()=>mark(cur));let cur=0,lock=0,wl=0,armed=true,acc=0,la=0;
-function go(i){if(i>secs.length-1&&cur===secs.length-1&&matchMedia('(max-width:820px)').matches){if(!go.nav){go.nav=1;location.href=document.querySelector('#secnav .ni').href}return}i=Math.max(0,Math.min(secs.length-1,i));if(i===cur)return;secs[cur].classList.remove('on');cur=i;document.body.dataset.sec=secs[i].id;secs[i].classList.add('on');dl.forEach((d,k)=>d.classList.toggle('on',k===i));mark(i);lock=performance.now()+800;history.replaceState(null,'',i?'#'+secs[i].id:location.pathname)}
+function go(i){if(i>secs.length-1&&cur===secs.length-1&&matchMedia('(max-width:820px)').matches){if(!go.nav){go.nav=1;location.href=document.querySelector('#secnav .ni').href}return}i=Math.max(0,Math.min(secs.length-1,i));if(i===cur)return;secs[cur].classList.remove('on');cur=i;try{history.replaceState(null,'',i?'/manuel-aragon/'+secs[i].id:'/manuel-aragon/')}catch(e){}document.body.dataset.sec=secs[i].id;secs[i].classList.add('on');dl.forEach((d,k)=>d.classList.toggle('on',k===i));mark(i);lock=performance.now()+800}
 dl.forEach((d,k)=>{d.onclick=e=>{e.preventDefault();go(k)}});dl[0].classList.add('on');
 const inner=e=>{const sc=e.target.closest&&e.target.closest('.scr');return sc&&sc.scrollHeight>sc.clientHeight+4?sc:null};
 addEventListener('wheel',e=>{if(document.body.classList.contains('ov')){e.preventDefault();return}const sc=inner(e);const d=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX;
@@ -785,7 +785,7 @@ const draw=()=>{const sw=sg[0].getBoundingClientRect().width||sg[0].offsetWidth;
 const run=()=>requestAnimationFrame(draw);(document.fonts&&document.fonts.load?document.fonts.load('700 16px Inter').then(run,run):run());let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,200)})})();
 
 secs[0].classList.add('on');document.fonts.ready.then(()=>mark(cur));mark(0);
-const h=location.hash&&secs.findIndex(x=>'#'+x.id===location.hash);if(h>0){secs.forEach(x=>x.style.transition='none');go(h);track.offsetHeight;secs.forEach(x=>x.style.transition='')}
+const pid=location.pathname.replace(/\/+$/,'').split('/').pop()||location.hash.slice(1);const h=pid?secs.findIndex(x=>x.id===pid):-1;if(h>0){secs.forEach(x=>x.style.transition='none');go(h);track.offsetHeight;secs.forEach(x=>x.style.transition='')}
 </script>"""
 write(f'{ROOT}/index.html',page("Manuel R. Aragon","Manuel R. Aragon: tax specialist, author, entrepreneur.",home+HOME_JS.replace('__BELTNAMES__',json.dumps(BELTN[:len(BELTN)//2]))+RACK_JS+AW3_JS+bov_js(),HOME_CSS+SHELF_CSS+LIBHOME+RACK_CSS+WALL_CSS+AW3_CSS+NEWS_CSS+BOV_CSS+WSL_CSS+GW_CSS).replace('<footer>','<footer style="display:none">').replace(NAVHTML,SECNAV))
 
@@ -869,7 +869,7 @@ INFO_CSS=r"""
 html,body{height:auto!important;overflow:auto!important}body{display:block!important}
 .inf{padding:28px 0 64px}
 .inf .k{display:block;font:600 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
-.inf h1{margin:10px 0 0;font-size:clamp(32px,4vw,48px);line-height:1.06}
+.ih{text-align:center}.inf .ih .lead{margin:10px auto 0}.inf h1{margin:0;font-size:clamp(32px,4vw,48px);line-height:1.06}
 .inf .lead{margin:12px 0 0;max-width:52ch;font:400 16px/1.6 var(--sans);color:var(--mut)}
 .ig{display:grid;grid-template-columns:1.35fr 1fr;gap:20px;margin-top:28px;align-items:start}
 .card{padding:28px;border-radius:var(--rad2);background:#fff;box-shadow:inset 0 0 0 1px var(--line),0 12px 30px rgba(11,35,80,.06)}
@@ -914,7 +914,7 @@ TERMS="""<h3>Use of this site</h3><p>The content on this site is provided for ge
 FORM_TO="__CONTACT_EMAIL__"
 offs=''.join(f'<div class="card off"><i>{PIN}</i><div><b>{e(t)}</b><span>{e(a)}</span></div></div>' for t,a in OFFS)+f'<div class="card off"><i>{CLK}</i><div><b>Hours</b><span>Monday to Sunday, 24/7</span></div></div>'
 body=f"""<main class="inf"><div class="wrap">
-<div class="k">Info</div><h1>Get in touch.</h1><p class="lead">For tax help, speaking, interviews or press, send Manuel a message and he'll get back to you.</p>
+<div class="ih"><h1>Get in touch.</h1><p class="lead">Tax help, speaking or press: send Manuel a message.</p></div>
 <div class="ig"><div class="card"><h2>Send a message</h2><p class="sub">All fields are required.</p>
 <form class="cf" id="cf" novalidate><input class="hp-f" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label>
@@ -932,9 +932,12 @@ try{{const r=await fetch('https://formsubmit.co/ajax/{FORM_TO}',{{method:'POST',
 write(f'{ROOT}/info/index.html',page("Info · Manuel R. Aragon","Contact Manuel R. Aragon, plus the privacy policy and terms of use for this website.",body,INFO_CSS,'info').replace('<footer>','<footer style="display:none">'))
 os.makedirs(f'{ROOT}/contact',exist_ok=True)
 open(f'{ROOT}/contact/index.html','w').write(f'<!doctype html><meta charset="utf-8"><title>Info · Manuel R. Aragon</title><meta http-equiv="refresh" content="0;url={B}/info/"><link rel="canonical" href="{B}/info/"><a href="{B}/info/">Info</a>')
+_home=open(f'{ROOT}/index.html').read()
+for _sec in ['books','awards','magazines']:
+    os.makedirs(f'{ROOT}/{_sec}',exist_ok=True);open(f'{ROOT}/{_sec}/index.html','w').write(_home)
 for _slug,_sec in [('library','books'),('award-room','awards'),('cover-room','magazines')]:
     os.makedirs(f'{ROOT}/{_slug}',exist_ok=True)
-    open(f'{ROOT}/{_slug}/index.html','w').write(f'<!doctype html><meta charset="utf-8"><title>Manuel R. Aragon</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={B}/#{_sec}"><script>location.replace("{B}/#{_sec}")</script><a href="{B}/#{_sec}">Continue</a>')
+    open(f'{ROOT}/{_slug}/index.html','w').write(f'<!doctype html><meta charset="utf-8"><title>Manuel R. Aragon</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={B}/{_sec}"><script>location.replace("{B}/{_sec}")</script><a href="{B}/{_sec}">Continue</a>')
 open(f'{ROOT}/site.css','w').write(CSS)
 print('built')
 
