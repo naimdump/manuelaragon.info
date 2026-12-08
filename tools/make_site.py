@@ -781,7 +781,7 @@ header{position:fixed;left:0;right:0;background:transparent;border:0;-webkit-bac
  -webkit-mask-image:linear-gradient(90deg,transparent 2%,#000 24%,#000 76%,transparent 98%);mask-image:linear-gradient(90deg,transparent 2%,#000 24%,#000 76%,transparent 98%);opacity:0;transition:opacity 1.2s .5s}
 .hero.on .belt{opacity:1}
 .bring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;animation:belt 60s linear infinite}
-.crown{--cr:-14deg;position:absolute;left:39.2%;top:-2.58%;width:13.2%;aspect-ratio:900/619;z-index:2;transform:rotate(var(--cr));transform-origin:50% 100%;pointer-events:none;filter:drop-shadow(1px 4px 3px rgba(40,22,5,.38))}.crown.cbk{z-index:1;filter:none}
+.crown{--cr:5deg;position:absolute;left:38.01%;top:-4.19%;width:17.5%;aspect-ratio:1228/934;z-index:2;transform:rotate(var(--cr));transform-origin:55.94% 73.02%;pointer-events:none;filter:drop-shadow(2px 6px 4px rgba(40,22,5,.42))}.crown.cbk{z-index:1;filter:none}
 .crown img{display:block;width:100%;height:100%}
 .crown .gl{position:absolute;inset:0;-webkit-mask:url(/manuel-aragon/img/crown.webp) center/100% 100% no-repeat;mask:url(/manuel-aragon/img/crown.webp) center/100% 100% no-repeat;background:linear-gradient(110deg,transparent 38%,rgba(255,250,215,.0) 42%,rgba(255,250,215,.85) 50%,rgba(255,250,215,0) 58%,transparent 62%) 0 0/300% 100% no-repeat;animation:cgl 3.6s ease-in-out infinite;mix-blend-mode:screen}
 @keyframes cgl{0%{background-position:120% 0}55%,100%{background-position:-20% 0}}
@@ -790,7 +790,7 @@ header{position:fixed;left:0;right:0;background:transparent;border:0;-webkit-bac
 #sky{position:fixed;left:0;right:0;top:0;height:200vh;z-index:0;pointer-events:none;will-change:transform;background:linear-gradient(180deg,#3F86D6 0%,#79B3EA 22%,#B9DBF5 40%,#E4F0FA 52%,#F7F9FC 62%,#F7F9FC 100%)}
 #sky canvas{position:absolute;left:0;top:0;width:100%;height:100vh;-webkit-mask-image:linear-gradient(#000 55%,transparent 100%);mask-image:linear-gradient(#000 55%,transparent 100%)}
 body.sky .hint{color:#fff}
-.skc{position:fixed;left:0;top:0;z-index:4;pointer-events:none;will-change:transform;transform-origin:50% 100%}
+.skc{position:fixed;left:0;top:0;z-index:4;pointer-events:none;will-change:transform;transform-origin:55.94% 73.02%}
 .skc img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 24px rgba(20,40,90,.35))}
 .skc .gl{position:absolute;inset:0;-webkit-mask:url(/manuel-aragon/img/crown-back.webp) center/100% 100% no-repeat;mask:url(/manuel-aragon/img/crown-back.webp) center/100% 100% no-repeat;background:linear-gradient(110deg,transparent 40%,rgba(255,250,215,.85) 50%,transparent 60%) 0 0/300% 100% no-repeat;animation:cgl 3.6s ease-in-out infinite;mix-blend-mode:screen}
 .skp{position:fixed;left:0;top:0;z-index:3;pointer-events:none;white-space:nowrap;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.9);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);box-shadow:0 10px 26px rgba(20,50,110,.22),inset 0 1px 0 #fff;font:600 13.5px/1 var(--sans);color:var(--navy);will-change:transform,opacity}
@@ -842,13 +842,12 @@ const sparkle=()=>{const q=crown.getBoundingClientRect(),cx=q.left+q.width/2,cy=
  for(let i=0;i<34;i++){const an=Math.random()*7,v=Math.random()*5+2;P.push({t0:now+Math.random()*120,life:800+Math.random()*700,x:cx+(Math.random()-.5)*q.width*.6,y:cy,vx:Math.cos(an)*v,vy:Math.sin(an)*v-1.5,g:.06,r:Math.random()*8+4,col:Math.random()<.5?'#FFF4C2':'#E7C980'})}
  if(!fraf)fraf=requestAnimationFrame(floop)};
 let p=0,tp=0,landed=false,hold=0;const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,lerp=(a,b,t)=>a+(b-a)*t;
-const target=()=>{const prev=wrap.style.transform;wrap.style.transform='none';const r=crown.getBoundingClientRect(),cs=getComputedStyle(crown);wrap.style.transform=prev;return{x:r.left,y:r.top,w:crown.offsetWidth,h:crown.offsetHeight,cx:r.left+r.width/2,by:r.top+r.height}};
+const target=()=>{const prev=wrap.style.transform;wrap.style.transform='none';const hr=halo.getBoundingClientRect();wrap.style.transform=prev;return{x:hr.left+crown.offsetLeft,y:hr.top+crown.offsetTop,w:crown.offsetWidth,h:crown.offsetHeight}};
 let T=target();addEventListener('resize',()=>{clouds();fit();T=target()});
 const render=t=>{const e=ease(p),vh=innerHeight,vw=innerWidth;
  sky.style.transform=`translateY(${-e*100}vh)`;wrap.style.transform=`translateY(${(1-e)*92}vh)`;
- const sw=Math.min(vw*.5,vh*.42,420),fw=T.w,w=lerp(sw,fw,e),h=w*619/900;
- const sx=vw/2,sy=vh*.48+h/2+Math.sin(t/900)*10*(1-e);const x=lerp(sx,T.cx,e)-w/2,y=lerp(sy,T.by,e)-h;
- const rot=lerp(Math.sin(t/1300)*3,-14,e);sk.style.width=w+'px';sk.style.transform=`translate(${x}px,${y}px) rotate(${rot}deg)`;
+ const sw=Math.min(vw*.62,vh*.5,480),w=lerp(sw,T.w,e),h=w*934/1228;const x=lerp(vw/2-sw/2,T.x,e),y=lerp(vh*.46-sw*934/1228/2+Math.sin(t/900)*10,T.y,e);
+ const rot=lerp(Math.sin(t/1300)*3,5,e);sk.style.width=w+'px';sk.style.transform=`translate(${x}px,${y}px) rotate(${rot}deg)`;
  sk.style.opacity=landed?0:1;
  const n=pills.length,cx=x+w/2,cy=y+h*.62,rx=lerp(Math.max(w*.95,Math.min(vw*.42,330)),w*1.6,e),ry=lerp(h*.42,h*.3,e),out=landed?1:0;
  pills.forEach((el,i)=>{const an=t/2600+i/n*Math.PI*2,z=Math.sin(an),px=cx+Math.cos(an)*rx*(1+out*.8),py=cy+z*ry,sc=(.78+.22*(z+1)/2)*lerp(1,.7,e);
@@ -872,7 +871,7 @@ home=f"""<div class="dots" id="dots"><a href="#me"></a><a href="#books"></a><a h
 <div id="track"><section class="scr hero" id="me"><div class="wrap"><div class="g"><div>
 <h1><span><i>Manuel R.</i></span><span><i>Aragon</i></span></h1>
 <div class="role rv">Tax specialist, author and founder of Aragon Tax Return Services.</div></div>
-<div class="halo seat">{BELT}<div class="crown cbk" aria-hidden="true"><img src="{B}/img/crown-back.webp" alt="" width="900" height="619"></div><img class="me2" src="{B}/img/seated.webp" alt="Manuel R. Aragon" width="1000" height="1271" fetchpriority="high"><div class="crown" aria-hidden="true"><img src="{B}/img/crown.webp" alt="" width="900" height="619"><i class="gl"></i>{''.join(f'<b class="tw" style="--x:{x}%;--y:{y}%;--d:{d}s"></b>' for x,y,d in [(50,3,0),(20,27,1.2),(80,27,.6),(50,33,1.8),(50,86,2.4),(7,83,.9),(93,83,1.5),(3,41,2.1)])}</div>
+<div class="halo seat">{BELT}<div class="crown cbk" aria-hidden="true"><img src="{B}/img/crown-back.webp" alt="" width="900" height="685"></div><img class="me2" src="{B}/img/seated.webp" alt="Manuel R. Aragon" width="1000" height="1271" fetchpriority="high"><div class="crown" aria-hidden="true"><img src="{B}/img/crown.webp" alt="" width="900" height="685"><i class="gl"></i>{''.join(f'<b class="tw" style="--x:{x}%;--y:{y}%;--d:{d}s"></b>' for x,y,d in [(47,1,0),(17,27,1.2),(78,9,.6),(59,59,1.8),(28,72,2.4),(90,59,.9),(56,46,1.5)])}</div>
 </div></div></div></section>
 <section class="scr libscr" id="books"><div class="wrap"><div class="lhead rv"><div class="k">The library</div><h2 class="ttl">Books</h2></div>
 <div class="lib"><div class="cabw"><span class="lhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 9.5a2 2 0 0 1 4 0V11"/><path d="M17 10.5a2 2 0 0 1 4 0V15a6 6 0 0 1-6 6h-2a6 6 0 0 1-4.8-2.4L5 15.5a2 2 0 0 1 3-2.6L9 14"/></svg><span><span class="hc">Click</span><span class="ht">Tap</span> a book to open</span></span><img class="cabi" src="{B}/img/cabinet.webp" alt="The Aragon Library" width="1400" height="891"><img class="cabi cabm" src="{B}/img/cabinet-m.webp" alt="" width="900" height="1096" loading="lazy"><div class="row">{''.join(f'<div class="cell">{b3(BOOKS[j])}</div>' for j in SHELF)}</div></div><div class="labels">{''.join(lab(BOOKS[j]) for j in SHELF)}</div></div></div></section>
