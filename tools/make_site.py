@@ -781,7 +781,7 @@ header{position:fixed;left:0;right:0;background:transparent;border:0;-webkit-bac
  -webkit-mask-image:linear-gradient(90deg,transparent 2%,#000 24%,#000 76%,transparent 98%);mask-image:linear-gradient(90deg,transparent 2%,#000 24%,#000 76%,transparent 98%);opacity:0;transition:opacity 1.2s .5s}
 .hero.on .belt{opacity:1}
 .bring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;animation:belt 60s linear infinite}
-.crown{--cr:-9deg;position:absolute;left:39.2%;top:-2.75%;width:17.6%;aspect-ratio:900/619;z-index:2;transform:rotate(var(--cr));transform-origin:50% 100%;pointer-events:none;filter:drop-shadow(1px 4px 3px rgba(40,22,5,.38))}.crown.cbk{z-index:1;filter:none}
+.crown{--cr:-14deg;position:absolute;left:39.2%;top:-2.58%;width:13.2%;aspect-ratio:900/619;z-index:2;transform:rotate(var(--cr));transform-origin:50% 100%;pointer-events:none;filter:drop-shadow(1px 4px 3px rgba(40,22,5,.38))}.crown.cbk{z-index:1;filter:none}
 .crown img{display:block;width:100%;height:100%}
 .crown .gl{position:absolute;inset:0;-webkit-mask:url(/manuel-aragon/img/crown.webp) center/100% 100% no-repeat;mask:url(/manuel-aragon/img/crown.webp) center/100% 100% no-repeat;background:linear-gradient(110deg,transparent 38%,rgba(255,250,215,.0) 42%,rgba(255,250,215,.85) 50%,rgba(255,250,215,0) 58%,transparent 62%) 0 0/300% 100% no-repeat;animation:cgl 3.6s ease-in-out infinite;mix-blend-mode:screen}
 @keyframes cgl{0%{background-position:120% 0}55%,100%{background-position:-20% 0}}
@@ -848,7 +848,7 @@ const render=t=>{const e=ease(p),vh=innerHeight,vw=innerWidth;
  sky.style.transform=`translateY(${-e*100}vh)`;wrap.style.transform=`translateY(${(1-e)*92}vh)`;
  const sw=Math.min(vw*.5,vh*.42,420),fw=T.w,w=lerp(sw,fw,e),h=w*619/900;
  const sx=vw/2,sy=vh*.48+h/2+Math.sin(t/900)*10*(1-e);const x=lerp(sx,T.cx,e)-w/2,y=lerp(sy,T.by,e)-h;
- const rot=lerp(Math.sin(t/1300)*3,-9,e);sk.style.width=w+'px';sk.style.transform=`translate(${x}px,${y}px) rotate(${rot}deg)`;
+ const rot=lerp(Math.sin(t/1300)*3,-14,e);sk.style.width=w+'px';sk.style.transform=`translate(${x}px,${y}px) rotate(${rot}deg)`;
  sk.style.opacity=landed?0:1;
  const n=pills.length,cx=x+w/2,cy=y+h*.62,rx=lerp(Math.max(w*.95,Math.min(vw*.42,330)),w*1.6,e),ry=lerp(h*.42,h*.3,e),out=landed?1:0;
  pills.forEach((el,i)=>{const an=t/2600+i/n*Math.PI*2,z=Math.sin(an),px=cx+Math.cos(an)*rx*(1+out*.8),py=cy+z*ry,sc=(.78+.22*(z+1)/2)*lerp(1,.7,e);
