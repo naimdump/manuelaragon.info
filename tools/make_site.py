@@ -476,7 +476,12 @@ AW3_CSS=r"""
 """
 def frame(i,t,o,y,on=False):
     return f'<div class="fr{" on" if on else ""}"><i class="wire"></i><i class="nail"></i><div class="bx"><div class="mat">{badge(i,t,o,y)}</div></div></div>'
-def aw3(pre):
+def aw3(pre,full=False):
+    if full:
+        slots='<div class="slots">'+''.join(f'<div class="fx" data-i="{i}">{frame(i,t,o,y).replace(f"b{i}",f"{pre}x{i}")}</div>' for i,(t,o,y) in enumerate(AWARDS))+'</div>'
+        grid=''.join(f'<button class="gi{" on" if i==0 else ""}" type="button" data-i="{i}">{html.escape(t)}</button>' for i,(t,o,y) in enumerate(AWARDS))
+        lamps='<div class="lamps">'+''.join(f'<img class="lmp" style="--k:{k}" src="/manuel-aragon/img/lamp.webp" alt="" width="900" height="371">' for k in (-1,0,1))+'</div>'
+        return f'<div class="awx gwx full"><div class="gw"><img class="gwi" src="/manuel-aragon/img/wall-full.webp" alt="Award wall" width="1448" height="1086">{slots}{lamps}<button class="arr l" type="button" aria-label="Previous">{LA}</button><button class="arr r" type="button" aria-label="Next">{RA}</button><div class="aws">{grid}</div></div></div>'
     slots='<div class="slots">'+''.join(f'<div class="fx" data-i="{i}">{frame(i,t,o,y).replace(f"b{i}",f"{pre}x{i}")}</div>' for i,(t,o,y) in enumerate(AWARDS))+'</div>'
     grid=''.join(f'<button class="gi{" on" if i==0 else ""}" type="button" data-i="{i}">{html.escape(t)}</button>' for i,(t,o,y) in enumerate(AWARDS))
     return f'<div class="awx gwx"><div class="gw"><img class="gwi" src="/manuel-aragon/img/wall.webp" alt="Award wall" width="1600" height="900"><img class="gwi gwm" src="/manuel-aragon/img/wall-m.webp" alt="" width="1122" height="1402">{slots}<button class="arr l" type="button" aria-label="Previous">{LA}</button><button class="arr r" type="button" aria-label="Next">{RA}</button><div class="aws">{grid}</div></div></div>'
@@ -518,6 +523,17 @@ GW_CSS=r"""
 @media(max-width:350px) and (orientation:portrait){.gwx{--gw:calc(100vw - 24px)}}
 @media(max-width:820px) and (orientation:portrait) and (max-height:740px){.gwx{--gh:min(calc(var(--gw)*1.4),calc(100svh - 130px))}}
 @media(max-height:500px){.gwx{--gw:min(92vw,calc((100svh - 150px)*1.778))}.gwx .rcap{margin-top:6px}}
+#awards{padding:0!important}#awards>.wrap{max-width:none;padding:0;margin:0;height:100%}#awards .lib{height:100%}
+.gwx.full{--iw:max(100vw,calc(100svh*1.3333));--ih:max(100svh,calc(100vw*.75));--ledge:calc(var(--ih)*.07);--top:92px;--bot:calc(var(--ledge) + 124px);
+ --FW:min(330px,calc(var(--iw)*.2),calc((100svh - var(--top) - var(--bot))/1.5));--ft:calc(var(--top) + (100svh - var(--top) - var(--bot) - var(--FW)*1.5)/2 + var(--FW)*.3);height:100%;width:100%}
+.gwx.full .gw{width:100%;height:100%;aspect-ratio:auto;border-radius:0;box-shadow:none}
+.gwx.full .gwi{object-fit:cover;object-position:50% 100%}
+.gwx.full .slots{--sp:calc(var(--iw)/3);--fwp:var(--FW)}
+.gwx.full .fx{--fw:var(--FW);top:var(--ft);width:var(--FW)}
+.gwx.full .lamps{position:absolute;inset:0;pointer-events:none;z-index:2}
+.gwx.full .lmp{position:absolute;width:calc(var(--FW)*.82);height:auto;left:calc(50% - var(--FW)*.41 + var(--k)*var(--iw)/3);top:calc(var(--ft) - var(--FW)*.3)}
+.gwx.full .arr{bottom:calc(var(--ledge) + 64px)}.gwx.full .aws{left:0;right:0;bottom:calc(var(--ledge) + 12px)}
+@media(max-width:820px) and (orientation:portrait){.gwx.full{--top:84px;--FW:min(calc(100vw - 110px),calc(var(--iw)*.235),calc((100svh - var(--top) - var(--bot))/1.5))}.gwx.full .gw{height:100%}.gwx.full .gwi{display:block}.gwx.full .slots{--sp:calc(var(--iw)/3);--fwp:var(--FW)}.gwx.full .fx{top:var(--ft);width:var(--FW)}.gwx.full .arr{bottom:calc(var(--ledge) + 60px)}.gwx.full .aws{bottom:calc(var(--ledge) + 10px)}}
 """
 WSL_CSS=r"""
 .fr .wire{position:absolute;left:18%;right:18%;top:calc(var(--fw)*-.15);height:calc(var(--fw)*.15 + 4px);z-index:0;background:linear-gradient(to top left,transparent calc(50% - .8px),#7D838F calc(50% - .2px),#7D838F calc(50% + .2px),transparent calc(50% + .8px)) left/50% 100% no-repeat,linear-gradient(to top right,transparent calc(50% - .8px),#7D838F calc(50% - .2px),#7D838F calc(50% + .2px),transparent calc(50% + .8px)) right/50% 100% no-repeat}
@@ -775,7 +791,7 @@ home=f"""<div class="dots" id="dots"><a href="#me"></a><a href="#books"></a><a h
 </div></div></div></section>
 <section class="scr libscr" id="books"><div class="wrap"><div class="lhead rv"><div class="k">The library</div><h2 class="ttl">Books</h2></div>
 <div class="lib"><div class="cabw"><span class="lhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 9.5a2 2 0 0 1 4 0V11"/><path d="M17 10.5a2 2 0 0 1 4 0V15a6 6 0 0 1-6 6h-2a6 6 0 0 1-4.8-2.4L5 15.5a2 2 0 0 1 3-2.6L9 14"/></svg><span><span class="hc">Click</span><span class="ht">Tap</span> a book to open</span></span><img class="cabi" src="{B}/img/cabinet.webp" alt="The Aragon Library" width="1400" height="891"><img class="cabi cabm" src="{B}/img/cabinet-m.webp" alt="" width="900" height="1096" loading="lazy"><div class="row">{''.join(f'<div class="cell">{b3(BOOKS[j])}</div>' for j in SHELF)}</div></div><div class="labels">{''.join(lab(BOOKS[j]) for j in SHELF)}</div></div></div></section>
-<section class="scr libscr" id="awards"><div class="wrap"><div class="lib">{aw3("h")}</div></div></section>
+<section class="scr libscr" id="awards"><div class="wrap"><div class="lib">{aw3("h",True)}</div></div></section>
 <section class="scr libscr" id="magazines"><div class="wrap"><div class="lib mlib">{RACK_CAP}{rack()}</div></div></section><!--INFOSEC-->
 
 </div>
