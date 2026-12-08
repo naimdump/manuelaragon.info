@@ -732,7 +732,7 @@ def scr(id_,stage,kick,ttl,meta,acts):
 MED=lambda i:f'<img src="{B}/img/cut/medal_{i}.webp" alt="{e(AWARDS[i][0])}" width="388" height="986" decoding="async">'
 BELTN=["IAOTP","Global Tax Leaders","Marquis Who's Who","Azteca University","The Silicon Review","Passion Vista","Brainz Magazine","Benzinga","Under30CEO"]*2
 BELT='<div class="belt" aria-hidden="true"><div class="bring">'+''.join(f'<span class="sg" style="--a:{k*360/72:.3f}deg;--k:{k}"></span>' for k in range(72))+'</div></div>'
-home=f"""<div class="dots" id="dots"><a href="#me"></a><a href="#books"></a><a href="#awards"></a><a href="#magazines"></a></div>
+home=f"""<div class="dots" id="dots"><a href="#me"></a><a href="#books"></a><a href="#awards"></a><a href="#magazines"></a><a href="#info"></a></div>
 <div id="track"><section class="scr hero" id="me"><div class="wrap"><div class="g"><div>
 <h1><span><i>Manuel R.</i></span><span><i>Aragon</i></span></h1>
 <div class="role rv">Tax specialist, author and founder of Aragon Tax Return Services.</div></div>
@@ -741,7 +741,7 @@ home=f"""<div class="dots" id="dots"><a href="#me"></a><a href="#books"></a><a h
 <section class="scr libscr" id="books"><div class="wrap"><div class="lhead rv"><div class="k">The library</div><h2 class="ttl">Books</h2></div>
 <div class="lib"><div class="cabw"><span class="lhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 9.5a2 2 0 0 1 4 0V11"/><path d="M17 10.5a2 2 0 0 1 4 0V15a6 6 0 0 1-6 6h-2a6 6 0 0 1-4.8-2.4L5 15.5a2 2 0 0 1 3-2.6L9 14"/></svg><span><span class="hc">Click</span><span class="ht">Tap</span> a book to open</span></span><img class="cabi" src="{B}/img/cabinet.webp" alt="The Aragon Library" width="1400" height="891"><img class="cabi cabm" src="{B}/img/cabinet-m.webp" alt="" width="900" height="1096" loading="lazy"><div class="row">{''.join(f'<div class="cell">{b3(BOOKS[j])}</div>' for j in SHELF)}</div></div><div class="labels">{''.join(lab(BOOKS[j]) for j in SHELF)}</div></div></div></section>
 <section class="scr libscr" id="awards"><div class="wrap"><div class="lib">{aw3("h")}</div></div></section>
-<section class="scr libscr" id="magazines"><div class="wrap"><div class="lhead rv"><div class="k">On the cover</div><h2 class="ttl">Magazines</h2></div><div class="lib">{rack()}{RACK_CAP}</div></div></section>
+<section class="scr libscr" id="magazines"><div class="wrap"><div class="lhead rv"><div class="k">On the cover</div><h2 class="ttl">Magazines</h2></div><div class="lib">{rack()}{RACK_CAP}</div></div></section><!--INFOSEC-->
 
 </div>
 <div class="hint"><i></i>Scroll</div>
@@ -754,18 +754,18 @@ LIBHOME=r"""
 @media(max-width:820px){.lhead{margin-bottom:2svh}.libscr .ttl{font-size:28px}}
 """
 HOME_JS=r"""<style>html,body{overscroll-behavior:none}</style><script>
-const track=document.getElementById('track'),secs=[...track.children],dl=[...document.querySelectorAll('#dots a')],sn=[...document.querySelectorAll('#secnav a:not(.ni)')],ind=document.getElementById('ind');
+const track=document.getElementById('track'),secs=[...track.children],dl=[...document.querySelectorAll('#dots a')],sn=[...document.querySelectorAll('#secnav a')],ind=document.getElementById('ind');
 function mark(i){sn.forEach((a,k)=>a.classList.toggle('on',k===i));const a=sn[i];if(a){ind.style.width=a.offsetWidth+'px';ind.style.transform=`translateX(${a.offsetLeft}px)`}}
-sn.forEach((a,k)=>a.onclick=e=>{e.preventDefault();go(k)});addEventListener('resize',()=>mark(cur));let cur=0,lock=0,wl=0,armed=true,acc=0,la=0;
-function go(i){if(i>secs.length-1&&cur===secs.length-1&&matchMedia('(max-width:820px)').matches){if(!go.nav){go.nav=1;location.href=document.querySelector('#secnav .ni').href}return}i=Math.max(0,Math.min(secs.length-1,i));if(i===cur)return;secs[cur].classList.remove('on');cur=i;try{history.replaceState(null,'',i?'/manuel-aragon/'+secs[i].id:'/manuel-aragon/')}catch(e){}document.body.dataset.sec=secs[i].id;secs[i].classList.add('on');dl.forEach((d,k)=>d.classList.toggle('on',k===i));mark(i);lock=performance.now()+800}
+sn.forEach((a,k)=>a.onclick=e=>{e.preventDefault();go(k)});window.__goInfo=()=>go(secs.length-1);addEventListener('resize',()=>mark(cur));let cur=0,lock=0,wl=0,armed=true,acc=0,la=0;
+function go(i){i=Math.max(0,Math.min(secs.length-1,i));if(i===cur)return;secs[cur].classList.remove('on');cur=i;try{history.replaceState(null,'',i?'/manuel-aragon/'+secs[i].id:'/manuel-aragon/')}catch(e){}document.body.dataset.sec=secs[i].id;secs[i].classList.add('on');dl.forEach((d,k)=>d.classList.toggle('on',k===i));mark(i);lock=performance.now()+800}
 dl.forEach((d,k)=>{d.onclick=e=>{e.preventDefault();go(k)}});dl[0].classList.add('on');
 const inner=e=>{const sc=e.target.closest&&e.target.closest('.scr');return sc&&sc.scrollHeight>sc.clientHeight+4?sc:null};
 addEventListener('wheel',e=>{if(document.body.classList.contains('ov')){e.preventDefault();return}const sc=inner(e);const d=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX;
  if(sc){if((d>0&&sc.scrollTop+sc.clientHeight<sc.scrollHeight-2)||(d<0&&sc.scrollTop>0))return}
  e.preventDefault();const t=performance.now(),gap=t-wl,a=Math.abs(d);wl=t;if(gap>350||(t>lock&&a>15&&a>la*1.6)){armed=true;acc=0}la=a;if(!armed||t<lock)return;acc+=d;if(Math.abs(acc)<40)return;armed=false;go(cur+(acc>0?1:-1));acc=0},{passive:false});
 addEventListener('keydown',e=>{if(document.body.classList.contains('ov'))return;if(['ArrowDown','ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}});
-let sx=null,sy=0;addEventListener('touchstart',e=>{if(e.target.closest('a,button'))return;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
-addEventListener('touchend',e=>{if(sx===null||document.body.classList.contains('ov')){sx=null;return}const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dy)<50||Math.abs(dy)<Math.abs(dx)*1.2||performance.now()<lock)return;const sc=inner(e);if(sc)return;go(cur+(dy<0?1:-1))});
+let sx=null,sy=0,st0=0;addEventListener('touchstart',e=>{if(e.target.closest('a,button,input,textarea'))return;sx=e.touches[0].clientX;sy=e.touches[0].clientY;const s0=inner(e);st0=s0?s0.scrollTop:0},{passive:true});
+addEventListener('touchend',e=>{if(sx===null||document.body.classList.contains('ov')){sx=null;return}const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dy)<50||Math.abs(dy)<Math.abs(dx)*1.2||performance.now()<lock)return;const sc=inner(e);if(sc){if(dy>0&&sc.scrollTop<=0&&st0<=0)go(cur-1);return}go(cur+(dy<0?1:-1))});
 const hl=document.querySelector('.halo.seat');const hw=()=>hl&&hl.style.setProperty('--hw',hl.offsetWidth+'px');hw();addEventListener('resize',hw);
 (()=>{const belt=document.querySelector('.belt');if(!belt)return;const sg=[...belt.querySelectorAll('.sg')],N=sg.length,NAMES=__BELTNAMES__;
 const draw=()=>{const sw=sg[0].getBoundingClientRect().width||sg[0].offsetWidth;const bh=sg[0].offsetHeight;if(!bh)return;const step=parseFloat(getComputedStyle(belt).getPropertyValue('--bw'))||0;
@@ -867,7 +867,7 @@ OFFS=[("Thornton, Colorado","14350 Ivanhoe St, Thornton, CO 80602"),("Houston, T
 offs=''.join(f'<div class="off"><i>{PIN}</i><div><b>{e(t)}</b><span>{e(a)}</span></div></div>' for t,a in OFFS)+f'<div class="off"><i>{CLK}</i><div><b>Hours</b><span>Monday to Sunday, 24/7</span></div></div>'
 INFO_CSS=r"""
 html,body{height:auto!important;overflow:auto!important}body{display:block!important}
-.inf{padding:28px 0 64px}
+.inf{padding-top:28px;padding-bottom:64px}
 .inf .k{display:block;font:600 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
 .ih{text-align:center}.inf .ih .lead{margin:10px auto 0}.inf h1{margin:0;font-size:clamp(32px,4vw,48px);line-height:1.06}
 .inf .lead{margin:12px 0 0;max-width:52ch;font:400 16px/1.6 var(--sans);color:var(--mut)}
@@ -880,10 +880,10 @@ html,body{height:auto!important;overflow:auto!important}body{display:block!impor
 .cf input,.cf textarea{width:100%;box-sizing:border-box;padding:12px 14px;border:0;border-radius:var(--rad);background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);font:400 15px var(--sans);color:var(--ink);outline:none;transition:box-shadow .2s}
 .cf input:focus,.cf textarea:focus{box-shadow:inset 0 0 0 2px var(--navy)}
 .cf textarea{min-height:140px;resize:vertical}
-.cf .row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.cf button{border:0;cursor:pointer}
+.cf .frow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.cf button{border:0;cursor:pointer}
 .cf .msg{font:500 14px var(--sans);color:var(--mut)}.cf .msg.ok{color:#1F7A4D}.cf .msg.err{color:#B42318}
 .hp-f{position:absolute;left:-9999px}
-.side{display:grid;gap:12px}
+.iside{display:grid;gap:12px}
 .off{display:flex;gap:14px;align-items:flex-start;padding:20px}
 .off i{flex:none;width:40px;height:40px;border-radius:var(--rad);display:grid;place-items:center;color:var(--navy);background:var(--bg)}
 .off i svg{width:19px;height:19px}
@@ -896,7 +896,7 @@ html,body{height:auto!important;overflow:auto!important}body{display:block!impor
 .pane{display:none;margin-top:20px;font:400 15px/1.7 var(--sans);color:var(--ink);max-width:78ch}.pane.on{display:block}
 .pane h3{margin:22px 0 6px;font:700 15px var(--sans);color:var(--navy);letter-spacing:0}.pane h3:first-child{margin-top:0}
 .pane p{margin:0 0 10px}.pane .up{font-size:13px;color:var(--mut)}
-@media(max-width:820px){.inf{padding:18px 0 40px}.ig{grid-template-columns:1fr}.card{padding:20px}.cf{grid-template-columns:1fr}.tabs{display:flex}.tabs button{flex:1}}
+@media(max-width:820px){.inf{padding-top:18px;padding-bottom:40px}.ig{grid-template-columns:1fr}.card{padding:20px}.cf{grid-template-columns:1fr}.tabs{display:flex}.tabs button{flex:1}}
 """
 PRIV="""<h3>Overview</h3><p>This website shares information about Manuel R. Aragon: his books, awards and magazine features. It has no accounts or sign-up.</p>
 <h3>Contact form</h3><p>When you send a message, we receive your name, email address and message so we can reply. Messages are delivered by email through FormSubmit, a third-party form service. We use these details only to respond to you and do not sell or share them.</p>
@@ -919,8 +919,8 @@ body=f"""<main class="inf"><div class="wrap">
 <form class="cf" id="cf" novalidate><input class="hp-f" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label>
 <label class="full">Subject<input name="_subject" required></label><label class="full">Message<textarea name="message" required></textarea></label>
-<div class="row full"><button class="btn" type="submit">Send message{ARR}</button><span class="msg" role="status"></span></div></form></div>
-<div class="side">{offs}</div></div>
+<div class="frow full"><button class="btn" type="submit">Send message{ARR}</button><span class="msg" role="status"></span></div></form></div>
+<div class="iside">{offs}</div></div>
 <div class="card pol" id="policies"><div class="tabs" role="tablist"><button type="button" class="on" data-p="privacy">Privacy policy</button><button type="button" data-p="terms">Terms of use</button></div>
 <div class="pane on" id="privacy">{PRIV}</div><div class="pane" id="terms">{TERMS}</div></div>
 </div></main>
@@ -929,11 +929,17 @@ const f=document.getElementById('cf'),m=f.querySelector('.msg'),btn=f.querySelec
 f.addEventListener('submit',async ev=>{{ev.preventDefault();if(!f.checkValidity()){{m.className='msg err';m.textContent='Please fill in every field with a valid email.';return}}
 btn.disabled=true;m.className='msg';m.textContent='Sending…';const d=Object.fromEntries(new FormData(f));d._template='table';d._captcha='false';
 try{{const r=await fetch('https://formsubmit.co/ajax/{FORM_TO}',{{method:'POST',headers:{{'Content-Type':'application/json',Accept:'application/json'}},body:JSON.stringify(d)}});const j=await r.json().catch(()=>({{}}));if(!r.ok||String(j.success)==='false')throw 0;f.reset();m.className='msg ok';m.textContent='Thank you. Your message has been sent.'}}catch(e){{m.className='msg err';m.textContent='Sorry, the message could not be sent. Please try again.'}}btn.disabled=false}})}})()</script>"""
-write(f'{ROOT}/info/index.html',page("Info · Manuel R. Aragon","Contact Manuel R. Aragon, plus the privacy policy and terms of use for this website.",body,INFO_CSS,'info').replace('<footer>','<footer style="display:none">'))
+_bi=body.index('<div class="ih">');_be=body.index('</div></main>');INFO_INNER=body[_bi:_be];INFO_SCRIPT=body[body.index('<script>'):]
+_hp=f'{ROOT}/index.html';_h=open(_hp).read()
+_sec='<section class="scr infscr" id="info"><style>'+INFO_CSS.replace("html,body{height:auto!important;overflow:auto!important}body{display:block!important}","")+'.infscr{overflow-y:auto;align-items:flex-start;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.infscr>.wrap{padding-bottom:40px}body[data-sec=info] .hint{opacity:0}</style><div class="wrap inf">'+INFO_INNER+'</div></section>'
+assert '<!--INFOSEC-->' in _h
+_h=_h.replace('<!--INFOSEC-->',_sec).replace('</body>',INFO_SCRIPT+'</body>',1)
+_h=_h.replace('<a class="ct" href="/manuel-aragon/info/"','<a class="ct" href="/manuel-aragon/info/" onclick="if(window.__goInfo){event.preventDefault();__goInfo()}"')
+open(_hp,'w').write(_h)
 os.makedirs(f'{ROOT}/contact',exist_ok=True)
 open(f'{ROOT}/contact/index.html','w').write(f'<!doctype html><meta charset="utf-8"><title>Info · Manuel R. Aragon</title><meta http-equiv="refresh" content="0;url={B}/info/"><link rel="canonical" href="{B}/info/"><a href="{B}/info/">Info</a>')
 _home=open(f'{ROOT}/index.html').read()
-for _sec in ['books','awards','magazines']:
+for _sec in ['books','awards','magazines','info']:
     os.makedirs(f'{ROOT}/{_sec}',exist_ok=True);open(f'{ROOT}/{_sec}/index.html','w').write(_home)
 for _slug,_sec in [('library','books'),('award-room','awards'),('cover-room','magazines')]:
     os.makedirs(f'{ROOT}/{_slug}',exist_ok=True)
