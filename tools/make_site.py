@@ -28,7 +28,7 @@ ARR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.
 EXT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>'
 BACK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>'
 CSS=r'''
-:root{--navy:#0B2350;--ink:#14213D;--mut:#6B7A93;--line:rgba(11,35,80,.1);--amber:#F2B33D;--gold:#B8892E;--bg:#F2F5FA;--serif:"Playfair Display",Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--w:1120px;--rad:10px;--rad2:14px}
+:root{color-scheme:only light;--navy:#0B2350;--ink:#14213D;--mut:#6B7A93;--line:rgba(11,35,80,.1);--amber:#F2B33D;--gold:#B8892E;--bg:#F2F5FA;--serif:"Playfair Display",Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--w:1120px;--rad:10px;--rad2:14px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;
@@ -131,7 +131,7 @@ def page(title,desc,body,extra_css='',active=''):
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="only light"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Manuel R. Aragon"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="https://manuelraragon.com/"><meta property="og:image" content="https://manuelraragon.com/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manuel R. Aragon, tax specialist and author">
@@ -791,7 +791,7 @@ header{position:fixed;left:0;right:0;background:transparent;border:0;-webkit-bac
 #sky canvas{position:absolute;left:0;top:0;width:100%;height:100vh;-webkit-mask-image:linear-gradient(#000 55%,transparent 100%);mask-image:linear-gradient(#000 55%,transparent 100%)}
 body.sky:not(.landed) .hint{color:#fff}
 .skc{position:fixed;left:0;top:0;z-index:4;pointer-events:none;will-change:transform;transform-origin:55.94% 73.02%}
-.skc img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 24px rgba(20,40,90,.35))}
+.skc img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 24px rgba(20,40,90,.35))}.skc .kc{position:absolute;left:0;top:0}.skc.near img{filter:drop-shadow(1px 2px 1.5px rgba(25,12,0,.55)) drop-shadow(1px 7px 5px rgba(25,12,0,.3))}
 .skc .gl{position:absolute;inset:0;-webkit-mask:url(/manuel-aragon/img/crown-back.webp) center/100% 100% no-repeat;mask:url(/manuel-aragon/img/crown-back.webp) center/100% 100% no-repeat;background:linear-gradient(110deg,transparent 40%,rgba(255,250,215,.85) 50%,transparent 60%) 0 0/300% 100% no-repeat;animation:cgl 3.6s ease-in-out infinite;mix-blend-mode:screen}
 .skp{position:fixed;left:0;top:0;z-index:3;pointer-events:none;white-space:nowrap;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.9);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);box-shadow:0 10px 26px rgba(20,50,110,.22),inset 0 1px 0 #fff;font:600 13.5px/1 var(--sans);color:var(--navy);will-change:transform,opacity}
 .skp b{color:var(--gold);font-weight:800;margin-right:6px}
@@ -829,7 +829,7 @@ const clouds=()=>{const w=innerWidth,h=innerHeight,r=Math.min(2,devicePixelRatio
   for(let k=0;k<8;k++){const px=x+(rnd()-.5)*s*2,py=y+s*.18,rr=s*(.3+rnd()*.3);const gg=c.createRadialGradient(px,py,0,px,py,rr);gg.addColorStop(0,'rgba(160,190,225,.16)');gg.addColorStop(1,'rgba(160,190,225,0)');c.fillStyle=gg;c.beginPath();c.arc(px,py,rr,0,7);c.fill()}};
  const S=Math.max(w,h);[[.12,.2,.09,.75],[.85,.32,.1,.7],[.5,.08,.06,.5],[.3,.62,.13,.85],[.75,.72,.14,.85],[.05,.85,.12,.9],[.95,.92,.12,.9],[.55,.95,.15,.95]].forEach(([x,y,s,a])=>cloud(w*x,h*y,S*s,a))};
 clouds();
-const sk=document.createElement('div');sk.className='skc';sk.innerHTML='<img src="/manuel-aragon/img/crown-back.webp" alt=""><i class="gl"></i>';B.appendChild(sk);
+const sk=document.createElement('div');sk.className='skc';sk.innerHTML='<img class="kf" src="/manuel-aragon/img/crown-back.webp" alt=""><img class="kc" src="/manuel-aragon/img/crown.webp" alt=""><i class="gl"></i>';const kf=sk.querySelector('.kf'),kc=sk.querySelector('.kc');B.appendChild(sk);
 const pills=ACH.map(([b,t])=>{const e=document.createElement('div');e.className='skp';e.innerHTML=(b?`<b>${b}</b>`:'')+t;B.appendChild(e);return e});
 const cv=document.createElement('canvas');cv.id='ifx';B.appendChild(cv);const fx=cv.getContext('2d');let P=[],fraf=0;
 const fit=()=>{const r=devicePixelRatio||1;cv.width=innerWidth*r;cv.height=innerHeight*r;fx.setTransform(r,0,0,r,0,0)};fit();
@@ -848,14 +848,14 @@ const render=t=>{const e=ease(p),vh=innerHeight,vw=innerWidth;
  sky.style.transform=`translateY(${-e*100}vh)`;wrap.style.transform=`translateY(${(1-e)*92}vh)`;
  const sw=Math.min(vw*.62,vh*.5,480),w=lerp(sw,T.w,e),h=w*934/1228;const x=lerp(vw/2-sw/2,T.x,e),y=lerp(vh*.46-sw*934/1228/2+Math.sin(t/900)*10,T.y,e);
  const rot=lerp(Math.sin(t/1300)*3,5,e);sk.style.width=w+'px';sk.style.transform=`translate(${x}px,${y}px) rotate(${rot}deg)`;
- sk.style.opacity=landed?0:1;
+ sk.style.opacity=landed?0:1;const xf=Math.min(1,Math.max(0,(e-.55)/.4));kf.style.opacity=(1-xf).toFixed(3);kc.style.opacity=xf.toFixed(3);sk.classList.toggle('near',e>.9);const bk=document.querySelector('.crown.cbk');if(!landed&&bk){bk.style.visibility=e>.9?'visible':'';bk.style.opacity=e>.9?((e-.9)/.1).toFixed(3):''}
  const n=pills.length,cx=x+w/2,cy=y+h*.62,rx=lerp(Math.max(w*.95,Math.min(vw*.42,330)),w*1.6,e),ry=lerp(h*.42,h*.3,e),out=landed?1:0;
  pills.forEach((el,i)=>{const an=t/2600+i/n*Math.PI*2,z=Math.sin(an),px=cx+Math.cos(an)*rx*(1+out*.8),py=cy+z*ry,sc=(.78+.22*(z+1)/2)*lerp(1,.7,e);
-  el.style.transform=`translate(${px}px,${py}px) translate(-50%,-50%) scale(${sc})`;el.style.zIndex=z>0?5:3;el.style.opacity=((.55+.45*(z+1)/2)*(1-Math.max(0,(e-.85)/.15))).toFixed(3)});
+  el.style.transform=`translate(${px}px,${py}px) translate(-50%,-50%) scale(${sc})`;el.style.zIndex=z>0?5:3;el.style.visibility=landed?'hidden':'';el.style.opacity=((.55+.45*(z+1)/2)*(1-Math.max(0,(e-.85)/.15))).toFixed(3)});
  B.classList.toggle('skyon',e<1)};
 const tick=t=>{if(!onHero()){tp=1;p=1}const d=tp-p;p+=Math.abs(d)<.0005?d:d*.12;
  if(p>.999&&!landed){landed=true;B.classList.add('landed');crown.style.visibility='visible';document.querySelector('.crown.cbk').style.visibility='visible';if(onHero())sparkle();hold=performance.now()+800}
- if(p<.99&&landed){landed=false;B.classList.remove('landed');crown.style.visibility='';document.querySelector('.crown.cbk').style.visibility=''}
+ if(p<.99&&landed){landed=false;B.classList.remove('landed');crown.style.visibility=''}
  render(t);requestAnimationFrame(tick)};requestAnimationFrame(tick);
 const onHero=()=>!B.dataset.sec||B.dataset.sec==='me';
 const want=d=>{if(!onHero())return false;if(d>0&&(tp<1||!landed||performance.now()<hold))return true;if(d<0&&tp>0)return true;return false};
