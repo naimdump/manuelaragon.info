@@ -968,40 +968,6 @@ TERMS="""<h3>Use of this site</h3><p>The content on this site is provided for ge
 <h3>External links</h3><p>Links to other websites are provided for convenience. We do not control those sites and are not responsible for their content.</p>
 <h3>No warranty</h3><p>We aim to keep information accurate and current, but the site is provided as is, without guarantees of any kind.</p>
 <h3>Changes</h3><p>These terms may change from time to time. Continued use of the site means you accept the current version.</p><p class="up">Last updated: December 8, 2026</p>"""
-DESK_CSS=r"""
-#info{background:#2A1206 url(/manuel-aragon/img/desk.webp) center/cover no-repeat}
-#info .ig{gap:28px;align-items:start}
-#info .card{border-radius:3px;box-shadow:0 1px 1px rgba(0,0,0,.25),0 18px 30px -8px rgba(0,0,0,.55),0 40px 60px -30px rgba(0,0,0,.5)}
-#info .ig>.card{position:relative;padding:40px 44px 36px;transform:rotate(-.5deg);color:#2B2118;
- background:radial-gradient(120% 90% at 30% 0%,#FFFDF6 0%,#F6EEDB 60%,#EFE3C8 100%);}
-#info .ig>.card::before{content:"";position:absolute;inset:14px;border:1px solid rgba(150,110,50,.28);border-radius:0;pointer-events:none}
-#info .ig>.card h2{font:700 28px/1.15 'Playfair Display',Georgia,serif;color:#1F1710;letter-spacing:-.01em}
-#info .ig>.card .sub{color:#7A6A55;font-style:italic;font-family:'Playfair Display',Georgia,serif}
-#info .cf label{font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#8A7354}
-#info .cf input,#info .cf textarea{background:transparent;border-radius:0;padding:8px 2px;box-shadow:inset 0 -1px 0 rgba(80,55,25,.45);font:400 17px 'Playfair Display',Georgia,serif;color:#1F1710}
-#info .cf input:focus,#info .cf textarea:focus{box-shadow:inset 0 -2px 0 #6B1E1E}
-#info .cf textarea{min-height:120px;background:repeating-linear-gradient(transparent 0 31px,rgba(80,55,25,.18) 31px 32px);line-height:32px;padding-top:0}
-#info .cf .btn{gap:12px;padding:0 4px 0 0;background:none;color:#3A2716;font:600 15px 'Playfair Display',Georgia,serif;letter-spacing:.02em}
-#info .cf .btn svg{display:none}#info .cf .btn:hover{background:none}#info .cf .btn:disabled{opacity:.6}
-#info .seal{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:700 16px 'Playfair Display',Georgia,serif;color:rgba(255,215,200,.75);letter-spacing:.02em;text-shadow:0 -1px 0 rgba(0,0,0,.45),0 1px 0 rgba(255,160,140,.25);
- background:radial-gradient(circle at 35% 30%,#C4362F 0%,#9A1E1C 45%,#6E1212 80%,#541010 100%);box-shadow:inset 0 0 0 5px rgba(0,0,0,.12),inset 0 0 0 7px rgba(255,120,100,.14),0 0 0 3px #8A1A18,0 0 0 4px rgba(0,0,0,.15),2px 4px 6px rgba(0,0,0,.4);transition:transform .2s}
-#info .cf .btn:hover .seal{transform:rotate(-8deg) scale(1.04)}
-#info .cf .msg{color:#7A6A55}
-#info .iside{gap:18px;position:relative}
-#info .off{padding:22px 24px;background:linear-gradient(160deg,#FFFFFF,#F3EFE6);border-radius:3px}
-#info .off:nth-child(1){transform:rotate(1.2deg)}#info .off:nth-child(2){transform:rotate(-.8deg)}#info .off:nth-child(3){transform:rotate(.6deg)}
-#info .off i{background:none;color:#A57A2E;box-shadow:inset 0 0 0 1px rgba(165,122,46,.4);border-radius:50%}
-#info .off b{font:700 17px 'Playfair Display',Georgia,serif;color:#1F1710}
-#info .pen{display:block;width:min(100%,360px);height:auto;margin:6px auto 0;transform:rotate(-8deg);filter:drop-shadow(6px 14px 10px rgba(0,0,0,.45));pointer-events:none}
-#info .pols{gap:16px;margin-top:28px}
-#info .acc{border-radius:12px;color:#F1E3C4;background:linear-gradient(180deg,#4A2A17,#36200F);box-shadow:inset 0 0 0 1px rgba(255,220,160,.12),0 16px 28px -10px rgba(0,0,0,.6)}
-#info .acc::before{content:"";position:absolute}
-#info .acc summary{color:#EBD39A;font:700 18px 'Playfair Display',Georgia,serif;padding:20px 24px;border-radius:12px;outline:1px dashed rgba(235,211,154,.35);outline-offset:-7px}
-#info .acc .pane{margin:0 8px 8px;padding:24px 26px;border-radius:4px;max-width:none;background:linear-gradient(180deg,#FBF6EA,#F2E8D3);color:#2B2118}
-#info .acc .pane h3{color:#1F1710;font-family:'Playfair Display',Georgia,serif;font-size:17px}
-#info .acc .pane .up{color:#7A6A55}
-@media(max-width:820px){#info .ig>.card{padding:30px 24px 26px;transform:none}#info .ig>.card::before{inset:9px}#info .ig>.card h2{font-size:24px}#info .off{transform:none!important}#info .pen{width:240px;margin-top:2px}#info .acc .pane{padding:20px 18px}}
-"""
 FORM_TO="__CONTACT_EMAIL__"
 offs=''.join(f'<div class="card off"><i>{PIN}</i><div><b>{e(t)}</b><span>{e(a)}</span></div></div>' for t,a in OFFS)+f'<div class="card off"><i>{CLK}</i><div><b>Hours</b><span>Monday to Sunday, 24/7</span></div></div>'
 body=f"""<main class="inf"><div class="wrap">
@@ -1009,8 +975,8 @@ body=f"""<main class="inf"><div class="wrap">
 <form class="cf" id="cf" novalidate><input class="hp-f" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label>
 <label class="full">Subject<input name="_subject" required></label><label class="full">Message<textarea name="message" required></textarea></label>
-<div class="frow full"><button class="btn" type="submit"><span class="seal" aria-hidden="true">MA</span>Send message{ARR}</button><span class="msg" role="status"></span></div></form></div>
-<div class="iside">{offs}<img class="pen" src="/manuel-aragon/img/pen.webp" alt="" width="900" height="282" loading="lazy"></div></div>
+<div class="frow full"><button class="btn" type="submit">Send message{ARR}</button><span class="msg" role="status"></span></div></form></div>
+<div class="iside">{offs}</div></div>
 <div class="pols" id="policies"><details class="card acc" id="privacy"><summary>Privacy policy<i></i></summary><div class="pane">{PRIV}</div></details><details class="card acc" id="terms"><summary>Terms of use<i></i></summary><div class="pane">{TERMS}</div></details></div>
 </div></main>
 <script>(()=>{{const h=location.hash.slice(1);if(h==='privacy'||h==='terms'){{const d=document.getElementById(h);d.open=true;d.scrollIntoView()}}
@@ -1020,7 +986,7 @@ btn.disabled=true;m.className='msg';m.textContent='Sending…';const d=Object.fr
 try{{const r=await fetch('https://formsubmit.co/ajax/{FORM_TO}',{{method:'POST',headers:{{'Content-Type':'application/json',Accept:'application/json'}},body:JSON.stringify(d)}});const j=await r.json().catch(()=>({{}}));if(!r.ok||String(j.success)==='false')throw 0;f.reset();m.className='msg ok';m.textContent='Thank you. Your message has been sent.'}}catch(e){{m.className='msg err';m.textContent='Sorry, the message could not be sent. Please try again.'}}btn.disabled=false}})}})()</script>"""
 _bi=body.index('<div class="ig">');_be=body.index('</div></main>');INFO_INNER=body[_bi:_be];INFO_SCRIPT=body[body.index('<script>'):]
 _hp=f'{ROOT}/index.html';_h=open(_hp).read()
-_sec='<section class="scr infscr" id="info"><style>'+INFO_CSS.replace("html,body{height:auto!important;overflow:auto!important}body{display:block!important}","")+'.infscr{overflow-y:auto;align-items:flex-start;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.infscr>.wrap{padding-bottom:40px}body[data-sec=info] .hint{opacity:0}'+DESK_CSS+'</style><div class="wrap inf">'+INFO_INNER+'</div></section>'
+_sec='<section class="scr infscr" id="info"><style>'+INFO_CSS.replace("html,body{height:auto!important;overflow:auto!important}body{display:block!important}","")+'.infscr{overflow-y:auto;align-items:flex-start;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.infscr>.wrap{padding-bottom:40px}body[data-sec=info] .hint{opacity:0}</style><div class="wrap inf">'+INFO_INNER+'</div></section>'
 assert '<!--INFOSEC-->' in _h
 _h=_h.replace('<!--INFOSEC-->',_sec).replace('</body>',INFO_SCRIPT+'</body>',1)
 _h=_h.replace('<a class="ct" href="/manuel-aragon/info/"','<a class="ct" href="/manuel-aragon/info/" onclick="if(window.__goInfo){event.preventDefault();__goInfo()}"')
