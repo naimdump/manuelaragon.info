@@ -498,10 +498,10 @@ GW_CSS=r"""
 .gw .fr .bx,.afly .fr .bx,.gwx .awg .fr .bx{background:linear-gradient(135deg,#E9CF8E 0%,#B88A3C 30%,#7C5A22 55%,#C9A256 80%,#8E6A2C 100%);padding:7%;box-shadow:inset 1px 1px 0 rgba(255,255,255,.45),inset -1px -1px 0 rgba(0,0,0,.45),inset 0 0 0 3px rgba(0,0,0,.12),0 3px 4px rgba(0,0,0,.35),0 calc(var(--fw)*.12) calc(var(--fw)*.12) calc(var(--fw)*-.02) rgba(0,0,0,.55)}
 .gw .fr:hover{transform:none}
 .gw .arr{position:absolute;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:var(--rad);border:0;cursor:pointer;display:grid;place-items:center;color:var(--navy);background:rgba(255,255,255,.92);box-shadow:0 8px 20px rgba(0,0,0,.25);z-index:3}
-.gw .arr svg{width:20px;height:20px}.gw .arr{top:auto;margin-top:0;bottom:66px}.gw .arr.l{left:calc(50% - 50px)}.gw .arr.r{left:calc(50% + 6px)}
+.gw .arr svg{width:20px;height:20px}.gw .arr{top:auto;margin-top:0;bottom:calc(5.2% + 60px)}.gw .arr.l{left:calc(50% - 50px)}.gw .arr.r{left:calc(50% + 6px)}
 .gwx .rcap{margin-top:14px}
 .gwx .awg{margin-top:14px}
-.aws{position:absolute;left:8px;right:8px;bottom:8px;z-index:3;display:flex;gap:6px;padding:0 50%;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);touch-action:pan-x}
+.aws{position:absolute;left:8px;right:8px;bottom:calc(5.2% + 2px);z-index:3;display:flex;gap:6px;padding:0 50%;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);touch-action:pan-x}
 .aws::-webkit-scrollbar{display:none}
 .aws .gi{flex:none;scroll-snap-align:center;padding:10px 16px;border:1px solid rgba(255,255,255,.26);border-radius:6px;background:rgba(255,255,255,.13);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 6px 18px rgba(0,0,0,.18);font:600 13px/1.2 var(--sans);color:rgba(255,255,255,.88);white-space:nowrap;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
 .aws .gi:hover{background:rgba(255,255,255,.22);color:#fff}.aws .gi.on{background:rgba(255,255,255,.94);border-color:rgba(255,255,255,.94);color:var(--navy)}
@@ -510,7 +510,7 @@ GW_CSS=r"""
  .aws .gi{padding:9px 13px;font-size:12.5px}
  .gw .gwi:not(.gwm){display:none}.gw .gwm{display:block}
  .gw .slots{--sp:100%;--fw:min(calc(var(--gw)*.54),calc((var(--gh) - var(--gw)*.25 - 118px)/1.2));--fwp:var(--fw)}.gw .fx{--fw:inherit;top:calc(var(--gw)*.25);width:var(--fw)}
- .gw .arr{width:40px;height:40px;bottom:60px}.gw .arr.l{left:calc(50% - 45px)}.gw .arr.r{left:calc(50% + 5px)}
+ .gw .arr{width:40px;height:40px;bottom:calc(3.4% + 56px)}.aws{bottom:calc(3.4% + 2px)}.gw .arr.l{left:calc(50% - 45px)}.gw .arr.r{left:calc(50% + 5px)}
  .gwx .awg{--fw:min(10vw,6.5svh);grid-template-columns:repeat(8,var(--fw));gap:calc(var(--fw)*.22)}
 }
 @media(max-width:350px) and (orientation:portrait){.gwx{--gw:calc(100vw - 24px)}}
@@ -780,6 +780,11 @@ home=f"""<div class="dots" id="dots"><a href="#me"></a><a href="#books"></a><a h
 <div class="hint"><i></i>Scroll</div>
 """
 LIBHOME=r"""
+#books .lhint{top:auto;bottom:calc(100% + 14px)}
+#books .lib{--cw:min(980px,94vw,calc((100svh - 250px)*1.57))!important}#books .cabw{margin-top:50px}
+@media(max-width:820px) and (orientation:portrait){#books .lib{--cw:min(92vw,calc((100svh - 230px)*.82))!important}#books .cabw{margin-top:46px}}
+@media(max-height:500px){#books .lib{--cw:min(94vw,calc((100svh - 130px)*1.57))!important}#books .cabw{margin-top:0}}
+
 .libscr .wrap{display:flex;flex-direction:column;align-items:center;text-align:center}
 .libscr .ttl{max-width:none;margin:6px auto 0}.lhead{margin-bottom:3svh}
 .libscr .lib{flex:none;padding:0;width:100%;transition:opacity .7s ease .15s,transform .9s cubic-bezier(.2,.8,.2,1) .15s}
@@ -926,7 +931,8 @@ html,body{height:auto!important;overflow:auto!important}body{display:block!impor
 .tabs{display:inline-flex;gap:4px;padding:5px;border-radius:var(--rad2);background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
 .tabs button{border:0;cursor:pointer;padding:9px 16px;border-radius:9px;font:600 14px var(--sans);color:var(--mut);background:none;transition:color .25s,background .25s}
 .tabs button.on{color:#fff;background:var(--navy)}
-.pane{display:none;margin-top:20px;font:400 15px/1.7 var(--sans);color:var(--ink);max-width:78ch}.pane.on{display:block}
+.pols{display:grid;gap:12px;margin-top:20px}.acc{padding:0}.acc summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 24px;cursor:pointer;font:700 16px var(--sans);color:var(--navy)}.acc summary::-webkit-details-marker{display:none}.acc summary i{width:10px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .25s}.acc[open] summary i{transform:rotate(-135deg) translate(-2px,-2px)}.acc .pane{padding:0 24px 22px}
+.pane{display:block;margin-top:0;font:400 15px/1.7 var(--sans);color:var(--ink);max-width:78ch}.pane.on{display:block}
 .pane h3{margin:22px 0 6px;font:700 15px var(--sans);color:var(--navy);letter-spacing:0}.pane h3:first-child{margin-top:0}
 .pane p{margin:0 0 10px}.pane .up{font-size:13px;color:var(--mut)}
 @media(max-width:820px){.inf{padding-top:18px;padding-bottom:40px}.ig{grid-template-columns:1fr}.card{padding:20px}.cf{grid-template-columns:1fr}.tabs{display:flex}.tabs button{flex:1}}
@@ -953,10 +959,9 @@ body=f"""<main class="inf"><div class="wrap">
 <label class="full">Subject<input name="_subject" required></label><label class="full">Message<textarea name="message" required></textarea></label>
 <div class="frow full"><button class="btn" type="submit">Send message{ARR}</button><span class="msg" role="status"></span></div></form></div>
 <div class="iside">{offs}</div></div>
-<div class="card pol" id="policies"><div class="tabs" role="tablist"><button type="button" class="on" data-p="privacy">Privacy policy</button><button type="button" data-p="terms">Terms of use</button></div>
-<div class="pane on" id="privacy">{PRIV}</div><div class="pane" id="terms">{TERMS}</div></div>
+<div class="pols" id="policies"><details class="card acc" id="privacy"><summary>Privacy policy<i></i></summary><div class="pane">{PRIV}</div></details><details class="card acc" id="terms"><summary>Terms of use<i></i></summary><div class="pane">{TERMS}</div></details></div>
 </div></main>
-<script>(()=>{{const bs=[...document.querySelectorAll('.tabs button')],ps=[...document.querySelectorAll('.pane')];const show=id=>{{bs.forEach(b=>b.classList.toggle('on',b.dataset.p===id));ps.forEach(p=>p.classList.toggle('on',p.id===id))}};bs.forEach(b=>b.onclick=()=>show(b.dataset.p));const h=location.hash.slice(1);if(h==='privacy'||h==='terms'){{show(h);document.getElementById('policies').scrollIntoView()}}
+<script>(()=>{{const h=location.hash.slice(1);if(h==='privacy'||h==='terms'){{const d=document.getElementById(h);d.open=true;d.scrollIntoView()}}
 const f=document.getElementById('cf'),m=f.querySelector('.msg'),btn=f.querySelector('button');
 f.addEventListener('submit',async ev=>{{ev.preventDefault();if(!f.checkValidity()){{m.className='msg err';m.textContent='Please fill in every field with a valid email.';return}}
 btn.disabled=true;m.className='msg';m.textContent='Sending…';const d=Object.fromEntries(new FormData(f));d._template='table';d._captcha='false';
