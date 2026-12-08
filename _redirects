@@ -1,0 +1,13 @@
+/library /books 301
+/library/* /books 301
+/award-room /awards 301
+/award-room/* /awards 301
+/cover-room /magazines 301
+/cover-room/* /magazines 301
+/contact /info/ 301
+/contact/* /info/ 301
+/manuel-aragon /  301
+/manuel-aragon/library/* /books 301
+/manuel-aragon/award-room/* /awards 301
+/manuel-aragon/cover-room/* /magazines 301
+/manuel-aragon/* /:splat 301
