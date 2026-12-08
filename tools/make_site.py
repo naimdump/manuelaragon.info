@@ -124,6 +124,8 @@ def page(title,desc,body,extra_css='',active=''):
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Manuel R. Aragon"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="https://manuelraragon.com/"><meta property="og:image" content="https://manuelraragon.com/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manuel R. Aragon, tax specialist and author">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="https://manuelraragon.com/og.jpg">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#F2F5FA">
 {SFX_JS}
@@ -976,8 +978,12 @@ open(_hp,'w').write(_h)
 os.makedirs(f'{ROOT}/contact',exist_ok=True)
 open(f'{ROOT}/contact/index.html','w').write(f'<!doctype html><meta charset="utf-8"><title>Info · Manuel R. Aragon</title><meta http-equiv="refresh" content="0;url={B}/info/"><link rel="canonical" href="{B}/info/"><a href="{B}/info/">Info</a>')
 _home=open(f'{ROOT}/index.html').read()
+_T={'books':('Books','Books by Manuel R. Aragon, including Your Past Is a Lesson, Not a Life Sentence.'),'awards':('Awards','Awards and honours received by Manuel R. Aragon.'),'magazines':('Magazines','Magazine covers featuring Manuel R. Aragon.'),'info':('Info','Contact Manuel R. Aragon, plus the privacy policy and terms of use.')}
+_t0='Manuel R. Aragon';_d0='Manuel R. Aragon: tax specialist, author, entrepreneur.'
 for _sec in ['books','awards','magazines','info']:
-    os.makedirs(f'{ROOT}/{_sec}',exist_ok=True);open(f'{ROOT}/{_sec}/index.html','w').write(_home)
+    _tt=f'{_T[_sec][0]} · Manuel R. Aragon';_dd=_T[_sec][1]
+    _x=_home.replace(f'<title>{_t0}</title>',f'<title>{e(_tt)}</title>').replace(f'content="{_t0}">',f'content="{e(_tt)}">').replace(f'content="{_d0}">',f'content="{e(_dd)}">').replace('content="https://manuelraragon.com/">',f'content="https://manuelraragon.com/{_sec}">')
+    os.makedirs(f'{ROOT}/{_sec}',exist_ok=True);open(f'{ROOT}/{_sec}/index.html','w').write(_x)
 for _slug,_sec in [('library','books'),('award-room','awards'),('cover-room','magazines')]:
     os.makedirs(f'{ROOT}/{_slug}',exist_ok=True)
     open(f'{ROOT}/{_slug}/index.html','w').write(f'<!doctype html><meta charset="utf-8"><title>Manuel R. Aragon</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={B}/{_sec}"><script>location.replace("{B}/{_sec}")</script><a href="{B}/{_sec}">Continue</a>')
