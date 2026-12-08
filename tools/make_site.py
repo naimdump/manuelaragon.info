@@ -781,7 +781,7 @@ header{position:fixed;left:0;right:0;background:transparent;border:0;-webkit-bac
  -webkit-mask-image:linear-gradient(90deg,transparent 2%,#000 24%,#000 76%,transparent 98%);mask-image:linear-gradient(90deg,transparent 2%,#000 24%,#000 76%,transparent 98%);opacity:0;transition:opacity 1.2s .5s}
 .hero.on .belt{opacity:1}
 .bring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;animation:belt 60s linear infinite}
-.crown{--cr:5deg;position:absolute;left:38.01%;top:-4.19%;width:17.5%;aspect-ratio:1228/934;z-index:2;transform:rotate(var(--cr));transform-origin:55.94% 73.02%;pointer-events:none;filter:drop-shadow(2px 6px 4px rgba(40,22,5,.42))}.crown.cbk{z-index:1;filter:none}
+.crown{--cr:5deg;position:absolute;left:38.01%;top:-4.5%;width:17.5%;aspect-ratio:1228/934;z-index:2;transform:rotate(var(--cr));transform-origin:55.94% 73.02%;pointer-events:none;filter:drop-shadow(1px 2px 1.5px rgba(25,12,0,.55)) drop-shadow(1px 7px 5px rgba(25,12,0,.3))}.crown.cbk{z-index:1;filter:none}
 .crown img{display:block;width:100%;height:100%}
 .crown .gl{position:absolute;inset:0;-webkit-mask:url(/manuel-aragon/img/crown.webp) center/100% 100% no-repeat;mask:url(/manuel-aragon/img/crown.webp) center/100% 100% no-repeat;background:linear-gradient(110deg,transparent 38%,rgba(255,250,215,.0) 42%,rgba(255,250,215,.85) 50%,rgba(255,250,215,0) 58%,transparent 62%) 0 0/300% 100% no-repeat;animation:cgl 3.6s ease-in-out infinite;mix-blend-mode:screen}
 @keyframes cgl{0%{background-position:120% 0}55%,100%{background-position:-20% 0}}
@@ -789,7 +789,7 @@ header{position:fixed;left:0;right:0;background:transparent;border:0;-webkit-bac
 @keyframes ctw{0%,100%{opacity:0;transform:scale(.2) rotate(0)}12%{opacity:1;transform:scale(1) rotate(45deg)}26%{opacity:0;transform:scale(.3) rotate(90deg)}}
 #sky{position:fixed;left:0;right:0;top:0;height:200vh;z-index:0;pointer-events:none;will-change:transform;background:linear-gradient(180deg,#3F86D6 0%,#79B3EA 22%,#B9DBF5 40%,#E4F0FA 52%,#F7F9FC 62%,#F7F9FC 100%)}
 #sky canvas{position:absolute;left:0;top:0;width:100%;height:100vh;-webkit-mask-image:linear-gradient(#000 55%,transparent 100%);mask-image:linear-gradient(#000 55%,transparent 100%)}
-body.sky .hint{color:#fff}
+body.sky:not(.landed) .hint{color:#fff}
 .skc{position:fixed;left:0;top:0;z-index:4;pointer-events:none;will-change:transform;transform-origin:55.94% 73.02%}
 .skc img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 24px rgba(20,40,90,.35))}
 .skc .gl{position:absolute;inset:0;-webkit-mask:url(/manuel-aragon/img/crown-back.webp) center/100% 100% no-repeat;mask:url(/manuel-aragon/img/crown-back.webp) center/100% 100% no-repeat;background:linear-gradient(110deg,transparent 40%,rgba(255,250,215,.85) 50%,transparent 60%) 0 0/300% 100% no-repeat;animation:cgl 3.6s ease-in-out infinite;mix-blend-mode:screen}
