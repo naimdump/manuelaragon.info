@@ -3,9 +3,11 @@ import os, html
 import os
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','_build')
 B='/manuel-aragon'
-AWARDS=[("Top Tax Specialist of the Year","IAOTP","2026"),("#1 Global Tax Specialist","Global Tax Leaders","2026"),("Emerging Leader","Marquis Who's Who",""),
+AWARDS=[("Top Tax Specialist of the Year","IAOTP","2026"),("#1 Global Tax Specialist","Global Tax Leaders","2026"),("Emerging Leader","Marquis Who's Who","2025"),
  ("Honorary Doctorate in Finance","Azteca University",""),("Upcoming Entrepreneur of the Year","Dubai","2025"),("Global Power Leader","London",""),
- ("CREA Global Awards","Honoree",""),("Brainz 500 Global Awards","Honoree","")]
+ ("CREA Global Awards","Honoree",""),("Brainz 500 Global Awards","Honoree",""),
+ ("Gold Winner","Best of Mile High","2026"),("Most Acclaimed Finance & Tax Expert of the Year","","2025"),("Leading Companies of the Year","","2026"),("Senior Contributor","Brainz Magazine","")]
+BADGE_IMG={"Emerging Leader":"marquis","Gold Winner":"milehigh","Senior Contributor":"brainz-senior","Most Acclaimed Finance & Tax Expert of the Year":"acclaimed","Leading Companies of the Year":"leading"}
 MAGS=[dict(t="Finance Republic",s="December 2026 · Cover story",img="mag-finance-republic.webp",u="",bg="#111",ac="#E9B93A",ft="December 2026",yr="",mh=["Finance"],hl=[]),
  dict(t="Titan Mag",s="December 2026 · Special issue",img="mag-titan-mag.webp",u="",bg="#222",ac="#F2C230",ft="December 2026",yr="",mh=["Titan"],hl=[]),
  dict(t="The Statesmen",s="December 2026 · Cover story",img="mag-the-statesmen.webp",u="",bg="#222",ac="#F2C230",ft="December 2026",yr="",mh=["The Statesmen"],hl=[]),
@@ -421,6 +423,7 @@ WALL_CSS=r"""
  box-shadow:inset 2px 2px 0 rgba(0,0,0,.18),inset -1px -1px 0 rgba(255,255,255,.9),inset 0 0 0 5px #F8F6F1,inset 1px 1px 0 6px rgba(0,0,0,.08),inset 3px 4px 10px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .fr .mat::after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,0) 20%,rgba(255,255,255,.55) 36%,rgba(255,255,255,0) 48%),linear-gradient(118deg,rgba(255,255,255,0) 54%,rgba(255,255,255,.25) 60%,rgba(255,255,255,0) 66%);pointer-events:none}
 .fr svg{width:100%;height:auto;display:block;filter:drop-shadow(1px 3px 3px rgba(0,0,0,.25))}
+.fr .bimg{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(1px 3px 3px rgba(0,0,0,.22))}
 .fr:hover{transform:translateY(-2px)}
 .fr.on{transform:scale(1.06)}
 .fr.on .bx{box-shadow:inset 1px 1px 0 rgba(255,255,255,.22),inset -1px -1px 0 rgba(0,0,0,.6),0 0 0 2px #C9A14E,10px 22px 28px -4px rgba(20,25,40,.36)}
@@ -428,6 +431,7 @@ WALL_CSS=r"""
 """
 BADGE_THEME=[('#0B2350','gold'),('#121212','gold'),('#6E1B2B','gold'),('#0F4A35','gold'),('#13306B','gold'),('#1A1A1A','gold'),('#173A6B','silver'),('#222831','silver')]
 def badge(i,t,o,y):
+    if t in BADGE_IMG:return f'<img class="bimg" src="/manuel-aragon/img/aw-{BADGE_IMG[t]}.webp" alt="{html.escape(t)}" loading="lazy">'
     import math,html as H
     ring,metal=BADGE_THEME[i%len(BADGE_THEME)]
     g=('#7A5520','#F6E2A2','#C99A45','#8A6526') if metal=='gold' else ('#5E6672','#F4F7FA','#AEB6C2','#626A76')
@@ -558,7 +562,7 @@ WSL_CSS=r"""
 @media(max-width:820px){.wsl{--H:min(36svh,calc((100vw - 96px)/1.44));gap:4px}.wsl .arr{width:38px;height:38px}.aov .ph{height:min(52svh,100vw)}}
 @media(max-width:820px) and (max-height:700px){.wsl{--H:min(30svh,calc((100vw - 96px)/1.44))}}
 """
-AW3_JS="<script>(()=>{const A="+json.dumps([[t,o+(' · '+y if y else '')] for t,o,y in AWARDS])+r""";
+AW3_JS="<script>(()=>{const A="+json.dumps([[t,' · '.join(x for x in (o,y) if x)] for t,o,y in AWARDS])+r""";
 const {whoosh,chime,slide,click,back}=SFX;
 const ov=document.createElement('div');ov.className='bov aov';ov.innerHTML='<button class="x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button><div class="ph"></div><div class="inf"></div>';document.body.appendChild(ov);
 let fly=null,srcEl=null,pend=null,pt=null;
@@ -589,7 +593,7 @@ document.querySelectorAll('.gwx').forEach(X=>{const fx=[...X.querySelectorAll('.
  if(st){st.addEventListener('scroll',()=>{clearTimeout(stt);stt=setTimeout(()=>{if(performance.now()<pu)return;const c=st.scrollLeft+st.clientWidth/2;let b=0,bd=1e9;gs.forEach((g,k)=>{const d=Math.abs(g.offsetLeft+g.offsetWidth/2-c);if(d<bd){bd=d;b=k}});if(b!==i)to(b);else cen(true)},140)},{passive:true});requestAnimationFrame(()=>cen(false));addEventListener('resize',()=>cen(false))}
  const gw=X.querySelector('.gw');let sx=null,sy=0;gw.addEventListener('touchstart',e=>{if(e.target.closest('.aws')){sx=null;return}sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});gw.addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(d)>45&&Math.abs(d)>Math.abs(dy)*2){e.stopPropagation();go(d<0?1:-1)}});
  X.go=go;place()})})()</script>"""
-WALL_JS="<script>(()=>{const A="+json.dumps([[t,o+(' · '+y if y else '')] for t,o,y in AWARDS])+r""";
+WALL_JS="<script>(()=>{const A="+json.dumps([[t,' · '.join(x for x in (o,y) if x)] for t,o,y in AWARDS])+r""";
 document.querySelectorAll('.wallw').forEach(w=>{const cap=w.parentElement.querySelector('.rcap .in'),fr=[...w.querySelectorAll('.fr')];
  const pick=i=>{fr.forEach((x,k)=>x.classList.toggle('on',k===i));w.dataset.i=i;cap.classList.add('sw');setTimeout(()=>{cap.querySelector('h3').textContent=A[i][0];cap.querySelector('.s').textContent=A[i][1];cap.querySelector('.l').innerHTML='';cap.classList.remove('sw')},200)};
  fr.forEach((x,k)=>x.onclick=()=>pick(k));w.pick=pick;pick(0)})})()</script>"""
