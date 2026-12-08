@@ -180,15 +180,15 @@ html,body{height:100%;overflow:hidden}body{display:flex;flex-direction:column}fo
 .b3 .t{width:calc(var(--w) - 3px);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc((var(--w) - 3px)/-2);transform:rotateX(90deg) translateZ(calc(var(--h)/2 - 1px));background:repeating-linear-gradient(0deg,#FBF8F0 0 2px,#E4DCCB 2px 3px)}
 .b3 .bk{width:var(--w);height:var(--h);margin:calc(var(--h)/-2) 0 0 calc(var(--w)/-2);transform:rotateY(180deg) translateZ(calc(var(--d)/2));background:var(--sp)}
 .sh{position:absolute;left:50%;bottom:calc(var(--bw)*-.08);width:120%;height:calc(var(--bw)*.16);margin-left:-60%;background:radial-gradient(50% 50% at 50% 50%,rgba(11,35,80,.28),transparent 70%);transform:translateZ(-20px);filter:blur(4px);pointer-events:none}
-.lib{--cw:min(920px,94vw,calc((100svh - 300px)*1.57))}
-.lib .cabw{position:relative;width:var(--cw);aspect-ratio:1400/891;flex:none}
+.lib{--cw:min(920px,94vw,calc((100svh - 300px)*1.47))}
+.lib .cabw{position:relative;width:var(--cw);aspect-ratio:1301/886;flex:none}
 .lib .cabi{position:absolute;inset:0;width:100%;height:100%;display:block;filter:drop-shadow(0 26px 30px rgba(11,35,80,.18))}
-.lib .row{position:absolute;left:0;right:0;bottom:59.6%;--bw:calc(var(--cw)*.133);--gap:calc(var(--cw)*.187)}
+.lib .row{position:absolute;left:0;right:0;bottom:58.6%;--bw:calc(var(--cw)*.133);--gap:calc(var(--cw)*.187)}
 .lib .labels{--bw:calc(var(--cw)*.3);grid-template-columns:repeat(3,calc(var(--cw)*.3))!important;column-gap:calc(var(--cw)*.02)!important;margin-top:0}
 .lib .lb{width:auto;margin:0}
 .lib .sh{display:none}
 .lib .labels{display:none!important}
-.lib{--cw:min(980px,94vw,calc((100svh - 190px)*1.57))}
+.lib{--cw:min(980px,94vw,calc((100svh - 190px)*1.47))}
 .lhint{position:absolute;left:50%;top:auto;bottom:7%;transform:translate(-50%,0);z-index:5;display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:var(--rad);background:#fff;box-shadow:0 8px 24px rgba(11,35,80,.14),inset 0 0 0 1px var(--line);font:600 13px var(--sans);color:var(--navy);white-space:nowrap;transition:opacity .4s,transform .4s;animation:hb 2.2s ease-in-out infinite}
 .lhint svg{width:18px;height:18px;color:var(--gold)}
 @keyframes hb{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-5px)}}
@@ -211,10 +211,10 @@ html,body{height:100%;overflow:hidden}body{display:flex;flex-direction:column}fo
 @media(max-width:380px){.lib .lb .bo{display:none}}
 @media(max-width:400px){.lib .lb h3{font-size:12px!important}.lib .lb .st{font-size:9.5px!important;padding:3px 7px!important;gap:4px!important;white-space:nowrap}.lib .lb .st i{width:5px;height:5px}.lib .lb a,.lib .lb .dis{font-size:10px!important;padding:6px 8px!important;white-space:nowrap}.lib .lb .st{font-size:9px!important;padding:3px 6px!important}}
 @media(max-width:820px) and (orientation:portrait){
- .lib{--cw:min(92vw,calc((100svh - 170px)*.82))!important}
- .lib .cabw{aspect-ratio:900/1096}
+ .lib{--cw:min(92vw,calc((100svh - 170px)*.71))!important}
+ .lib .cabw{aspect-ratio:849/1202}
  .lib .cabi:not(.cabm){display:none}.lib .cabm{display:block}
- .lib .row{bottom:69.2%;--bw:calc(var(--cw)*.158)!important;--gap:calc(var(--cw)*.035)!important}
+ .lib .row{bottom:68.5%;--bw:calc(var(--cw)*.158)!important;--gap:calc(var(--cw)*.035)!important}
  .lib .cell{perspective:1100px;perspective-origin:50% 100%}
 .lib .row{--bw:calc(var(--cw)*.118)}
  .lib .labels{grid-template-columns:repeat(3,calc(var(--cw)*.245))!important;column-gap:0!important}
@@ -223,8 +223,8 @@ html,body{height:100%;overflow:hidden}body{display:flex;flex-direction:column}fo
  .lib .cell:nth-child(2) .b3{transform:rotateY(0deg)}
  .lib .cell:nth-child(3) .b3{transform:rotateY(-32deg)}
 }
-@media(max-height:500px){.lib{--cw:min(94vw,calc((100svh - 130px)*1.57))}.lib .labels{grid-template-columns:repeat(3,160px)!important;column-gap:8px!important}.lib .lb h3{font-size:12px}.lib .lb .st{font-size:10px;padding:3px 8px;margin-top:4px}.lib .lb a,.lib .lb .dis{font-size:11px;padding:6px 10px;margin-top:6px;white-space:nowrap}.lib .lb a svg{display:none}}
-@media(max-width:820px){.lib{--cw:min(96vw,calc((100svh - 150px)*1.57))}}
+@media(max-height:500px){.lib{--cw:min(94vw,calc((100svh - 130px)*1.47))}.lib .labels{grid-template-columns:repeat(3,160px)!important;column-gap:8px!important}.lib .lb h3{font-size:12px}.lib .lb .st{font-size:10px;padding:3px 8px;margin-top:4px}.lib .lb a,.lib .lb .dis{font-size:11px;padding:6px 10px;margin-top:6px;white-space:nowrap}.lib .lb a svg{display:none}}
+@media(max-width:820px){.lib{--cw:min(96vw,calc((100svh - 150px)*1.47))}}
 .cab{width:min(940px,90vw);height:clamp(46px,9svh,96px);margin-top:-2px;position:relative;display:grid;place-items:center;border-radius:0 0 10px 10px;
  background:repeating-linear-gradient(90deg,rgba(80,45,15,.06) 0 3px,transparent 3px 17px),linear-gradient(180deg,#8A5A33,#6E4527 55%,#5A3820);box-shadow:inset 0 6px 10px rgba(0,0,0,.28),0 26px 40px -10px rgba(11,35,80,.28)}
 .cab span{padding:clamp(5px,.9svh,9px) clamp(14px,2.4vw,26px);border-radius:4px;font:700 clamp(11px,1.5vw,16px)/1 'Playfair Display',Georgia,serif;letter-spacing:.14em;text-transform:uppercase;color:#3B2608;
@@ -874,7 +874,7 @@ home=f"""<div class="dots" id="dots"><a href="#me"></a><a href="#books"></a><a h
 <div class="halo seat">{BELT}<div class="crown cbk" aria-hidden="true"><img src="{B}/img/crown-back.webp" alt="" width="900" height="685"></div><img class="me2" src="{B}/img/seated.webp" alt="Manuel R. Aragon" width="1000" height="1271" fetchpriority="high"><div class="crown" aria-hidden="true"><img src="{B}/img/crown.webp" alt="" width="900" height="685"><i class="gl"></i>{''.join(f'<b class="tw" style="--x:{x}%;--y:{y}%;--d:{d}s"></b>' for x,y,d in [(47,1,0),(17,27,1.2),(78,9,.6),(59,59,1.8),(28,72,2.4),(90,59,.9),(56,46,1.5)])}</div>
 </div></div></div></section>
 <section class="scr libscr" id="books"><div class="wrap"><div class="lhead rv"><div class="k">The library</div><h2 class="ttl">Books</h2></div>
-<div class="lib"><div class="cabw"><span class="lhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 9.5a2 2 0 0 1 4 0V11"/><path d="M17 10.5a2 2 0 0 1 4 0V15a6 6 0 0 1-6 6h-2a6 6 0 0 1-4.8-2.4L5 15.5a2 2 0 0 1 3-2.6L9 14"/></svg><span><span class="hc">Click</span><span class="ht">Tap</span> a book to open</span></span><img class="cabi" src="{B}/img/cabinet.webp" alt="The Aragon Library" width="1400" height="891"><img class="cabi cabm" src="{B}/img/cabinet-m.webp" alt="" width="900" height="1096" loading="lazy"><div class="row">{''.join(f'<div class="cell">{b3(BOOKS[j])}</div>' for j in SHELF)}</div></div><div class="labels">{''.join(lab(BOOKS[j]) for j in SHELF)}</div></div></div></section>
+<div class="lib"><div class="cabw"><span class="lhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 9.5a2 2 0 0 1 4 0V11"/><path d="M17 10.5a2 2 0 0 1 4 0V15a6 6 0 0 1-6 6h-2a6 6 0 0 1-4.8-2.4L5 15.5a2 2 0 0 1 3-2.6L9 14"/></svg><span><span class="hc">Click</span><span class="ht">Tap</span> a book to open</span></span><img class="cabi" src="{B}/img/cabinet.webp" alt="The Aragon Library" width="1301" height="886"><img class="cabi cabm" src="{B}/img/cabinet-m.webp" alt="" width="849" height="1202" loading="lazy"><div class="row">{''.join(f'<div class="cell">{b3(BOOKS[j])}</div>' for j in SHELF)}</div></div><div class="labels">{''.join(lab(BOOKS[j]) for j in SHELF)}</div></div></div></section>
 <section class="scr libscr" id="awards"><div class="wrap"><div class="lib">{aw3("h",True)}</div></div></section>
 <section class="scr libscr" id="magazines"><div class="wrap"><div class="lib mlib">{RACK_CAP}{rack()}</div></div></section><!--INFOSEC-->
 
@@ -883,9 +883,9 @@ home=f"""<div class="dots" id="dots"><a href="#me"></a><a href="#books"></a><a h
 """
 LIBHOME=r"""
 #books .lhint{top:auto;bottom:calc(100% + 14px)}
-#books .lib{--cw:min(980px,94vw,calc((100svh - 250px)*1.57))!important}#books .cabw{margin-top:50px}
-@media(max-width:820px) and (orientation:portrait){#books .lib{--cw:min(92vw,calc((100svh - 230px)*.82))!important}#books .cabw{margin-top:46px}}
-@media(max-height:500px){#books .lib{--cw:min(94vw,calc((100svh - 130px)*1.57))!important}#books .cabw{margin-top:0}}
+#books .lib{--cw:min(980px,94vw,calc((100svh - 250px)*1.47))!important}#books .cabw{margin-top:50px}
+@media(max-width:820px) and (orientation:portrait){#books .lib{--cw:min(92vw,calc((100svh - 230px)*.71))!important}#books .cabw{margin-top:46px}}
+@media(max-height:500px){#books .lib{--cw:min(94vw,calc((100svh - 130px)*1.47))!important}#books .cabw{margin-top:0}}
 
 .libscr .wrap{display:flex;flex-direction:column;align-items:center;text-align:center}
 .libscr .ttl{max-width:none;margin:6px auto 0}.lhead{margin-bottom:3svh}
@@ -973,7 +973,7 @@ write(f'{ROOT}/award-room/index.html',page("Awards · Manuel R. Aragon","All awa
 
 shelf=[BOOKS[j] for j in SHELF]
 body=f"""<main class="room"><div class="wrap"><div class="phead"><div><a class="backl" href="{B}/">{BACK}Home</a><div class="k" style="display:flex;margin-top:16px">The library</div><h1>Books</h1></div></div></div>
-<div class="lib"><div class="cabw"><span class="lhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 9.5a2 2 0 0 1 4 0V11"/><path d="M17 10.5a2 2 0 0 1 4 0V15a6 6 0 0 1-6 6h-2a6 6 0 0 1-4.8-2.4L5 15.5a2 2 0 0 1 3-2.6L9 14"/></svg><span><span class="hc">Click</span><span class="ht">Tap</span> a book to open</span></span><img class="cabi" src="{B}/img/cabinet.webp" alt="The Aragon Library" width="1400" height="891"><img class="cabi cabm" src="{B}/img/cabinet-m.webp" alt="" width="900" height="1096" loading="lazy"><div class="row">{''.join(f'<div class="cell">{b3(b)}</div>' for b in shelf)}</div></div><div class="labels">{''.join(lab(b) for b in shelf)}</div></div></main>
+<div class="lib"><div class="cabw"><span class="lhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 9.5a2 2 0 0 1 4 0V11"/><path d="M17 10.5a2 2 0 0 1 4 0V15a6 6 0 0 1-6 6h-2a6 6 0 0 1-4.8-2.4L5 15.5a2 2 0 0 1 3-2.6L9 14"/></svg><span><span class="hc">Click</span><span class="ht">Tap</span> a book to open</span></span><img class="cabi" src="{B}/img/cabinet.webp" alt="The Aragon Library" width="1301" height="886"><img class="cabi cabm" src="{B}/img/cabinet-m.webp" alt="" width="849" height="1202" loading="lazy"><div class="row">{''.join(f'<div class="cell">{b3(b)}</div>' for b in shelf)}</div></div><div class="labels">{''.join(lab(b) for b in shelf)}</div></div></main>
 {bov_js()}"""
 write(f'{ROOT}/library/index.html',page("Books · Manuel R. Aragon","Books by Manuel R. Aragon.",body,LIB_CSS+BOV_CSS,'library'))
 
