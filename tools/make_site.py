@@ -7,6 +7,7 @@ AWARDS=[("Top Tax Specialist of the Year","IAOTP","2026"),("#1 Global Tax Specia
  ("Honorary Doctorate in Finance","Azteca University",""),("Upcoming Entrepreneur of the Year","Dubai","2025"),("Global Power Leader","London",""),
  ("CREA Global Awards","Honoree",""),("Brainz 500 Global Awards","Honoree",""),
  ("Gold Winner","Best of Mile High","2026"),("Most Acclaimed Finance & Tax Expert of the Year","","2025"),("Leading Companies of the Year","","2026"),("Senior Contributor","Brainz Magazine","")]
+LOGO_PRE={"Global Power Leader"}
 LOGO_SUB={"#1 Global Tax Specialist":"2026","Global Power Leader":"London"}
 LOGO_CAP={"#1 Global Tax Specialist","Global Power Leader","Top Tax Specialist of the Year","Honorary Doctorate in Finance"}
 BADGE_IMG={"#1 Global Tax Specialist":"gtl","Global Power Leader":"wpi","Top Tax Specialist of the Year":"iaotp","Honorary Doctorate in Finance":"azteca","CREA Global Awards":"crea","Brainz 500 Global Awards":"brainz500","Emerging Leader":"marquis","Gold Winner":"milehigh","Senior Contributor":"brainz-senior","Most Acclaimed Finance & Tax Expert of the Year":"acclaimed","Leading Companies of the Year":"leading"}
@@ -425,7 +426,7 @@ WALL_CSS=r"""
  box-shadow:inset 2px 2px 0 rgba(0,0,0,.18),inset -1px -1px 0 rgba(255,255,255,.9),inset 0 0 0 5px #F8F6F1,inset 1px 1px 0 6px rgba(0,0,0,.08),inset 3px 4px 10px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .fr .mat::after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,0) 20%,rgba(255,255,255,.55) 36%,rgba(255,255,255,0) 48%),linear-gradient(118deg,rgba(255,255,255,0) 54%,rgba(255,255,255,.25) 60%,rgba(255,255,255,0) 66%);pointer-events:none}
 .fr svg{width:100%;height:auto;display:block;filter:drop-shadow(1px 3px 3px rgba(0,0,0,.25))}
-.fr .lgc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--fw)*.06);width:100%;height:100%}.fr .lgc .bimg{height:auto;max-height:62%;flex:none}.fr .lgc small{display:block;margin-top:calc(var(--fw)*-.04);font:600 calc(var(--fw)*.042)/1 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8A6A2E}.fr .lgc b{display:block;text-align:center;font:700 calc(var(--fw)*.072)/1.2 'Playfair Display',Georgia,serif;color:#1F2A44;letter-spacing:-.005em;text-wrap:balance}
+.fr .lgc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--fw)*.06);width:100%;height:100%}.fr .lgc .bimg{height:auto;max-height:62%;flex:none}.fr .lgc small{display:block;margin-top:calc(var(--fw)*-.04);font:600 calc(var(--fw)*.042)/1 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8A6A2E}.fr .lgc .pre{display:block;margin:calc(var(--fw)*-.03) 0 calc(var(--fw)*-.045);font:italic 500 calc(var(--fw)*.05)/1 'Playfair Display',Georgia,serif;color:#8A6A2E;letter-spacing:.02em}.fr .lgc b{display:block;text-align:center;font:700 calc(var(--fw)*.072)/1.2 'Playfair Display',Georgia,serif;color:#1F2A44;letter-spacing:-.005em;text-wrap:balance}
 .fr .bimg{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(1px 3px 3px rgba(0,0,0,.22))}
 .fr:hover{transform:translateY(-2px)}
 .fr.on{transform:scale(1.06)}
@@ -434,7 +435,7 @@ WALL_CSS=r"""
 """
 BADGE_THEME=[('#0B2350','gold'),('#121212','gold'),('#6E1B2B','gold'),('#0F4A35','gold'),('#13306B','gold'),('#1A1A1A','gold'),('#173A6B','silver'),('#222831','silver')]
 def badge(i,t,o,y):
-    if t in LOGO_CAP:return f'<div class="lgc"><img class="bimg" src="/manuel-aragon/img/aw-{BADGE_IMG[t]}.webp" alt="{html.escape(o)}" loading="lazy"><b>{html.escape(t)}</b>{f'<small>{html.escape(LOGO_SUB[t])}</small>' if t in LOGO_SUB else ''}</div>'
+    if t in LOGO_CAP:return f'<div class="lgc"><img class="bimg" src="/manuel-aragon/img/aw-{BADGE_IMG[t]}.webp" alt="{html.escape(o)}" loading="lazy">{'<i class="pre">presents</i>' if t in LOGO_PRE else ''}<b>{html.escape(t)}</b>{f'<small>{html.escape(LOGO_SUB[t])}</small>' if t in LOGO_SUB else ''}</div>'
     if t in BADGE_IMG:return f'<img class="bimg" src="/manuel-aragon/img/aw-{BADGE_IMG[t]}.webp" alt="{html.escape(t)}" loading="lazy">'
     import math,html as H
     ring,metal=BADGE_THEME[i%len(BADGE_THEME)]
