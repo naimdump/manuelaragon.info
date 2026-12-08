@@ -596,7 +596,7 @@ document.querySelectorAll('.gwx').forEach(X=>{const fx=[...X.querySelectorAll('.
    if(d)e.classList.remove('lit');e.classList.remove('swl','swr');if(d&&Math.abs(p)<=2){e.offsetWidth;e.classList.add(d>0?'swl':'swr')}prev[k]=p});clearTimeout(lt);lt=setTimeout(()=>{fx.forEach((e,k)=>e.classList.toggle('lit',Math.abs(rel(k))<=1));if(d)click()},d?820:0);
   gs.forEach((g,k)=>g.classList.toggle('on',k===i));cen(true);
   if(cap){cap.classList.add('sw');setTimeout(()=>{cap.querySelector('h3').textContent=A[i][0];cap.querySelector('.s').textContent=A[i][1];cap.querySelector('.l').innerHTML='';cap.classList.remove('sw')},260)}};
- const go=d=>{if(fly)return;i=(i+d+N)%N;slide();place(d)},to=k=>{if(k===i||fly)return;const d=rel(k);i=k;slide();place(d>0?1:-1)};
+ const go=d=>{if(fly)return;if(d>0&&i===N-1&&window.__secGo&&X.closest('#awards')){window.__secGo(1);return}i=(i+d+N)%N;slide();place(d)},to=k=>{if(k===i||fly)return;const d=rel(k);i=k;slide();place(d>0?1:-1)};
  X.querySelector('.arr.r').onclick=()=>go(1);X.querySelector('.arr.l').onclick=()=>go(-1);
  fx.forEach((e,k)=>e.onclick=()=>{const p=rel(k);if(p===0)pop(e.querySelector('.fr'),k);else to(k)});
  gs.forEach((g,k)=>g.onclick=()=>to(k));
@@ -781,7 +781,7 @@ header{position:fixed;left:0;right:0;background:transparent;border:0;-webkit-bac
  -webkit-mask-image:linear-gradient(90deg,transparent 2%,#000 24%,#000 76%,transparent 98%);mask-image:linear-gradient(90deg,transparent 2%,#000 24%,#000 76%,transparent 98%);opacity:0;transition:opacity 1.2s .5s}
 .hero.on .belt{opacity:1}
 .bring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;animation:belt 60s linear infinite}
-.crown{--cr:5deg;position:absolute;left:37.45%;top:-4.3%;width:18.5%;aspect-ratio:1228/934;z-index:2;transform:rotate(var(--cr));transform-origin:55.94% 73.02%;pointer-events:none;filter:drop-shadow(1px 2px 1.5px rgba(25,12,0,.55)) drop-shadow(1px 7px 5px rgba(25,12,0,.3))}.crown.cbk{z-index:1;filter:none}
+.crown{--cr:5deg;position:absolute;left:37.45%;top:-4.3%;width:18.5%;aspect-ratio:1228/934;z-index:2;transform:rotate(var(--cr));transform-origin:55.94% 73.02%;pointer-events:none;filter:drop-shadow(0 1px .8px rgba(25,12,0,.3)) drop-shadow(0 2px 2.5px rgba(25,12,0,.12))}.crown.cbk{z-index:1;filter:none}
 .crown img{display:block;width:100%;height:100%}
 .crown .gl{position:absolute;inset:0;-webkit-mask:url(/manuel-aragon/img/crown.webp) center/100% 100% no-repeat;mask:url(/manuel-aragon/img/crown.webp) center/100% 100% no-repeat;background:linear-gradient(110deg,transparent 38%,rgba(255,250,215,.0) 42%,rgba(255,250,215,.85) 50%,rgba(255,250,215,0) 58%,transparent 62%) 0 0/300% 100% no-repeat;animation:cgl 3.6s ease-in-out infinite;mix-blend-mode:screen}
 @keyframes cgl{0%{background-position:120% 0}55%,100%{background-position:-20% 0}}
@@ -791,7 +791,7 @@ header{position:fixed;left:0;right:0;background:transparent;border:0;-webkit-bac
 #sky canvas{position:absolute;left:0;top:0;width:100%;height:100vh;-webkit-mask-image:linear-gradient(#000 55%,transparent 100%);mask-image:linear-gradient(#000 55%,transparent 100%)}
 body.sky:not(.landed) .hint{color:#fff}
 .skc{position:fixed;left:0;top:0;z-index:4;pointer-events:none;will-change:transform;transform-origin:55.94% 73.02%}
-.skc img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 24px rgba(20,40,90,.35))}.skc .kc{position:absolute;left:0;top:0}.skc.near img{filter:drop-shadow(1px 2px 1.5px rgba(25,12,0,.55)) drop-shadow(1px 7px 5px rgba(25,12,0,.3))}
+.skc img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 24px rgba(20,40,90,.35))}.skc .kc{position:absolute;left:0;top:0}.skc.near img{filter:drop-shadow(0 1px .8px rgba(25,12,0,.3)) drop-shadow(0 2px 2.5px rgba(25,12,0,.12))}
 .skc .gl{position:absolute;inset:0;-webkit-mask:url(/manuel-aragon/img/crown-back.webp) center/100% 100% no-repeat;mask:url(/manuel-aragon/img/crown-back.webp) center/100% 100% no-repeat;background:linear-gradient(110deg,transparent 40%,rgba(255,250,215,.85) 50%,transparent 60%) 0 0/300% 100% no-repeat;animation:cgl 3.6s ease-in-out infinite;mix-blend-mode:screen}
 .skp{position:fixed;left:0;top:0;z-index:3;pointer-events:none;white-space:nowrap;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.9);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);box-shadow:0 10px 26px rgba(20,50,110,.22),inset 0 1px 0 #fff;font:600 13.5px/1 var(--sans);color:var(--navy);will-change:transform,opacity}
 .skp b{color:var(--gold);font-weight:800;margin-right:6px}
@@ -896,7 +896,7 @@ LIBHOME=r"""
 HOME_JS=r"""<style>html,body{overscroll-behavior:none}</style><script>
 const track=document.getElementById('track'),secs=[...track.children],dl=[...document.querySelectorAll('#dots a')],sn=[...document.querySelectorAll('#secnav a')],ind=document.getElementById('ind');
 function mark(i){sn.forEach((a,k)=>a.classList.toggle('on',k===i));const a=sn[i];if(a){ind.style.width=a.offsetWidth+'px';ind.style.transform=`translateX(${a.offsetLeft}px)`}}
-sn.forEach((a,k)=>a.onclick=e=>{e.preventDefault();go(k)});window.__goInfo=()=>go(secs.length-1);addEventListener('resize',()=>mark(cur));let cur=0,lock=0,wl=0,armed=true,acc=0,la=0;
+sn.forEach((a,k)=>a.onclick=e=>{e.preventDefault();go(k)});window.__goInfo=()=>go(secs.length-1);window.__secGo=d=>go(cur+d);addEventListener('resize',()=>mark(cur));let cur=0,lock=0,wl=0,armed=true,acc=0,la=0;
 function go(i){i=Math.max(0,Math.min(secs.length-1,i));if(i===cur)return;secs[cur].classList.remove('on');cur=i;try{history.replaceState(null,'',i?'/manuel-aragon/'+secs[i].id:'/manuel-aragon/')}catch(e){}document.body.dataset.sec=secs[i].id;secs[i].classList.add('on');dl.forEach((d,k)=>d.classList.toggle('on',k===i));mark(i);lock=performance.now()+650}
 dl.forEach((d,k)=>{d.onclick=e=>{e.preventDefault();go(k)}});dl[0].classList.add('on');
 const inner=e=>{const sc=e.target.closest&&e.target.closest('.scr');return sc&&sc.scrollHeight>sc.clientHeight+4&&/auto|scroll/.test(getComputedStyle(sc).overflowY)?sc:null};
