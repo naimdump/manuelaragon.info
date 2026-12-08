@@ -112,7 +112,7 @@ NAVHTML=f'<nav><a href="{B}/">About</a><a href="{B}/books">Books</a><a href="{B}
 SECNAV='<nav class="secs" id="secnav"><a href="/manuel-aragon/" class="on">About</a><a href="/manuel-aragon/books">Books</a><a href="/manuel-aragon/awards">Awards</a><a href="/manuel-aragon/magazines">Magazines</a><a class="ni" href="/manuel-aragon/info/">Info</a><span class="ind" id="ind"></span></nav>'
 SFX_JS=r"""<script>window.SFX=(()=>{let a=null,nb=null;const C=window.AudioContext||window.webkitAudioContext;
 const get=()=>{if(!C)return null;if(!a){a=new C();const n=a.sampleRate*1.2;nb=a.createBuffer(1,n,a.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1}if(a.state!=='running')a.resume();return a};
-['pointerdown','touchstart','keydown','wheel'].forEach(ev=>addEventListener(ev,get,{passive:true,capture:true}));
+['pointerdown','pointerup','touchstart','touchend','click','keydown','wheel'].forEach(ev=>addEventListener(ev,get,{passive:true,capture:true}));
 const noise=(t,dur,f0,f1,q,vol,type='bandpass')=>{const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=nb;f.type=type;f.Q.value=q;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+dur*.8);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+dur*.18);g.gain.exponentialRampToValueAtTime(.0008,t+dur);s.connect(f).connect(g).connect(a.destination);s.start(t);s.stop(t+dur+.02)};
 const tone=(t,f,dur,vol,type='sine')=>{const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0005,t+dur);o.connect(g).connect(a.destination);o.start(t);o.stop(t+dur+.02)};
 const run=fn=>(...x)=>{const c=get();if(!c)return;try{fn(c.currentTime+.005,...x)}catch(e){}};
@@ -855,7 +855,7 @@ const render=t=>{const e=ease(p),vh=innerHeight,vw=innerWidth;
   el.style.transform=`translate(${px}px,${py}px) translate(-50%,-50%) scale(${sc})`;el.style.zIndex=z>0?5:3;el.style.visibility=landed?'hidden':'';el.style.opacity=((.55+.45*(z+1)/2)*(1-Math.max(0,(e-.85)/.15))).toFixed(3)});
  B.classList.toggle('skyon',e<1)};
 const tick=t=>{if(!onHero()){tp=1;p=1}const d=tp-p;p+=Math.abs(d)<.0005?d:d*.12;
- if(p>.999&&!landed){landed=true;B.classList.add('landed');crown.style.visibility='visible';document.querySelector('.crown.cbk').style.visibility='visible';if(onHero())sparkle();hold=performance.now()+800}
+ if(p>.999&&!landed){landed=true;B.classList.add('landed');crown.style.visibility='visible';document.querySelector('.crown.cbk').style.visibility='visible';if(onHero()){sparkle();try{window.SFX&&SFX.crown()}catch(e){}}hold=performance.now()+800}
  if(p<.99&&landed){landed=false;B.classList.remove('landed');crown.style.visibility='';document.querySelector('.crown.cbk').style.visibility=''}
  render(t);requestAnimationFrame(tick)};requestAnimationFrame(tick);
 const onHero=()=>!B.dataset.sec||B.dataset.sec==='me';
