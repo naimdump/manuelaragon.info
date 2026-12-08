@@ -801,12 +801,12 @@ header{position:fixed;left:0;right:0;background:transparent;border:0;-webkit-bac
 body.intro .hero h1,body.intro .hero .role{opacity:0;transition:opacity .6s ease}
 body.intro.i-land .hero h1,body.intro.i-land .hero .role{opacity:1}
 body.intro .hero.on .halo .me2{opacity:0;transform:translateY(-120vh);transition:none}
-body.intro.i-drop .hero.on .halo .me2{opacity:1;transform:none;transition:transform .5s cubic-bezier(.55,0,.95,.45)}
-body.intro.i-land .hero.on .halo .me2{animation:sqsh .45s ease-out}
+body.intro.i-drop .hero.on .halo .me2{opacity:1;transform:none;transition:transform .78s cubic-bezier(.5,0,.9,.4)}
+body.intro.i-land .hero.on .halo .me2{animation:sqsh .6s ease-out}
 @keyframes sqsh{0%{transform:scale(1.03,.95)}45%{transform:scale(.99,1.015)}100%{transform:none}}
 .halo .me2{transform-origin:50% 100%}
-body.intro .crown{opacity:0;transform:translateY(-110vh) rotate(-14deg);transition:none}
-body.intro.i-crown .crown{opacity:1;transform:rotate(2deg);transition:transform .62s cubic-bezier(.3,1.35,.55,1),opacity .2s}
+body.intro .crown{opacity:0;transform:translateY(-60vh) rotate(-6deg);transition:none}
+body.intro.i-crown .crown{opacity:1;transform:rotate(var(--cr,2deg));transition:transform 1.15s cubic-bezier(.22,.9,.3,1.05),opacity .5s}
 body.intro:not(.i-belt) .hero .belt{opacity:0!important;transform:translate(-50%,-50%) scale(.35)}
 body.intro.i-belt .hero .belt{opacity:1;transform:translate(-50%,-50%);transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s}
 body.shk .hero .wrap{animation:shk .42s cubic-bezier(.36,.07,.19,.97)}
@@ -844,7 +844,7 @@ const loop=()=>{c.clearRect(0,0,innerWidth,innerHeight);const now=performance.no
  if(P.length)raf=requestAnimationFrame(loop);else raf=0};
 const add=a=>{P.push(...a);if(!raf)raf=requestAnimationFrame(loop)};
 const R=()=>halo.getBoundingClientRect();
-const smoke=()=>{const r=R(),cx=r.left+r.width/2,cy=r.top+r.height*.5,s=r.width;add(Array.from({length:90},(_,i)=>{const an=Math.random()*7,v=s*(.008+Math.random()*.03),ring=i<60;return{t0:performance.now()+Math.random()*90,life:1100+Math.random()*900,x:cx+Math.cos(an)*s*.03,y:cy+Math.sin(an)*s*.05,vx:Math.cos(an)*v*(ring?1:.35),vy:Math.sin(an)*v*(ring?.75:.3)-.6,fr:.935,g:-.012,r:s*(.035+Math.random()*.07),gr:2.4,a:ring?.26:.34,col:Math.random()<.5?'214,218,226':'236,238,242',kind:'s'}}))};
+const smoke=()=>{const r=R(),cx=r.left+r.width/2,cy=r.top+r.height*.5,s=r.width;add(Array.from({length:90},(_,i)=>{const an=Math.random()*7,v=s*(.006+Math.random()*.02),ring=i<60;return{t0:performance.now()+Math.random()*90,life:1900+Math.random()*1100,x:cx+Math.cos(an)*s*.03,y:cy+Math.sin(an)*s*.05,vx:Math.cos(an)*v*(ring?1:.35),vy:Math.sin(an)*v*(ring?.75:.3)-.6,fr:.95,g:-.008,r:s*(.04+Math.random()*.08),gr:2.6,a:ring?.26:.34,col:Math.random()<.5?'214,218,226':'236,238,242',kind:'s'}}))};
 const dust=()=>{const r=R(),y=r.top+r.height*.95,s=r.width;add(Array.from({length:34},(_,i)=>{const dir=i%2?1:-1,v=Math.random()*s*.018+1;return{t0:performance.now(),life:900+Math.random()*600,x:r.left+r.width*(.22+Math.random()*.56),y:y-Math.random()*8,vx:dir*v,vy:-Math.random()*1.4,fr:.94,g:.01,r:s*(.03+Math.random()*.05),gr:1.6,a:.55,col:'190,170,140',kind:'s'}}))};
 const spark=()=>{const q=crown.getBoundingClientRect(),cx=q.left+q.width/2,cy=q.top+q.height*.55;add(Array.from({length:22},()=>{const an=Math.random()*7,v=Math.random()*4+2;return{t0:performance.now(),life:700+Math.random()*500,x:cx,y:cy,vx:Math.cos(an)*v,vy:Math.sin(an)*v-1,fr:.93,g:.05,r:Math.random()*7+4,col:Math.random()<.5?'#FFF4C2':'#E7C980',kind:'star'}}))};
 /* name swirl around the head */
@@ -854,14 +854,14 @@ const swirl=()=>{const t=performance.now(),hw=halo.offsetWidth,inK=Math.min(1,(t
  if(outK<1)sraf=requestAnimationFrame(swirl);else sw.innerHTML=''};
 let fin=false;const end=()=>{if(fin)return;fin=true;T.forEach(clearTimeout);cancelAnimationFrame(sraf);sw.innerHTML='';B.classList.remove('intro','i-drop','i-land','i-crown','i-belt','shk');ov.classList.add('out');setTimeout(()=>{ov.remove()},500);setTimeout(()=>cv.remove(),1600);try{localStorage.setItem('ma_intro','1')}catch(e){}};
 ov.querySelector('.skip').onclick=end;addEventListener('keydown',e=>{if(e.key==='Escape')end()});
-its.forEach((e,i)=>{at(250+i*620,()=>e.classList.add('on'));at(250+i*620+470,()=>{e.classList.remove('on');e.classList.add('off')})});
-at(2750,()=>{ov.classList.add('out')});
-at(2900,()=>{smoke();S.poof&&S.poof()});
-at(3150,()=>{B.classList.add('i-drop');sOn=performance.now();swirl()});
-at(3650,()=>{B.classList.add('i-land','shk');dust();S.thud&&S.thud();try{navigator.vibrate&&navigator.vibrate([45,30,70])}catch(e){}});
-at(4100,()=>{B.classList.remove('shk');B.classList.add('i-crown');S.whoosh&&S.whoosh()});
-at(4720,()=>{spark();S.crown&&S.crown();sOut=performance.now();B.classList.add('i-belt')});
-at(6000,end)})()</script>'''
+its.forEach((e,i)=>{at(250+i*640,()=>e.classList.add('on'));at(250+i*640+500,()=>{e.classList.remove('on');e.classList.add('off')})});
+at(2800,()=>{ov.classList.add('out')});
+at(3000,()=>{smoke();S.poof&&S.poof()});
+at(3500,()=>{B.classList.add('i-drop');sOn=performance.now();swirl()});
+at(4280,()=>{B.classList.add('i-land','shk');dust();S.thud&&S.thud();try{navigator.vibrate&&navigator.vibrate([45,30,70])}catch(e){}});
+at(5000,()=>{B.classList.remove('shk');B.classList.add('i-crown');S.whoosh&&S.whoosh()});
+at(6150,()=>{spark();S.crown&&S.crown();sOut=performance.now();B.classList.add('i-belt')});
+at(7700,end)})()</script>'''
 BELT='<div class="belt" aria-hidden="true"><div class="bring">'+''.join(f'<span class="sg" style="--a:{k*360/72:.3f}deg;--k:{k}"></span>' for k in range(72))+'</div></div>'
 home=f"""<div class="dots" id="dots"><a href="#me"></a><a href="#books"></a><a href="#awards"></a><a href="#magazines"></a><a href="#info"></a></div>
 <div id="track"><section class="scr hero" id="me"><div class="wrap"><div class="g"><div>
