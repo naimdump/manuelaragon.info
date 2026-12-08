@@ -1,6 +1,20 @@
-/*.html
-  Cache-Control: no-cache
 /
   Cache-Control: no-cache
-/*/
+/*.html
+  Cache-Control: no-cache
+/books
+  Cache-Control: no-cache
+/awards
+  Cache-Control: no-cache
+/magazines
+  Cache-Control: no-cache
+/info
+  Cache-Control: no-cache
+/info/
+  Cache-Control: no-cache
+/your-past-is-a-lesson/
+  Cache-Control: no-cache
+/your-past-is-a-lesson/buy/
+  Cache-Control: no-cache
+/site.webmanifest
   Cache-Control: no-cache

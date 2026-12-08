@@ -135,11 +135,11 @@ def page(title,desc,body,extra_css='',active=''):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Manuel R. Aragon"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="https://manuelraragon.com/"><meta property="og:image" content="https://manuelraragon.com/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manuel R. Aragon, tax specialist and author">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="https://manuelraragon.com/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manuel R. Aragon"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="https://manuelraragon.com/og.jpg">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#F2F5FA">
 {SFX_JS}
-<link rel="icon" href="/favicon.ico">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><script type="application/ld+json">{{"@context":"https://schema.org","@type":"Person","name":"Manuel R. Aragon","url":"https://manuelraragon.com/","image":"https://manuelraragon.com/og.jpg","jobTitle":"Tax specialist, author and founder","worksFor":{{"@type":"Organization","name":"Aragon Tax Return Services"}}}}</script>
 <link rel="preload" href="{B}/fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{B}/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{B}/fonts/fonts.css">
@@ -1163,7 +1163,7 @@ _T={'books':('Books','Books by Manuel R. Aragon, including Your Past Is a Lesson
 _t0='Manuel R. Aragon';_d0='Manuel R. Aragon: tax specialist, author, entrepreneur.'
 for _sec in ['books','awards','magazines','info']:
     _tt=f'{_T[_sec][0]} · Manuel R. Aragon';_dd=_T[_sec][1]
-    _x=_home.replace(f'<title>{_t0}</title>',f'<title>{e(_tt)}</title>').replace(f'content="{_t0}">',f'content="{e(_tt)}">').replace(f'content="{_d0}">',f'content="{e(_dd)}">').replace('content="https://manuelraragon.com/">',f'content="https://manuelraragon.com/{_sec}">')
+    _x=_home.replace('https://manuelraragon.com/og.jpg',f'https://manuelraragon.com/og-{_sec}.jpg').replace(f'<title>{_t0}</title>',f'<title>{e(_tt)}</title>').replace(f'content="{_t0}">',f'content="{e(_tt)}">').replace(f'content="{_d0}">',f'content="{e(_dd)}">').replace('content="https://manuelraragon.com/">',f'content="https://manuelraragon.com/{_sec}">')
     os.makedirs(f'{ROOT}/{_sec}',exist_ok=True);open(f'{ROOT}/{_sec}/index.html','w').write(_x)
 for _slug,_sec in [('library','books'),('award-room','awards'),('cover-room','magazines')]:
     os.makedirs(f'{ROOT}/{_slug}',exist_ok=True)
@@ -1183,10 +1183,16 @@ for d,_,fs in os.walk(ROOT):
 shutil.rmtree(ROOT,ignore_errors=True)
 print('site written')
 # cache-bust: give every CSS file a content hash so phones never keep an old style
-import hashlib,glob
+import hashlib,glob,re
 _v={n:hashlib.md5(open(os.path.join(OUT,n),'rb').read()).hexdigest()[:8] for n in ['site.css','fonts/fonts.css']}
 for _f in glob.glob(os.path.join(OUT,'**','*.html'),recursive=True):
     if '/tools/' in _f or '/your-past-is-a-lesson/' in _f or '/buy/' in _f:continue
     _t=open(_f,encoding='utf-8').read();_n=_t
     for n,h in _v.items():_n=_n.replace(f'href="/{n}"',f'href="/{n}?v={h}"')
+    def _hb(m):
+        u=m.group(1);fp=os.path.join(OUT,u.lstrip('/'))
+        if not os.path.isfile(fp):return m.group(0)
+        return u+'?v='+hashlib.md5(open(fp,'rb').read()).hexdigest()[:8]
+    _n=re.sub(r'(?<![\w.])(/(?:img/|og|favicon|apple-touch|icon-)[\w\-/.]*\.(?:webp|png|jpg|jpeg|svg|ico))(?![?\w])',_hb,_n)
+    _n=re.sub(r'https://manuelraragon\.com/(og[\w\-]*\.jpg)(?!\?)',lambda m:m.group(0)+'?v='+hashlib.md5(open(os.path.join(OUT,m.group(1)),'rb').read()).hexdigest()[:8],_n)
     if _n!=_t:open(_f,'w',encoding='utf-8').write(_n)
