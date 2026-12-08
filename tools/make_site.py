@@ -7,6 +7,7 @@ AWARDS=[("Top Tax Specialist of the Year","IAOTP","2026"),("#1 Global Tax Specia
  ("Honorary Doctorate in Finance","Azteca University",""),("Upcoming Entrepreneur of the Year","Dubai","2025"),("Global Power Leader","London",""),
  ("CREA Global Awards","Honoree",""),("Brainz 500 Global Awards","Honoree",""),
  ("Gold Winner","Best of Mile High","2026"),("Most Acclaimed Finance & Tax Expert of the Year","","2025"),("Leading Companies of the Year","","2026"),("Senior Contributor","Brainz Magazine","")]
+LOGO_ALT={"Global Power Leader":"White Page International","Honorary Doctorate in Finance":"Universidad Azteca"}
 LOGO_PRE={"Global Power Leader"}
 LOGO_SUB={"#1 Global Tax Specialist":"2026","Global Power Leader":"London"}
 LOGO_CAP={"#1 Global Tax Specialist","Global Power Leader","Top Tax Specialist of the Year","Honorary Doctorate in Finance"}
@@ -436,7 +437,7 @@ WALL_CSS=r"""
 """
 BADGE_THEME=[('#0B2350','gold'),('#121212','gold'),('#6E1B2B','gold'),('#0F4A35','gold'),('#13306B','gold'),('#1A1A1A','gold'),('#173A6B','silver'),('#222831','silver')]
 def badge(i,t,o,y):
-    if t in LOGO_CAP:return f'<div class="lgc"><img class="bimg" src="/manuel-aragon/img/aw-{BADGE_IMG[t]}.webp" alt="{html.escape(o)}" loading="lazy">{'<i class="pre">presents</i>' if t in LOGO_PRE else ''}<b>{html.escape(t)}</b>{f'<small>{html.escape(LOGO_SUB[t])}</small>' if t in LOGO_SUB else ''}</div>'
+    if t in LOGO_CAP:return f'<div class="lgc"><img class="bimg" src="/manuel-aragon/img/aw-{BADGE_IMG[t]}.webp" alt="{html.escape(LOGO_ALT.get(t,o))}" loading="lazy">{'<i class="pre">presents</i>' if t in LOGO_PRE else ''}<b>{html.escape(t)}</b>{f'<small>{html.escape(LOGO_SUB[t])}</small>' if t in LOGO_SUB else ''}</div>'
     if t in BADGE_IMG:return f'<img class="bimg" src="/manuel-aragon/img/aw-{BADGE_IMG[t]}.webp" alt="{html.escape(t)}" loading="lazy">'
     import math,html as H
     ring,metal=BADGE_THEME[i%len(BADGE_THEME)]
