@@ -994,7 +994,7 @@ PAPER_HTML=f"""<div class="desk"><div class="sheet main"><div class="lh"><h2>Sen
 <form class="cf" id="cf" novalidate><input class="hp-f" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label>
 <label class="full">Subject<input name="_subject" required></label><label class="full">Message<textarea name="message" required rows="4"></textarea></label>
-<div class="frow full"><button class="btn" type="submit">Send message{ARR}</button><span class="msg" role="status"></span></div></form>
+<div class="frow full"><button class="btn" type="submit">Send message{ARR}</button><span class="msg" role="status"></span></div></form><img class="pen penm" src="/manuel-aragon/img/pen.webp" alt="" width="900" height="282" loading="lazy">
 </div><div class="sheet slip"><div class="ofs">{_offs}<div><b>Hours</b><span>Monday to Sunday, 24/7</span></div></div>
 <div class="pl"><button type="button" data-p="privacy">Privacy policy</button><button type="button" data-p="terms">Terms of use</button></div></div>
 <img class="pen" src="/manuel-aragon/img/pen.webp" alt="" width="900" height="282" loading="lazy"></div>
@@ -1027,6 +1027,7 @@ body[data-sec=info] .hint{opacity:0}
 .ofs b{display:block;font:700 13.5px 'Playfair Display',Georgia,serif;color:#2B2118;margin-bottom:2px}
 .pl{display:flex;justify-content:center;gap:22px;margin-top:16px}
 .pl button{border:0;background:none;padding:2px 0;cursor:pointer;font:500 12.5px var(--sans);color:#6B5A44;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(107,90,68,.4)}.pl button:hover{color:var(--navy)}
+#info .main .penm{display:none;position:absolute;left:auto;top:auto;transform-origin:50% 50%;right:-150px;bottom:6px;width:290px;height:auto;transform:rotate(-18deg);mix-blend-mode:normal!important;filter:drop-shadow(5px 10px 7px rgba(0,0,0,.45));pointer-events:none;z-index:3}
 #info .pen{position:absolute;z-index:3;width:300px;height:auto;left:calc(100% - 40px);bottom:90px;transform:rotate(-62deg);transform-origin:0 50%;filter:drop-shadow(8px 14px 10px rgba(0,0,0,.5));pointer-events:none}
 .polov{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:16px;background:rgba(20,8,2,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .polov[hidden]{display:none}
@@ -1035,7 +1036,7 @@ body[data-sec=info] .hint{opacity:0}
 .polov h2{margin:0 0 14px;font:700 26px 'Playfair Display',Georgia,serif;color:#1F1710}
 .polov h3{margin:20px 0 4px;font:700 16px 'Playfair Display',Georgia,serif;color:#1F1710}.polov p{margin:0 0 8px}.polov .up{font-size:13px;color:#7A6A55}
 .polov .x{position:sticky;top:0;float:right;width:38px;height:38px;border:0;border-radius:var(--rad);background:rgba(43,33,24,.08);color:#2B2118;cursor:pointer;display:grid;place-items:center}.polov .x svg{width:18px;height:18px}
-@media(max-width:1000px){#info .pen{left:auto;right:4px;bottom:auto;top:34px;width:min(128px,32vw);transform:rotate(-38deg);transform-origin:50% 50%;filter:drop-shadow(5px 9px 6px rgba(0,0,0,.42))}}
+@media(max-width:1000px){#info{overflow-x:hidden}#info .desk>.pen{display:none}#info .main .penm{display:block}#info .cf .msg{flex-basis:100%}}
 @media(max-width:820px){#info{padding-top:78px}#info .sheet{padding:10px 8px 4px}#info .slip{padding:40px 10px 2px;width:94%;margin-top:-34px}#info .main{transform:rotate(-.4deg)}.sheet{border-width:22px;border-image-width:22px}#info .cf{grid-template-columns:1fr;gap:16px}.lh h2{font-size:25px}.ofs{grid-template-columns:1fr 1fr}.ofs>div:last-child{grid-column:1/-1}.polov .ps{padding:6px 10px 4px}}
 
 :root{--ink2:#24180F;--pen:#1D2B57;--gar:'EB Garamond',Garamond,Georgia,serif}
@@ -1053,7 +1054,7 @@ body[data-sec=info] .hint{opacity:0}
 #info .ofs{font:400 14.5px/1.4 var(--gar);color:#3C2C1C}#info .ofs b{font:600 15.5px var(--gar);color:var(--ink2)}
 #info .pl button{font:italic 400 15px var(--gar);color:#3C2C1C;text-decoration-color:rgba(60,44,28,.5)}
 .polov .pc{font:400 17px/1.6 var(--gar);color:#2B1F14}.polov h2{font:500 32px var(--gar)}.polov h3{font:600 18px var(--gar)}.polov .up{font-style:italic}
-@media(max-width:1000px){#info .lh{text-align:left}#info .lh h2{padding-right:120px}}@media(max-width:820px){#info .lh h2{font-size:30px}}
+@media(max-width:820px){#info .lh h2{font-size:30px}}
 """
 PAPER_JS=f"""<script>(()=>{{const ov=document.getElementById('polov');document.body.appendChild(ov);
 const show=k=>{{ov.querySelectorAll('.pc').forEach(c=>c.classList.toggle('on',c.dataset.p===k));ov.hidden=false;ov.querySelector('.ps').scrollTop=0}},hide=()=>{{ov.hidden=true}};
