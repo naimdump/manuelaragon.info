@@ -101,7 +101,7 @@ def mag_html(m,mw=None):
 def clip_html(p,cw=None):
     st=f' style="--cw:{cw}"' if cw else ''
     return f'<div class="clip"{st}><div class="o">{e(p[0])}</div><div class="d">{e(p[1])}</div><hr><div class="h">{e(p[2])}</div></div>'
-NAVHTML=f'<nav><a href="{B}/">About</a><a href="{B}/library/">Books</a><a href="{B}/award-room/">Awards</a><a href="{B}/cover-room/">Magazines</a><a class="ni" href="{B}/info/">Info</a></nav>'
+NAVHTML=f'<nav><a href="{B}/#me">About</a><a href="{B}/#books">Books</a><a href="{B}/#awards">Awards</a><a href="{B}/#magazines">Magazines</a><a class="ni" href="{B}/info/">Info</a></nav>'
 SECNAV='<nav class="secs" id="secnav"><a href="#me" class="on">About</a><a href="#books">Books</a><a href="#awards">Awards</a><a href="#magazines">Magazines</a><a class="ni" href="/manuel-aragon/info/">Info</a><span class="ind" id="ind"></span></nav>'
 SFX_JS=r"""<script>window.SFX=(()=>{let a=null,nb=null;const C=window.AudioContext||window.webkitAudioContext;
 const get=()=>{if(!C)return null;if(!a){a=new C();const n=a.sampleRate*1.2;nb=a.createBuffer(1,n,a.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1}if(a.state!=='running')a.resume();return a};
@@ -115,7 +115,8 @@ return{whoosh:run(t=>noise(t,.6,350,2600,1.2,.2)),back:run(t=>noise(t,.5,2200,40
  click:run(t=>{noise(t,.05,3200,2400,3,.25,'highpass');tone(t,1900,.06,.05,'triangle');tone(t+.01,140,.08,.08)})}})();</script>"""
 def page(title,desc,body,extra_css='',active=''):
     def na(slug,label):
-        return f'<a href="{B}/{slug}/"{" class=on" if active==slug else ""}>{label}</a>'
+        sec={'library':'books','award-room':'awards','cover-room':'magazines'}[slug]
+        return f'<a href="{B}/#{sec}">{label}</a>'
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -134,7 +135,7 @@ def page(title,desc,body,extra_css='',active=''):
 <style>{extra_css}</style>
 </head>
 <body>
-<header><div class="wrap"><div class="hp"><a class="logo" href="{B}/"><i>MA</i><span>Manuel R. Aragon</span></a><nav><a href="{B}/">About</a>{na("library","Books")}{na("award-room","Awards")}{na("cover-room","Magazines")}<a class="ni{" on" if active=="info" else ""}" href="{B}/info/">Info</a></nav><a class="ct{" on" if active=="info" else ""}" href="{B}/info/" aria-label="Info and contact" title="Info and contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a></div></div></header>
+<header><div class="wrap"><div class="hp"><a class="logo" href="{B}/"><i>MA</i><span>Manuel R. Aragon</span></a><nav><a href="{B}/#me">About</a>{na("library","Books")}{na("award-room","Awards")}{na("cover-room","Magazines")}<a class="ni{" on" if active=="info" else ""}" href="{B}/info/">Info</a></nav><a class="ct{" on" if active=="info" else ""}" href="{B}/info/" aria-label="Info and contact" title="Info and contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a></div></div></header>
 {body}
 <footer><div class="wrap"><span>© 2026 Manuel R. Aragon</span><span>Tax specialist · Author · Entrepreneur</span></div></footer>
 </body>
@@ -865,22 +866,43 @@ CLK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
 OFFS=[("Thornton, Colorado","14350 Ivanhoe St, Thornton, CO 80602"),("Houston, Texas","3120 Southwest Freeway 1st Flr, PMB 2003, Houston, TX 77098")]
 offs=''.join(f'<div class="off"><i>{PIN}</i><div><b>{e(t)}</b><span>{e(a)}</span></div></div>' for t,a in OFFS)+f'<div class="off"><i>{CLK}</i><div><b>Hours</b><span>Monday to Sunday, 24/7</span></div></div>'
 INFO_CSS=r"""
-.ifo .tabs{display:inline-flex;gap:4px;margin-top:24px;padding:5px;border-radius:var(--rad2);background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
-.ifo .tabs button{border:0;cursor:pointer;padding:10px 16px;border-radius:9px;font:600 14px var(--sans);color:var(--mut);background:none;transition:color .25s,background .25s}
-.ifo .tabs button.on{color:#fff;background:var(--navy)}
-.ifo .pane{display:none}.ifo .pane.on{display:grid}
-.doc{max-height:min(62svh,560px);overflow:auto;padding:26px 28px;border-radius:var(--rad2);background:#fff;box-shadow:inset 0 0 0 1px var(--line),0 12px 30px rgba(11,35,80,.06);font:400 14.5px/1.65 var(--sans);color:var(--ink)}
-.doc h3{margin:18px 0 6px;font:700 15px var(--sans);color:var(--navy);letter-spacing:0}.doc h3:first-child{margin-top:0}
-.doc p{margin:0 0 10px;max-width:none;font-size:14.5px;color:var(--ink)}.doc .up{font-size:13px;color:var(--mut)}
-.ctg{align-items:start}
-@media(max-width:480px){.ifo .tabs .lg{display:none}}
-@media(max-width:820px){.ifo .tabs{display:flex}.ifo .tabs button{flex:1;padding:10px 8px;font-size:13px}.doc{max-height:none;padding:20px}}
+html,body{height:auto!important;overflow:auto!important}body{display:block!important}
+.inf{padding:28px 0 64px}
+.inf .k{display:block;font:600 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.inf h1{margin:10px 0 0;font-size:clamp(32px,4vw,48px);line-height:1.06}
+.inf .lead{margin:12px 0 0;max-width:52ch;font:400 16px/1.6 var(--sans);color:var(--mut)}
+.ig{display:grid;grid-template-columns:1.35fr 1fr;gap:20px;margin-top:28px;align-items:start}
+.card{padding:28px;border-radius:var(--rad2);background:#fff;box-shadow:inset 0 0 0 1px var(--line),0 12px 30px rgba(11,35,80,.06)}
+.card h2{margin:0;font:700 18px var(--sans);color:var(--navy);letter-spacing:0}
+.card .sub{margin:6px 0 0;font:400 14px/1.5 var(--sans);color:var(--mut)}
+.cf{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.cf label{display:grid;gap:6px;font:600 13px var(--sans);color:var(--ink)}.cf .full{grid-column:1/-1}
+.cf input,.cf textarea{width:100%;box-sizing:border-box;padding:12px 14px;border:0;border-radius:var(--rad);background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);font:400 15px var(--sans);color:var(--ink);outline:none;transition:box-shadow .2s}
+.cf input:focus,.cf textarea:focus{box-shadow:inset 0 0 0 2px var(--navy)}
+.cf textarea{min-height:140px;resize:vertical}
+.cf .row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.cf button{border:0;cursor:pointer}
+.cf .msg{font:500 14px var(--sans);color:var(--mut)}.cf .msg.ok{color:#1F7A4D}.cf .msg.err{color:#B42318}
+.hp-f{position:absolute;left:-9999px}
+.side{display:grid;gap:12px}
+.off{display:flex;gap:14px;align-items:flex-start;padding:20px}
+.off i{flex:none;width:40px;height:40px;border-radius:var(--rad);display:grid;place-items:center;color:var(--navy);background:var(--bg)}
+.off i svg{width:19px;height:19px}
+.off b{display:block;font:700 15px var(--sans);color:var(--navy)}
+.off span{display:block;margin-top:3px;font:400 14px/1.5 var(--sans);color:var(--mut)}
+.pol{margin-top:20px}
+.tabs{display:inline-flex;gap:4px;padding:5px;border-radius:var(--rad2);background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
+.tabs button{border:0;cursor:pointer;padding:9px 16px;border-radius:9px;font:600 14px var(--sans);color:var(--mut);background:none;transition:color .25s,background .25s}
+.tabs button.on{color:#fff;background:var(--navy)}
+.pane{display:none;margin-top:20px;font:400 15px/1.7 var(--sans);color:var(--ink);max-width:78ch}.pane.on{display:block}
+.pane h3{margin:22px 0 6px;font:700 15px var(--sans);color:var(--navy);letter-spacing:0}.pane h3:first-child{margin-top:0}
+.pane p{margin:0 0 10px}.pane .up{font-size:13px;color:var(--mut)}
+@media(max-width:820px){.inf{padding:18px 0 40px}.ig{grid-template-columns:1fr}.card{padding:20px}.cf{grid-template-columns:1fr}.tabs{display:flex}.tabs button{flex:1}}
 """
-PRIV="""<h3>Overview</h3><p>This website shares information about Manuel R. Aragon: his books, awards and magazine features. It has no accounts, no sign-up and no forms that collect your details.</p>
-<h3>Information we collect</h3><p>We do not ask for or store personal information on this site. We do not use advertising or analytics tools, and we do not set tracking cookies.</p>
-<h3>Hosting and server logs</h3><p>The site is hosted on GitHub Pages. Like any web host, GitHub may record technical data such as your IP address, browser type and the pages you request, for security and reliability. GitHub handles that data under its own privacy statement.</p>
-<h3>Book page</h3><p>The book page for <i>Your Past Is a Lesson, Not a Life Sentence</i> saves your reading position and zoom level in your own browser so you can pick up where you left off. That data stays on your device. The purchase page loads fonts from Google Fonts, which may receive your IP address.</p>
-<h3>Contacting us</h3><p>Messages are sent through the contact form of Aragon Tax Return Services. Anything you submit there is handled under that company's own policies.</p>
+PRIV="""<h3>Overview</h3><p>This website shares information about Manuel R. Aragon: his books, awards and magazine features. It has no accounts or sign-up.</p>
+<h3>Contact form</h3><p>When you send a message, we receive your name, email address and message so we can reply. Messages are delivered by email through FormSubmit, a third-party form service. We use these details only to respond to you and do not sell or share them.</p>
+<h3>Information we collect</h3><p>Apart from messages you choose to send, we do not ask for or store personal information. We do not use advertising or analytics tools, and we do not set tracking cookies.</p>
+<h3>Hosting</h3><p>The site is served through Cloudflare. Like any web host, Cloudflare may process technical data such as your IP address and browser type for security and reliability, under its own privacy policy.</p>
+<h3>Book page</h3><p>The book page for <i>Your Past Is a Lesson, Not a Life Sentence</i> saves your reading position and zoom level in your own browser. That data stays on your device. The purchase page loads fonts from Google Fonts, which may receive your IP address.</p>
 <h3>Links to other sites</h3><p>This site links to magazines, retailers and other websites. We are not responsible for how those sites handle your information.</p>
 <h3>Changes</h3><p>We may update this policy from time to time. The date below shows the latest version.</p><p class="up">Last updated: December 8, 2026</p>"""
 TERMS="""<h3>Use of this site</h3><p>The content on this site is provided for general information about Manuel R. Aragon and his work. You may browse and share links to it for personal, non-commercial use.</p>
@@ -889,14 +911,30 @@ TERMS="""<h3>Use of this site</h3><p>The content on this site is provided for ge
 <h3>External links</h3><p>Links to other websites are provided for convenience. We do not control those sites and are not responsible for their content.</p>
 <h3>No warranty</h3><p>We aim to keep information accurate and current, but the site is provided as is, without guarantees of any kind.</p>
 <h3>Changes</h3><p>These terms may change from time to time. Continued use of the site means you accept the current version.</p><p class="up">Last updated: December 8, 2026</p>"""
-body=f"""<main class="ctp ifo"><div class="wrap"><div class="ctg"><div><a class="backl" href="{B}/">{BACK}Home</a><div class="k" style="margin-top:22px">Info</div><h1>Contact &amp; policies.</h1><p>Reach Manuel through Aragon Tax Return Services, or read how this site treats your information.</p>
-<div class="tabs" role="tablist"><button type="button" class="on" data-p="contact">Contact</button><button type="button" data-p="privacy">Privacy<span class="lg"> policy</span></button><button type="button" data-p="terms">Terms<span class="lg"> of use</span></button></div>
-<div class="acts"><a class="btn" href="https://www.aragontaxreturnservices.com/contact" target="_blank" rel="noopener">Send a message{ARR}</a></div></div>
-<div><div class="pane on offs" id="contact">{offs}</div><div class="pane" id="privacy"><div class="doc">{PRIV}</div></div><div class="pane" id="terms"><div class="doc">{TERMS}</div></div></div></div></div></main>
-<script>(()=>{{const bs=[...document.querySelectorAll('.tabs button')],ps=[...document.querySelectorAll('.pane')];const show=id=>{{bs.forEach(b=>b.classList.toggle('on',b.dataset.p===id));ps.forEach(p=>p.classList.toggle('on',p.id===id))}};bs.forEach(b=>b.onclick=()=>{{show(b.dataset.p);history.replaceState(null,'','#'+b.dataset.p)}});const h=location.hash.slice(1);if(['contact','privacy','terms'].includes(h))show(h)}})()</script>"""
-write(f'{ROOT}/info/index.html',page("Info · Manuel R. Aragon","Contact details, privacy policy and terms of use for Manuel R. Aragon's website.",body,CONTACT_CSS+INFO_CSS,'info').replace('<footer>','<footer style="display:none">'))
+FORM_TO="__CONTACT_EMAIL__"
+offs=''.join(f'<div class="card off"><i>{PIN}</i><div><b>{e(t)}</b><span>{e(a)}</span></div></div>' for t,a in OFFS)+f'<div class="card off"><i>{CLK}</i><div><b>Hours</b><span>Monday to Sunday, 24/7</span></div></div>'
+body=f"""<main class="inf"><div class="wrap">
+<div class="k">Info</div><h1>Get in touch.</h1><p class="lead">For tax help, speaking, interviews or press, send Manuel a message and he'll get back to you.</p>
+<div class="ig"><div class="card"><h2>Send a message</h2><p class="sub">All fields are required.</p>
+<form class="cf" id="cf" novalidate><input class="hp-f" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label>
+<label class="full">Subject<input name="_subject" required></label><label class="full">Message<textarea name="message" required></textarea></label>
+<div class="row full"><button class="btn" type="submit">Send message{ARR}</button><span class="msg" role="status"></span></div></form></div>
+<div class="side">{offs}</div></div>
+<div class="card pol" id="policies"><div class="tabs" role="tablist"><button type="button" class="on" data-p="privacy">Privacy policy</button><button type="button" data-p="terms">Terms of use</button></div>
+<div class="pane on" id="privacy">{PRIV}</div><div class="pane" id="terms">{TERMS}</div></div>
+</div></main>
+<script>(()=>{{const bs=[...document.querySelectorAll('.tabs button')],ps=[...document.querySelectorAll('.pane')];const show=id=>{{bs.forEach(b=>b.classList.toggle('on',b.dataset.p===id));ps.forEach(p=>p.classList.toggle('on',p.id===id))}};bs.forEach(b=>b.onclick=()=>show(b.dataset.p));const h=location.hash.slice(1);if(h==='privacy'||h==='terms'){{show(h);document.getElementById('policies').scrollIntoView()}}
+const f=document.getElementById('cf'),m=f.querySelector('.msg'),btn=f.querySelector('button');
+f.addEventListener('submit',async ev=>{{ev.preventDefault();if(!f.checkValidity()){{m.className='msg err';m.textContent='Please fill in every field with a valid email.';return}}
+btn.disabled=true;m.className='msg';m.textContent='Sending…';const d=Object.fromEntries(new FormData(f));d._template='table';d._captcha='false';
+try{{const r=await fetch('https://formsubmit.co/ajax/{FORM_TO}',{{method:'POST',headers:{{'Content-Type':'application/json',Accept:'application/json'}},body:JSON.stringify(d)}});const j=await r.json().catch(()=>({{}}));if(!r.ok||String(j.success)==='false')throw 0;f.reset();m.className='msg ok';m.textContent='Thank you. Your message has been sent.'}}catch(e){{m.className='msg err';m.textContent='Sorry, the message could not be sent. Please try again.'}}btn.disabled=false}})}})()</script>"""
+write(f'{ROOT}/info/index.html',page("Info · Manuel R. Aragon","Contact Manuel R. Aragon, plus the privacy policy and terms of use for this website.",body,INFO_CSS,'info').replace('<footer>','<footer style="display:none">'))
 os.makedirs(f'{ROOT}/contact',exist_ok=True)
 open(f'{ROOT}/contact/index.html','w').write(f'<!doctype html><meta charset="utf-8"><title>Info · Manuel R. Aragon</title><meta http-equiv="refresh" content="0;url={B}/info/"><link rel="canonical" href="{B}/info/"><a href="{B}/info/">Info</a>')
+for _slug,_sec in [('library','books'),('award-room','awards'),('cover-room','magazines')]:
+    os.makedirs(f'{ROOT}/{_slug}',exist_ok=True)
+    open(f'{ROOT}/{_slug}/index.html','w').write(f'<!doctype html><meta charset="utf-8"><title>Manuel R. Aragon</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={B}/#{_sec}"><script>location.replace("{B}/#{_sec}")</script><a href="{B}/#{_sec}">Continue</a>')
 open(f'{ROOT}/site.css','w').write(CSS)
 print('built')
 
