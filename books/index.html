@@ -675,7 +675,7 @@ const render=t=>{const e=ease(p),vh=innerHeight,vw=innerWidth;
  const sw=Math.min(vw*.62,vh*.5,480),w=lerp(sw,T.w,e),h=w*934/1228;const x=lerp(vw/2-sw/2,T.x,e),y=lerp(vh*.46-sw*934/1228/2+Math.sin(t/900)*10,T.y,e);
  const rot=lerp(Math.sin(t/1300)*3,5,e);sk.style.width=w+'px';sk.style.transform=`translate(${x}px,${y}px) rotate(${rot}deg)`;
  sk.style.opacity=landed?0:1;const xf=Math.min(1,Math.max(0,(e-.55)/.4));kf.style.opacity=(1-xf).toFixed(3);kc.style.opacity=xf.toFixed(3);sk.classList.toggle('near',e>.9);
- const n=pills.length,cx=x+w/2,cy=y+h*.62,rx=lerp(Math.min(Math.max(w*.95,Math.min(vw*.42,330)),vw/2-95),w*1.6,e),ry=lerp(h*.42,h*.3,e),out=landed?1:0;
+ const n=pills.length,cx=x+w/2,cy=y+h*.62,nar=vw<700,rx=lerp(Math.max(w*.95,Math.min(vw*.42,330)),w*1.6,e),ry=lerp(h*.42*(nar?Math.max(1,n/5):1),h*.3,e),out=landed?1:0;
  pills.forEach((el,i)=>{const an=t/2600+i/n*Math.PI*2,z=Math.sin(an),px=cx+Math.cos(an)*rx*(1+out*.8),py=cy+z*ry,sc=(.78+.22*(z+1)/2)*lerp(1,.7,e);
   el.style.transform=`translate(${px}px,${py}px) translate(-50%,-50%) scale(${sc})`;el.style.zIndex=z>0?5:3;el.style.visibility=landed?'hidden':'';el.style.opacity=((.55+.45*(z+1)/2)*(1-Math.max(0,(e-.85)/.15))).toFixed(3)});
  B.classList.toggle('skyon',e<1)};
