@@ -1001,6 +1001,7 @@ PAPER_HTML=f"""<div class="desk"><div class="sheet main"><div class="lh"><h2>Sen
 <div class="polov" id="polov" hidden><div class="sheet ps"><button class="x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
 <div class="pc" data-p="privacy"><h2>Privacy policy</h2>{PRIV}</div><div class="pc" data-p="terms"><h2>Terms of use</h2>{TERMS}</div></div></div>"""
 PAPER_CSS=r"""
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(/manuel-aragon/fonts/eb-garamond-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'EB Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(/manuel-aragon/fonts/eb-garamond-latin-400-italic.woff2) format('woff2')}@font-face{font-family:'EB Garamond';font-style:normal;font-weight:500;font-display:swap;src:url(/manuel-aragon/fonts/eb-garamond-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'EB Garamond';font-style:normal;font-weight:600;font-display:swap;src:url(/manuel-aragon/fonts/eb-garamond-latin-600-normal.woff2) format('woff2')}@font-face{font-family:Caveat;font-weight:500;font-display:swap;src:url(/manuel-aragon/fonts/caveat-latin-500-normal.woff2) format('woff2')}
 #info{background:radial-gradient(ellipse 70% 60% at 50% 38%,rgba(255,190,120,.10),transparent 60%),radial-gradient(ellipse 120% 100% at 50% 45%,transparent 45%,rgba(10,3,0,.55) 100%),#2A1206 url(/manuel-aragon/img/desk.webp) center/cover no-repeat;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;align-items:flex-start;padding:84px 0 0}
 body[data-sec=info] .hint{opacity:0}
 #info .desk{position:relative;width:min(620px,calc(100vw - 24px));margin:auto;padding:12px 0 32px}
@@ -1036,6 +1037,23 @@ body[data-sec=info] .hint{opacity:0}
 .polov .x{position:sticky;top:0;float:right;width:38px;height:38px;border:0;border-radius:var(--rad);background:rgba(43,33,24,.08);color:#2B2118;cursor:pointer;display:grid;place-items:center}.polov .x svg{width:18px;height:18px}
 @media(max-width:1000px){#info .pen{display:none}}
 @media(max-width:820px){#info{padding-top:78px}#info .sheet{padding:10px 8px 4px}#info .slip{padding:40px 10px 2px;width:94%;margin-top:-34px}#info .main{transform:rotate(-.4deg)}.sheet{border-width:22px;border-image-width:22px}#info .cf{grid-template-columns:1fr;gap:16px}.lh h2{font-size:25px}.ofs{grid-template-columns:1fr 1fr}.ofs>div:last-child{grid-column:1/-1}.polov .ps{padding:6px 10px 4px}}
+
+:root{--ink2:#24180F;--pen:#1D2B57;--gar:'EB Garamond',Garamond,Georgia,serif}
+#info .sheet,.polov .sheet{font-family:var(--gar);color:var(--ink2)}
+#info .sheet *,.polov .sheet *{mix-blend-mode:multiply}
+#info .sheet h2,#info .sheet label,#info .sheet b,#info .sheet span,#info .sheet button,.polov .sheet h2,.polov .sheet h3,.polov .sheet p{text-shadow:0 0 .6px rgba(36,24,15,.45)}
+#info .lh h2{font:500 36px/1.1 var(--gar);letter-spacing:.005em;color:var(--ink2)}
+#info .cf label{font:500 14px var(--gar);letter-spacing:.14em;color:#4E3B28}
+#info .cf input,#info .cf textarea{font:500 27px/1 Caveat,cursive;color:var(--pen);padding:2px 0 4px;box-shadow:inset 0 -1px 0 rgba(55,36,18,.42)}
+#info .cf textarea{font:500 25px/30px Caveat,cursive;padding:0;box-shadow:none;background:repeating-linear-gradient(transparent 0 29px,rgba(55,36,18,.36) 29px 30px)}
+#info .cf input:focus,#info .cf textarea:focus{box-shadow:inset 0 -1px 0 rgba(55,36,18,.7)}#info .cf textarea:focus{box-shadow:none}
+#info .cf .btn{background:transparent;color:var(--ink2);box-shadow:inset 0 0 0 1.5px var(--ink2);border-radius:3px;padding:9px 20px;font:600 17px var(--gar);letter-spacing:.04em;transition:background .2s,color .2s}
+#info .cf .btn:hover{background:var(--ink2);color:#F3E7CF}#info .cf .btn svg{width:16px;height:16px}
+#info .cf .msg{font:italic 400 16px var(--gar);color:#5C4630}
+#info .ofs{font:400 14.5px/1.4 var(--gar);color:#3C2C1C}#info .ofs b{font:600 15.5px var(--gar);color:var(--ink2)}
+#info .pl button{font:italic 400 15px var(--gar);color:#3C2C1C;text-decoration-color:rgba(60,44,28,.5)}
+.polov .pc{font:400 17px/1.6 var(--gar);color:#2B1F14}.polov h2{font:500 32px var(--gar)}.polov h3{font:600 18px var(--gar)}.polov .up{font-style:italic}
+@media(max-width:820px){#info .lh h2{font-size:30px}}
 """
 PAPER_JS=f"""<script>(()=>{{const ov=document.getElementById('polov');document.body.appendChild(ov);
 const show=k=>{{ov.querySelectorAll('.pc').forEach(c=>c.classList.toggle('on',c.dataset.p===k));ov.hidden=false;ov.querySelector('.ps').scrollTop=0}},hide=()=>{{ov.hidden=true}};
