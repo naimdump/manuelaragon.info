@@ -984,9 +984,65 @@ const f=document.getElementById('cf'),m=f.querySelector('.msg'),btn=f.querySelec
 f.addEventListener('submit',async ev=>{{ev.preventDefault();if(!f.checkValidity()){{m.className='msg err';m.textContent='Please fill in every field with a valid email.';return}}
 btn.disabled=true;m.className='msg';m.textContent='Sending…';const d=Object.fromEntries(new FormData(f));d._template='table';d._captcha='false';
 try{{const r=await fetch('https://formsubmit.co/ajax/{FORM_TO}',{{method:'POST',headers:{{'Content-Type':'application/json',Accept:'application/json'}},body:JSON.stringify(d)}});const j=await r.json().catch(()=>({{}}));if(!r.ok||String(j.success)==='false')throw 0;f.reset();m.className='msg ok';m.textContent='Thank you. Your message has been sent.'}}catch(e){{m.className='msg err';m.textContent='Sorry, the message could not be sent. Please try again.'}}btn.disabled=false}})}})()</script>"""
+
+_offs=''.join(f'<div><b>{e(t)}</b><span>{e(a)}</span></div>' for t,a in OFFS)
+PAPER_HTML=f"""<div class="desk"><div class="sheet"><div class="lh"><span>Manuel R. Aragon</span><h2>Send a message</h2></div>
+<form class="cf" id="cf" novalidate><input class="hp-f" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label>
+<label class="full">Subject<input name="_subject" required></label><label class="full">Message<textarea name="message" required rows="4"></textarea></label>
+<div class="frow full"><button class="btn" type="submit">Send message{ARR}</button><span class="msg" role="status"></span></div></form>
+<div class="pf"><div class="ofs">{_offs}<div><b>Hours</b><span>Monday to Sunday, 24/7</span></div></div>
+<div class="pl"><button type="button" data-p="privacy">Privacy policy</button><button type="button" data-p="terms">Terms of use</button></div></div></div>
+<img class="pen" src="/manuel-aragon/img/pen.webp" alt="" width="900" height="282" loading="lazy"></div>
+<div class="polov" id="polov" hidden><div class="sheet ps"><button class="x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+<div class="pc" data-p="privacy"><h2>Privacy policy</h2>{PRIV}</div><div class="pc" data-p="terms"><h2>Terms of use</h2>{TERMS}</div></div></div>"""
+PAPER_CSS=r"""
+#info{background:#2A1206 url(/manuel-aragon/img/desk.webp) center/cover no-repeat;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;align-items:flex-start;padding:84px 0 0}
+body[data-sec=info] .hint{opacity:0}
+#info .desk{position:relative;width:min(620px,calc(100vw - 24px));margin:auto;padding:12px 0 32px}
+.sheet{border:34px solid transparent;border-image:url(/manuel-aragon/img/paper.webp) 70 fill / 34px stretch;color:#2B2118;position:relative}
+#info .sheet{padding:18px 30px 10px;filter:drop-shadow(0 22px 26px rgba(0,0,0,.42))}
+.lh{text-align:center;padding-bottom:18px;border-bottom:1px solid rgba(90,62,30,.22)}
+.lh span{font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#9A7A45}
+.lh h2{margin:8px 0 0;font:700 30px/1.1 'Playfair Display',Georgia,serif;color:#1F1710;letter-spacing:-.01em}
+#info .cf{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px;margin-top:20px}
+#info .cf label{display:grid;gap:2px;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#8A7354}#info .cf .full{grid-column:1/-1}
+#info .cf input,#info .cf textarea{width:100%;box-sizing:border-box;border:0;border-radius:0;background:transparent;padding:6px 0;box-shadow:inset 0 -1px 0 rgba(70,48,22,.45);font:400 17px 'Playfair Display',Georgia,serif;color:#1F1710;outline:none;transition:box-shadow .2s}
+#info .cf input:focus,#info .cf textarea:focus{box-shadow:inset 0 -2px 0 var(--navy)}
+#info .cf textarea{resize:none;line-height:30px;padding:0;background:repeating-linear-gradient(transparent 0 29px,rgba(70,48,22,.3) 29px 30px);box-shadow:none;height:120px}
+#info .cf .frow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:4px}#info .cf button{border:0;cursor:pointer}
+#info .cf .msg{font:500 14px var(--sans);color:#7A6A55}#info .cf .msg.ok{color:#1F7A4D}#info .cf .msg.err{color:#B42318}
+.hp-f{position:absolute;left:-9999px}
+.pf{margin-top:26px;padding-top:16px;border-top:1px solid rgba(90,62,30,.22)}
+.ofs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;font:400 12.5px/1.45 var(--sans);color:#6B5A44}
+.ofs b{display:block;font:700 13.5px 'Playfair Display',Georgia,serif;color:#2B2118;margin-bottom:2px}
+.pl{display:flex;justify-content:center;gap:22px;margin-top:16px}
+.pl button{border:0;background:none;padding:2px 0;cursor:pointer;font:500 12.5px var(--sans);color:#6B5A44;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(107,90,68,.4)}.pl button:hover{color:var(--navy)}
+#info .pen{position:absolute;width:300px;height:auto;left:calc(100% - 40px);bottom:90px;transform:rotate(-62deg);transform-origin:0 50%;filter:drop-shadow(8px 14px 10px rgba(0,0,0,.5));pointer-events:none}
+.polov{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:16px;background:rgba(20,8,2,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.polov[hidden]{display:none}
+.polov .ps{width:min(680px,100%);max-height:calc(100svh - 32px);overflow-y:auto;box-sizing:border-box;padding:10px 24px 6px;overscroll-behavior:contain}
+.polov .pc{display:none;font:400 15px/1.7 var(--sans)}.polov .pc.on{display:block}
+.polov h2{margin:0 0 14px;font:700 26px 'Playfair Display',Georgia,serif;color:#1F1710}
+.polov h3{margin:20px 0 4px;font:700 16px 'Playfair Display',Georgia,serif;color:#1F1710}.polov p{margin:0 0 8px}.polov .up{font-size:13px;color:#7A6A55}
+.polov .x{position:sticky;top:0;float:right;width:38px;height:38px;border:0;border-radius:var(--rad);background:rgba(43,33,24,.08);color:#2B2118;cursor:pointer;display:grid;place-items:center}.polov .x svg{width:18px;height:18px}
+@media(max-width:1000px){#info .pen{display:none}}
+@media(max-width:820px){#info{padding-top:78px}#info .sheet{padding:10px 8px 4px}.sheet{border-width:22px;border-image-width:22px}#info .cf{grid-template-columns:1fr;gap:16px}.lh h2{font-size:25px}.ofs{grid-template-columns:1fr 1fr}.ofs>div:last-child{grid-column:1/-1}.polov .ps{padding:6px 10px 4px}}
+"""
+PAPER_JS=f"""<script>(()=>{{const ov=document.getElementById('polov');document.body.appendChild(ov);
+const show=k=>{{ov.querySelectorAll('.pc').forEach(c=>c.classList.toggle('on',c.dataset.p===k));ov.hidden=false;ov.querySelector('.ps').scrollTop=0}},hide=()=>{{ov.hidden=true}};
+document.querySelectorAll('#info .pl button').forEach(b=>b.onclick=()=>show(b.dataset.p));
+ov.addEventListener('click',e=>{{if(e.target===ov||e.target.closest('.x'))hide()}});addEventListener('keydown',e=>{{if(e.key==='Escape')hide()}});
+['wheel','touchstart','touchmove','touchend'].forEach(t=>ov.addEventListener(t,e=>e.stopPropagation(),{{passive:true}}));
+const h=location.hash.slice(1);if(h==='privacy'||h==='terms'){{window.__goInfo&&__goInfo();show(h)}}
+const f=document.getElementById('cf'),m=f.querySelector('.msg'),btn=f.querySelector('button');
+f.addEventListener('submit',async ev=>{{ev.preventDefault();if(!f.checkValidity()){{m.className='msg err';m.textContent='Please fill in every field with a valid email.';return}}
+btn.disabled=true;m.className='msg';m.textContent='Sending…';const d=Object.fromEntries(new FormData(f));d._template='table';d._captcha='false';
+try{{const r=await fetch('https://formsubmit.co/ajax/{FORM_TO}',{{method:'POST',headers:{{'Content-Type':'application/json',Accept:'application/json'}},body:JSON.stringify(d)}});const j=await r.json().catch(()=>({{}}));if(!r.ok||String(j.success)==='false')throw 0;f.reset();m.className='msg ok';m.textContent='Thank you. Your message has been sent.'}}catch(e){{m.className='msg err';m.textContent='Sorry, the message could not be sent. Please try again.'}}btn.disabled=false}})}})()</script>"""
 _bi=body.index('<div class="ig">');_be=body.index('</div></main>');INFO_INNER=body[_bi:_be];INFO_SCRIPT=body[body.index('<script>'):]
 _hp=f'{ROOT}/index.html';_h=open(_hp).read()
-_sec='<section class="scr infscr" id="info"><style>'+INFO_CSS.replace("html,body{height:auto!important;overflow:auto!important}body{display:block!important}","")+'.infscr{overflow-y:auto;align-items:flex-start;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.infscr>.wrap{padding-bottom:40px}body[data-sec=info] .hint{opacity:0}</style><div class="wrap inf">'+INFO_INNER+'</div></section>'
+_sec='<section class="scr infscr" id="info"><style>'+PAPER_CSS+'</style>'+PAPER_HTML+'</section>'
+INFO_SCRIPT=PAPER_JS
 assert '<!--INFOSEC-->' in _h
 _h=_h.replace('<!--INFOSEC-->',_sec).replace('</body>',INFO_SCRIPT+'</body>',1)
 _h=_h.replace('<a class="ct" href="/manuel-aragon/info/"','<a class="ct" href="/manuel-aragon/info/" onclick="if(window.__goInfo){event.preventDefault();__goInfo()}"')
