@@ -849,7 +849,7 @@ const render=t=>{const e=ease(p),vh=innerHeight,vw=innerWidth;
  const sw=Math.min(vw*.62,vh*.5,480),w=lerp(sw,T.w,e),h=w*934/1228;const x=lerp(vw/2-sw/2,T.x,e),y=lerp(vh*.46-sw*934/1228/2+Math.sin(t/900)*10,T.y,e);
  const rot=lerp(Math.sin(t/1300)*3,5,e);sk.style.width=w+'px';sk.style.transform=`translate(${x}px,${y}px) rotate(${rot}deg)`;
  sk.style.opacity=landed?0:1;const xf=Math.min(1,Math.max(0,(e-.55)/.4));kf.style.opacity=(1-xf).toFixed(3);kc.style.opacity=xf.toFixed(3);sk.classList.toggle('near',e>.9);
- const n=pills.length,cx=x+w/2,cy=y+h*.62,rx=lerp(Math.max(w*.95,Math.min(vw*.42,330)),w*1.6,e),ry=lerp(h*.42,h*.3,e),out=landed?1:0;
+ const n=pills.length,cx=x+w/2,cy=y+h*.62,nar=vw<700,rx=lerp(Math.max(w*.95,Math.min(vw*.42,330)),w*1.6,e),ry=lerp(h*.42*(nar?Math.max(1,n/5):1),h*.3,e),out=landed?1:0;
  pills.forEach((el,i)=>{const an=t/2600+i/n*Math.PI*2,z=Math.sin(an),px=cx+Math.cos(an)*rx*(1+out*.8),py=cy+z*ry,sc=(.78+.22*(z+1)/2)*lerp(1,.7,e);
   el.style.transform=`translate(${px}px,${py}px) translate(-50%,-50%) scale(${sc})`;el.style.zIndex=z>0?5:3;el.style.visibility=landed?'hidden':'';el.style.opacity=((.55+.45*(z+1)/2)*(1-Math.max(0,(e-.85)/.15))).toFixed(3)});
  B.classList.toggle('skyon',e<1)};
@@ -927,7 +927,7 @@ const run=()=>requestAnimationFrame(draw);(document.fonts&&document.fonts.load?d
 secs[0].classList.add('on');document.fonts.ready.then(()=>mark(cur));mark(0);
 const pid=location.pathname.replace(/\/+$/,'').split('/').pop()||location.hash.slice(1);const h=pid?secs.findIndex(x=>x.id===pid):-1;if(h>0){secs.forEach(x=>x.style.transition='none');go(h);track.offsetHeight;secs.forEach(x=>x.style.transition='')}
 </script>"""
-write(f'{ROOT}/index.html',page("Manuel R. Aragon","Manuel R. Aragon: tax specialist, author, entrepreneur.",home+HOME_JS.replace('__BELTNAMES__',json.dumps(BELTN[:len(BELTN)//2]))+INTRO_JS.replace('__ACH__',json.dumps([['#1','Global Tax Specialist'],['','Marquis Who\'s Who Inductee'],['','IAOTP Top Tax Specialist'],['','Honorary Doctorate in Finance'],['','Best of Mile High Gold']]))+RACK_JS+AW3_JS+bov_js(),HOME_CSS+SHELF_CSS+LIBHOME+RACK_CSS+WALL_CSS+AW3_CSS+NEWS_CSS+BOV_CSS+WSL_CSS+GW_CSS).replace('<footer>','<footer style="display:none">').replace(NAVHTML,SECNAV))
+write(f'{ROOT}/index.html',page("Manuel R. Aragon","Manuel R. Aragon: tax specialist, author, entrepreneur.",home+HOME_JS.replace('__BELTNAMES__',json.dumps(BELTN[:len(BELTN)//2]))+INTRO_JS.replace('__ACH__',json.dumps([['#1','Global Tax Specialist'],['','Marquis Who\'s Who Inductee'],['','IAOTP Top Tax Specialist'],['','Honorary Doctorate in Finance'],['','Best of Mile High Gold'],['','Global Power Leader · London'],['','Upcoming Entrepreneur · Dubai'],['','Brainz 500 Global']]))+RACK_JS+AW3_JS+bov_js(),HOME_CSS+SHELF_CSS+LIBHOME+RACK_CSS+WALL_CSS+AW3_CSS+NEWS_CSS+BOV_CSS+WSL_CSS+GW_CSS).replace('<footer>','<footer style="display:none">').replace(NAVHTML,SECNAV))
 
 # ---------------- rooms: one screen, swipe sideways ----------------
 ROOM_CSS=r"""
