@@ -7,9 +7,9 @@ AWARDS=[("Top Tax Specialist of the Year","IAOTP","2026"),("#1 Global Tax Specia
  ("Honorary Doctorate in Finance","Azteca University",""),("Upcoming Entrepreneur of the Year","Dubai","2025"),("Global Power Leader","London",""),
  ("CREA Global Awards","Honoree",""),("Brainz 500 Global Awards","Honoree",""),
  ("Gold Winner","Best of Mile High","2026"),("Most Acclaimed Finance & Tax Expert of the Year","","2025"),("Leading Companies of the Year","","2026"),("Senior Contributor","Brainz Magazine","")]
-LOGO_SUB={"Global Power Leader":"London"}
-LOGO_CAP={"Global Power Leader","Top Tax Specialist of the Year","Honorary Doctorate in Finance"}
-BADGE_IMG={"Global Power Leader":"wpi","Top Tax Specialist of the Year":"iaotp","Honorary Doctorate in Finance":"azteca","CREA Global Awards":"crea","Brainz 500 Global Awards":"brainz500","Emerging Leader":"marquis","Gold Winner":"milehigh","Senior Contributor":"brainz-senior","Most Acclaimed Finance & Tax Expert of the Year":"acclaimed","Leading Companies of the Year":"leading"}
+LOGO_SUB={"#1 Global Tax Specialist":"2026","Global Power Leader":"London"}
+LOGO_CAP={"#1 Global Tax Specialist","Global Power Leader","Top Tax Specialist of the Year","Honorary Doctorate in Finance"}
+BADGE_IMG={"#1 Global Tax Specialist":"gtl","Global Power Leader":"wpi","Top Tax Specialist of the Year":"iaotp","Honorary Doctorate in Finance":"azteca","CREA Global Awards":"crea","Brainz 500 Global Awards":"brainz500","Emerging Leader":"marquis","Gold Winner":"milehigh","Senior Contributor":"brainz-senior","Most Acclaimed Finance & Tax Expert of the Year":"acclaimed","Leading Companies of the Year":"leading"}
 MAGS=[dict(t="Finance Republic",s="December 2026 · Cover story",img="mag-finance-republic.webp",u="",bg="#111",ac="#E9B93A",ft="December 2026",yr="",mh=["Finance"],hl=[]),
  dict(t="Titan Mag",s="December 2026 · Special issue",img="mag-titan-mag.webp",u="",bg="#222",ac="#F2C230",ft="December 2026",yr="",mh=["Titan"],hl=[]),
  dict(t="The Statesmen",s="December 2026 · Cover story",img="mag-the-statesmen.webp",u="",bg="#222",ac="#F2C230",ft="December 2026",yr="",mh=["The Statesmen"],hl=[]),
