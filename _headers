@@ -24,3 +24,5 @@
 /magazine-links/*
   Cache-Control: no-cache
   X-Robots-Tag: noindex
+/community/*
+  Cache-Control: no-cache
