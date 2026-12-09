@@ -12,7 +12,7 @@ export async function onRequestPost({ request, env }) {
   const cur = (await env.COVER_LINKS.get(KEY, 'json')) || {};
   for (const [t, u] of Object.entries(body || {})) {
     if (!TITLES.has(t) || typeof u !== 'string' || u.length > 600) continue;
-    if (u === '') delete cur[t]; else if (/^https?:\/\/\S+\.\S+$/i.test(u)) cur[t] = u;
+    if (u === '') delete cur[t]; else if (/^https?:\/\/[^\s"'<>]+\.[^\s"'<>]+$/i.test(u)) cur[t] = u;
   }
   await env.COVER_LINKS.put(KEY, JSON.stringify(cur));
   return json({ ok: true, links: cur });
