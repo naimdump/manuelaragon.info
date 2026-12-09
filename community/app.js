@@ -25,7 +25,7 @@ const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&
 const ini=n=>(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
 const ago=d=>{const s=(Date.now()-new Date(d))/1000;if(s<60)return'just now';if(s<3600)return Math.floor(s/60)+'m';if(s<86400)return Math.floor(s/3600)+'h';if(s<604800)return Math.floor(s/86400)+'d';return new Date(d).toLocaleDateString(undefined,{month:'short',day:'numeric'})};
 const toast=m=>{let t=$('.toast');if(!t){t=document.createElement('div');t.className='toast';document.body.append(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2400)};
-const plural=(n,w)=>n+' '+w+(n===1?'':'s');
+const plural=(n,w,pl)=>n+' '+(n===1?w:(pl||w+'s'));
 
 /* ---------- data: Supabase ---------- */
 function supaDB(){
@@ -97,22 +97,23 @@ const DB=(CFG.url&&CFG.key&&window.supabase)?supaDB():demoDB();
 /* ---------- sign-in sheet ---------- */
 function sheet(onDone){
  let el=$('#sheet');if(!el){el=document.createElement('div');el.id='sheet';el.className='sh';document.body.append(el)}
- let email='';
+ let email='',name='';
  const close=()=>{el.classList.remove('on');document.body.style.overflow=''};
  const frame=h=>{el.innerHTML=`<div class="pn card" role="dialog" aria-modal="true"><button class="cl" aria-label="Close">${ic('x')}</button>${h}</div>`;el.querySelector('.cl').onclick=close;el.onclick=e=>{if(e.target===el)close()};el.classList.add('on');document.body.style.overflow='hidden';const i=el.querySelector('input');if(i)setTimeout(()=>i.focus(),60)};
  const busy=(b,on,t)=>{b.disabled=on;b.innerHTML=on?'<span class="spin"></span>':t};
- const s1=()=>{frame(`<div class="k">Join free</div><h2>Sign in with your email</h2><p>We’ll send you a 6-digit code. No password needed.</p><form><label for="em">Email</label><input id="em" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required value="${esc(email)}"><button class="btn" type="submit">Send code</button><div class="er"></div></form>`);
-  const f=el.querySelector('form');f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button'),er=f.querySelector('.er');email=f.em.value.trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(email)){er.textContent='Enter a valid email.';return}
-   busy(b,true);er.textContent='';try{await DB.sendCode(email);s2()}catch(x){er.textContent=/rate|seconds/i.test(x.message||'')?'Please wait a minute, then try again.':'Could not send the code. Try again.';busy(b,false,'Send code')}}};
- const s2=()=>{frame(`<div class="k">Check your email</div><h2>Enter your code</h2><p>We sent a 6-digit code to <b>${esc(email)}</b>.${DB.demo?' (Preview: any 6 digits work.)':''}</p><form><label for="cd">Code</label><input id="cd" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" required><button class="btn" type="submit">Continue</button><div class="er"></div></form><button class="lnk2" type="button">Use a different email</button>`);
+ const s1=(join=true)=>{frame(`<h2>${join?'Join free':'Welcome back'}</h2><p>${join?'Takes 10 seconds. No password.':'We’ll email you a code.'}</p><form>${join?`<label for="nm">Your name</label><input id="nm" autocomplete="name" maxlength="60" placeholder="Maria G." value="${esc(name)}" required>`:''}<label for="em">Email</label><input id="em" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required value="${esc(email)}"><button class="btn gold" type="submit">Send me a code</button><div class="er"></div></form>${join?'<button class="lnk2" type="button" data-s>Already joined? Sign in</button>':''}`);
+  const f=el.querySelector('form'),sw=el.querySelector('[data-s]');if(sw)sw.onclick=()=>s1(false);
+  f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button'),er=f.querySelector('.er');if(join){name=f.nm.value.trim();if(!name){er.textContent='Enter your name.';return}}email=f.em.value.trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(email)){er.textContent='Enter a valid email.';return}
+   busy(b,true);er.textContent='';try{await DB.sendCode(email);s2()}catch(x){er.textContent=/rate|seconds/i.test(x.message||'')?'Please wait a minute, then try again.':'Could not send the code. Try again.';busy(b,false,'Send me a code')}}};
+ const s2=()=>{frame(`<h2>Check your email</h2><p>Enter the 6-digit code we sent to <b>${esc(email)}</b>.${DB.demo?' (Preview: any 6 digits.)':''}</p><form><input id="cd" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" aria-label="Code" required style="margin-top:18px"><button class="btn" type="submit">Continue</button><div class="er"></div></form><button class="lnk2" type="button">Change email</button>`);
   const f=el.querySelector('form'),inp=f.cd;inp.oninput=()=>{inp.value=inp.value.replace(/\D/g,'').slice(0,6);if(inp.value.length===6)f.requestSubmit()};
-  el.querySelector('.lnk2').onclick=s1;
+  el.querySelector('.lnk2').onclick=()=>s1(!!name);
   f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button'),er=f.querySelector('.er');if(inp.value.length!==6){er.textContent='The code has 6 digits.';return}
-   busy(b,true);er.textContent='';try{await DB.verify(email,inp.value);const p=await DB.profile();if(p&&p.name){close();onDone()}else s3()}catch(x){er.textContent='That code didn’t work. Check it and try again.';busy(b,false,'Continue');inp.select()}}};
- const s3=()=>{frame(`<div class="k">Almost done</div><h2>What should we call you?</h2><p>Your name shows on your posts. First name and last initial is fine.</p><form><label for="nm">Name</label><input id="nm" autocomplete="name" maxlength="60" placeholder="Maria G." required><button class="btn gold" type="submit">Join the community</button><div class="er"></div></form>`);
+   busy(b,true);er.textContent='';try{await DB.verify(email,inp.value);const p=await DB.profile();if(p&&p.name){close();onDone()}else if(name){await DB.saveProfile(name);close();onDone()}else s3()}catch(x){er.textContent='That code didn’t work. Try again.';busy(b,false,'Continue');inp.select()}}};
+ const s3=()=>{frame(`<h2>What’s your name?</h2><p>It shows on your posts.</p><form><input id="nm" autocomplete="name" maxlength="60" placeholder="Maria G." required style="margin-top:18px"><button class="btn gold" type="submit">Save</button><div class="er"></div></form>`);
   const f=el.querySelector('form');f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button'),er=f.querySelector('.er'),n=f.nm.value.trim();if(!n){er.textContent='Enter a name.';return}
-   busy(b,true);try{await DB.saveProfile(n);close();onDone()}catch(x){er.textContent='Could not save. Try again.';busy(b,false,'Join the community')}}};
- return{open:s1,name:s3,close};
+   busy(b,true);try{await DB.saveProfile(n);close();onDone()}catch(x){er.textContent='Could not save. Try again.';busy(b,false,'Save')}}};
+ return{open:()=>s1(true),signin:()=>s1(false),name:s3,close};
 }
 
 /* ---------- header ---------- */
@@ -120,10 +121,11 @@ async function headerMe(){
  const box=$('#me');if(!box)return;const u=await DB.user(),p=u&&await DB.profile();
  if(!u||!p){box.innerHTML='';return}
  const adm=await DB.isAdmin();
- box.innerHTML=`<div class="mn"><button class="av${adm?' adm':''}" id="mb" aria-label="Your account" style="border:0;cursor:pointer">${esc(ini(p.name))}</button><div class="menu card" id="mm"><div style="padding:8px 10px 10px;border-bottom:1px solid var(--line);margin-bottom:4px"><b style="display:block;font:600 14px var(--sans)">${esc(p.name)}</b><small class="mut" style="font-size:12.5px">${esc(u.email)}</small></div><button id="mn1">${ic('user')}Change name</button><button id="mn2">${ic('out')}Sign out</button></div></div>`;
+ box.innerHTML=`<div class="mn"><button class="av${adm?' adm':''}" id="mb" aria-label="Your account" style="border:0;cursor:pointer">${esc(ini(p.name))}</button><div class="menu card" id="mm"><div style="padding:8px 10px 10px;border-bottom:1px solid var(--line);margin-bottom:4px"><b style="display:block;font:600 14px var(--sans)">${esc(p.name)}</b><small class="mut" style="font-size:12.5px">${esc(u.email)}</small></div><button id="mn1">${ic('user')}Change name</button><button id="mn2">${ic('out')}Sign out</button>${document.body.dataset.community&&!adm?`<button id="mn3" class="dg">${ic('x')}Leave community</button>`:''}</div></div>`;
  const mm=$('#mm');$('#mb').onclick=e=>{e.stopPropagation();mm.classList.toggle('on')};document.addEventListener('click',()=>mm.classList.remove('on'));
  $('#mn1').onclick=()=>sheet(()=>location.reload()).name();
  $('#mn2').onclick=async()=>{await DB.signOut();location.reload()};
+ const l3=$('#mn3');if(l3)l3.onclick=async()=>{if(!confirm('Leave this community?'))return;await DB.leave(document.body.dataset.community).catch(()=>{});location.reload()};
 }
 
 /* ---------- hub ---------- */
@@ -137,72 +139,62 @@ async function hub(){
 /* ---------- community ---------- */
 async function community(slug){
  const B=BOOKS[slug],root=$('#app');
- let tab='',u=null,prof=null,mem=false,adm=false,posts=[],more=true;
- const TABS=[['','Feed','feed'],['question','Ask Manuel','q'],['tip','Tips','tip']];
+ let u=null,prof=null,mem=false,adm=false,posts=[],more=true;
  root.innerHTML=`${DB.demo?'<div class="pv">Preview with sample posts. Sign-in goes live once the database is connected.</div>':''}
- <div class="card top"><div class="cv"><img src="${B.cover}" alt=""></div><div class="tx"><div class="k">Book community</div><h1>${esc(B.name)}</h1><div class="mc"><i></i><span id="mc">&nbsp;</span></div></div><div class="act" id="act"></div></div>
- <div class="grid"><div><div class="card tabs" id="tabs">${TABS.map(([k,l,i])=>`<button data-k="${k}">${ic(i)}${l}</button>`).join('')}<span class="ind"></span></div><div id="main"></div></div>
- <aside class="side"><div class="card sb"><h3>About this community</h3><p>${esc(B.about)}</p><div class="au"><img src="/your-past-is-a-lesson/manuel.jpg" alt=""><div><b>Manuel R. Aragon</b><small>Author · answers questions here</small></div></div></div>
- <div class="card sb"><h3>Community rules</h3><ul class="rules">${B.rules.map((r,i)=>`<li><span>${i+1}</span>${esc(r)}</li>`).join('')}</ul></div>
- ${B.amazon?`<div class="card sb"><h3>Don’t have the book yet?</h3><p>Paperback out now · Kindle on Dec 12.</p><a class="lnk" href="${B.amazon}" target="_blank" rel="noopener">Order on Amazon ${ic('arrow')}</a></div>`:''}
- <div class="card sb"><a class="lnk" style="margin:0" href="/community/">All book communities ${ic('arrow')}</a></div></aside></div>`;
- const T=$('#tabs'),ind=T.querySelector('.ind');
- const setTab=k=>{tab=k;T.querySelectorAll('button').forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);if(on){ind.style.left=b.offsetLeft+'px';ind.style.width=b.offsetWidth+'px'}});load()};
- T.querySelectorAll('button').forEach(b=>b.onclick=()=>setTab(b.dataset.k));addEventListener('resize',()=>{const b=T.querySelector('button.on');if(b){ind.style.left=b.offsetLeft+'px';ind.style.width=b.offsetWidth+'px'}});
+ <div class="card top"><div class="cv"><img src="${B.cover}" alt=""></div><div class="tx"><h1>${esc(B.short)}</h1><div class="mc"><i></i><span id="mc">Reader community</span></div></div><div class="act" id="act"></div></div>
+ <div class="grid"><div id="main"></div>
+ <aside class="side"><div class="card sb"><div class="au" style="margin:0"><img src="/your-past-is-a-lesson/manuel.jpg" alt=""><div><b>Manuel R. Aragon</b><small>Author · answers your questions</small></div></div><p>${esc(B.about)}</p><p style="font-size:13.5px">${esc(B.rules.join(' · '))}</p>${B.amazon?`<a class="lnk" href="${B.amazon}" target="_blank" rel="noopener">Get the book on Amazon ${ic('arrow')}</a>`:''}</div></aside></div>`;
  const sh=sheet(async()=>{await refreshUser();if(!mem){await joinNow()}else{render();load()}});
  async function joinNow(){try{await DB.join(slug);mem=true;toast('Welcome! You’re in.');counts();render();load()}catch(e){toast('Could not join. Try again.')}}
  const startJoin=async()=>{if(u&&prof)return joinNow();if(u&&!prof)return sh.name();sh.open()};
- async function counts(){const c=await DB.counts().catch(()=>({}));const n=c[slug]||0;$('#mc').textContent=n?plural(n,'member'):'New community'}
+ async function counts(){const c=await DB.counts().catch(()=>({}));const n=c[slug]||0;$('#mc').textContent=n>=10?plural(n,'member'):'Reader community'}
  async function refreshUser(){u=await DB.user();prof=u&&await DB.profile();mem=!!(u&&prof)&&await DB.isMember(slug);adm=!!u&&await DB.isAdmin();if(adm)mem=true;headerMe()}
  function render(){
-  $('#act').innerHTML=mem?`<button class="btn soft sm" id="lv">${ic('check')}Joined</button>`:`<button class="btn gold" id="jn">Join free</button>`;
-  if(!mem)$('#jn').onclick=startJoin;else{$('#lv').onclick=async()=>{if(adm)return;if(!confirm('Leave this community?'))return;await DB.leave(slug);mem=false;counts();render();load()}}
+  $('#act').innerHTML=mem?'':`<button class="btn gold" id="jn">Join free</button>`;
+  if(!mem)$('#jn').onclick=startJoin;
  }
  function composer(){
-  if(!mem)return'';const isQ=tab==='question',isT=tab==='tip';if(isT&&!adm)return'';
-  const ph=isQ?'Ask Manuel a question…':isT?'Share this week’s tip…':`Share something with the community, ${esc((prof?.name||'').split(' ')[0])}…`;
-  const kinds=adm&&!isQ?`<div class="kinds">${[['post','Post','feed'],['tip','Tip','tip'],['update','Update','upd']].map(([k,l,i])=>`<button class="chip${(isT?k==='tip':k==='post')?' on':''}" data-kind="${k}">${ic(i)}${l}</button>`).join('')}<button class="chip" data-pin>${ic('pin')}Pin</button></div>`:`<span class="mut" style="font-size:13px">${isQ?'Manuel answers questions here.':'Be kind. Keep it helpful.'}</span>`;
-  return`<div class="card cmp"><div class="row"><div class="av${adm?' adm':''}">${esc(ini(prof?.name))}</div><textarea id="tx" rows="1" maxlength="4000" placeholder="${ph}"></textarea></div><div class="bar">${kinds}<button class="btn sm" id="ps" disabled>${isQ?'Ask':'Post'}</button></div></div>`}
+  if(!mem)return'';
+  const opts=adm?[['post','Post','feed'],['tip','Tip','tip'],['update','Update','upd']]:[['post','Share','feed'],['question','Ask Manuel','q']];
+  return`<div class="card cmp"><div class="row"><div class="av${adm?' adm':''}">${esc(ini(prof?.name))}</div><textarea id="tx" rows="2" maxlength="4000" placeholder="${adm?'Write to your readers…':'Share something or ask Manuel a question…'}"></textarea></div><div class="bar"><div class="kinds">${opts.map(([k,l,i],n)=>`<button class="chip${n?'':' on'}" data-kind="${k}">${ic(i)}${l}</button>`).join('')}${adm?`<button class="chip" data-pin>${ic('pin')}Pin</button>`:''}</div><button class="btn sm" id="ps" disabled>Post</button></div></div>`}
  function postHTML(p){
-  const tags=[p.admin?`<span class="tag au">Author</span>`:'',p.pinned?`<span class="tag pin">${ic('pin')}Pinned</span>`:'',p.kind==='tip'?`<span class="tag tip">${ic('tip')}Tip</span>`:'',p.kind==='update'?`<span class="tag upd">Update</span>`:'',p.kind==='question'?(p.answered?`<span class="tag ok">${ic('check')}Answered</span>`:`<span class="tag q">Question</span>`):''].join('');
+  const tags=[p.admin?`<span class="tag au">Author</span>`:'',p.pinned?`<span class="tag pin">${ic('pin')}Pinned</span>`:'',p.kind==='tip'?`<span class="tag tip">${ic('tip')}Tip</span>`:'',p.kind==='question'?(p.answered?`<span class="tag ok">${ic('check')}Answered</span>`:`<span class="tag q">Question</span>`):''].join('');
   const canDel=p.mine||adm;
-  return`<article class="card post${p.kind==='tip'?' tipc':''}${p.pinned?' pinc':''}" data-id="${p.id}"><div class="hd"><div class="av${p.admin?' adm':''}">${esc(ini(p.name))}</div><div class="who"><b>${esc(p.name)} ${tags}</b><small>${ago(p.at)}</small></div>${canDel?`<div class="mn"><button class="x2 btn soft sm" style="width:36px;padding:0" aria-label="More">${ic('dots')}</button><div class="menu card">${adm?`<button data-a="pin">${ic('pin')}${p.pinned?'Unpin':'Pin to top'}</button>`:''}<button class="dg" data-a="del">${ic('trash')}Delete post</button></div></div>`:''}</div>
-  <p class="bd">${esc(p.body)}</p><div class="acts"><button class="lk${p.liked?' on':''}">${ic('heart')}<span>${p.likes||''}</span></button><button class="cb">${ic('chat')}<span>${p.comments?plural(p.comments,p.kind==='question'?'answer':'comment'):(p.kind==='question'?'Answer':'Comment')}</span></button></div><div class="cms"></div></article>`}
+  return`<article class="card post${p.kind==='tip'?' tipc':''}${p.pinned?' pinc':''}" data-id="${p.id}"><div class="hd"><div class="av${p.admin?' adm':''}">${esc(ini(p.name))}</div><div class="who"><b>${esc(p.name)} ${tags}</b><small>${ago(p.at)}</small></div>${canDel?`<div class="mn"><button class="x2 btn soft sm" style="width:36px;padding:0" aria-label="More">${ic('dots')}</button><div class="menu card">${adm?`<button data-a="pin">${ic('pin')}${p.pinned?'Unpin':'Pin to top'}</button>`:''}<button class="dg" data-a="del">${ic('trash')}Delete</button></div></div>`:''}</div>
+  <p class="bd">${esc(p.body)}</p><div class="acts"><button class="lk${p.liked?' on':''}" aria-label="Like">${ic('heart')}<span>${p.likes||''}</span></button><button class="cb">${ic('chat')}<span>${p.comments?plural(p.comments,'reply','replies').replace('replys','replies'):'Reply'}</span></button></div><div class="cms"></div></article>`}
  async function openComments(art,p,focus){
   const box=art.querySelector('.cms');box.classList.add('on');box.innerHTML='<div class="sk" style="height:56px;margin-top:8px"></div>';
   const list=await DB.comments(p.id).catch(()=>[]);
-  box.innerHTML=list.map(c=>`<div class="cmt${c.admin&&p.kind==='question'?' ans':''}"><div class="av${c.admin?' adm':''}">${esc(ini(c.name))}</div><div class="bx"><b>${esc(c.name)}${c.admin?`<span class="tag au">${p.kind==='question'?'Manuel’s answer':'Author'}</span>`:''}<small>${ago(c.at)}</small></b><p>${esc(c.body)}</p></div>${c.mine||adm?`<button class="x" data-c="${c.id}" aria-label="Delete">${ic('x')}</button>`:''}</div>`).join('')+
-   `<div class="rp"><div class="av${adm?' adm':''}">${esc(ini(prof?.name))}</div><textarea rows="1" maxlength="2000" placeholder="${p.kind==='question'&&adm?'Write your answer…':'Write a comment…'}"></textarea><button aria-label="Send" disabled>${ic('send')}</button></div>`;
+  box.innerHTML=list.map(c=>`<div class="cmt${c.admin&&p.kind==='question'?' ans':''}"><div class="av${c.admin?' adm':''}">${esc(ini(c.name))}</div><div class="bx"><b>${esc(c.name)}${c.admin?`<span class="tag au">${p.kind==='question'?'Answer':'Author'}</span>`:''}<small>${ago(c.at)}</small></b><p>${esc(c.body)}</p></div>${c.mine||adm?`<button class="x" data-c="${c.id}" aria-label="Delete">${ic('x')}</button>`:''}</div>`).join('')+
+   `<div class="rp"><textarea rows="1" maxlength="2000" placeholder="Write a reply…"></textarea><button aria-label="Send" disabled>${ic('send')}</button></div>`;
   const ta=box.querySelector('.rp textarea'),sb=box.querySelector('.rp button');grow(ta);ta.addEventListener('input',()=>sb.disabled=!ta.value.trim());
   ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&matchMedia('(pointer:fine)').matches){e.preventDefault();sb.click()}});
   sb.onclick=async()=>{const v=ta.value.trim();if(!v)return;sb.disabled=true;try{await DB.addComment(p.id,v);p.comments++;if(adm&&p.kind==='question')p.answered=true;const n=document.createElement('div');n.innerHTML=postHTML(p);art.replaceWith(n.firstChild);const a2=$(`.post[data-id="${p.id}"]`);wirePost(a2,p);openComments(a2,p)}catch(e){toast('Could not send. Try again.');sb.disabled=false}};
-  box.querySelectorAll('.x').forEach(x=>x.onclick=async()=>{if(!confirm('Delete this comment?'))return;await DB.delComment(+x.dataset.c).catch(()=>toast('Could not delete.'));p.comments=Math.max(0,p.comments-1);openComments(art,p)});
+  box.querySelectorAll('.x').forEach(x=>x.onclick=async()=>{if(!confirm('Delete this reply?'))return;await DB.delComment(+x.dataset.c).catch(()=>toast('Could not delete.'));p.comments=Math.max(0,p.comments-1);openComments(art,p)});
   if(focus)ta.focus()}
  function wirePost(art,p){
-  const lk=art.querySelector('.lk');lk.onclick=async()=>{p.liked=!p.liked;p.likes+=p.liked?1:-1;lk.classList.toggle('on',p.liked);lk.querySelector('span').textContent=p.likes||'';try{await DB.like(p.id,p.liked)}catch(e){toast('Could not save your like.')}};
+  const lk=art.querySelector('.lk');lk.onclick=async()=>{if(!mem)return startJoin();p.liked=!p.liked;p.likes+=p.liked?1:-1;lk.classList.toggle('on',p.liked);lk.querySelector('span').textContent=p.likes||'';try{await DB.like(p.id,p.liked)}catch(e){toast('Could not save your like.')}};
   art.querySelector('.cb').onclick=()=>{const b=art.querySelector('.cms');if(b.classList.contains('on')){b.classList.remove('on');return}openComments(art,p,true)};
   const mb=art.querySelector('.x2');if(mb){const m=mb.nextElementSibling;mb.onclick=e=>{e.stopPropagation();document.querySelectorAll('.post .menu.on').forEach(x=>x!==m&&x.classList.remove('on'));m.classList.toggle('on')};
-   m.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{m.classList.remove('on');if(b.dataset.a==='del'){if(!confirm('Delete this post?'))return;try{await DB.delPost(p.id);art.remove();toast('Post deleted.')}catch(e){toast('Could not delete.')}}else{try{await DB.pin(p.id,!p.pinned);load()}catch(e){toast('Could not pin.')}}})}}
+   m.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{m.classList.remove('on');if(b.dataset.a==='del'){if(!confirm('Delete this post?'))return;try{await DB.delPost(p.id);art.remove();toast('Deleted.')}catch(e){toast('Could not delete.')}}else{try{await DB.pin(p.id,!p.pinned);load()}catch(e){toast('Could not pin.')}}})}}
  const grow=t=>{const f=()=>{t.style.height='auto';t.style.height=Math.min(t.scrollHeight,260)+'px'};t.addEventListener('input',f);f()};
- function emptyHTML(){const m={'':['feed','No posts yet','Be the first to say hello.'],question:['q','No questions yet','Ask Manuel anything about the book.'],tip:['tip','No tips yet','Manuel shares a new tip every week.']}[tab];
-  return`<div class="card empty"><div class="ic">${ic(m[0])}</div><h3>${m[1]}</h3><p>${m[2]}</p></div>`}
  async function load(){
   const M=$('#main');
-  if(!mem){M.innerHTML=`<div class="card lock"><div class="ic">${ic('lock')}</div><h2>Members only</h2><p>This community is free for readers. Join with your email in a few seconds.</p><ul>${B.perks.map(x=>`<li>${ic('check')}${esc(x)}</li>`).join('')}</ul><button class="btn gold" id="jn2">Join free</button>${u?'':'<p style="font-size:14px;margin-top:12px">Already a member? <a href="#" id="si" style="color:var(--navy);font-weight:600">Sign in</a></p>'}</div><div class="ghost" aria-hidden="true"><div class="card post" style="height:150px"></div><div class="card post" style="height:120px;margin-top:12px"></div></div>`;
-   $('#jn2').onclick=startJoin;const si=$('#si');if(si)si.onclick=e=>{e.preventDefault();sh.open()};return}
+  if(!mem){M.innerHTML=`<div class="card lock"><h2>Join the conversation</h2><p>Free for readers. Ask Manuel questions, get weekly lessons and learn from people on the same road.</p><button class="btn gold" id="jn2" style="margin-top:20px">Join free</button>${u?'':'<p style="font-size:14px;margin-top:14px">Already joined? <a href="#" id="si" style="color:var(--navy);font-weight:600">Sign in</a></p>'}</div><div class="ghost" aria-hidden="true"><div class="card post" style="height:150px"></div><div class="card post" style="height:120px;margin-top:12px"></div></div>`;
+   $('#jn2').onclick=startJoin;const si=$('#si');if(si)si.onclick=e=>{e.preventDefault();sh.signin()};return}
   M.innerHTML=composer()+'<div class="list" id="ls"><div class="sk"></div><div class="sk"></div></div><div class="more" id="mo"></div>';
   const tx=$('#tx');if(tx){grow(tx);const ps=$('#ps');tx.addEventListener('input',()=>ps.disabled=!tx.value.trim());
-   let kind=tab==='question'?'question':tab==='tip'?'tip':'post',pin=false;
-   M.querySelectorAll('[data-kind]').forEach(c=>c.onclick=()=>{kind=c.dataset.kind;M.querySelectorAll('[data-kind]').forEach(x=>x.classList.toggle('on',x===c))});
+   let kind=adm?'post':'post',pin=false;
+   M.querySelectorAll('[data-kind]').forEach(c=>c.onclick=()=>{kind=c.dataset.kind;M.querySelectorAll('[data-kind]').forEach(x=>x.classList.toggle('on',x===c));ps.textContent=kind==='question'?'Ask':'Post';tx.focus()});
    const pb=M.querySelector('[data-pin]');if(pb)pb.onclick=()=>{pin=!pin;pb.classList.toggle('on',pin)};
-   ps.onclick=async()=>{const v=tx.value.trim();if(!v)return;ps.disabled=true;ps.innerHTML='<span class="spin"></span>';try{await DB.addPost(slug,kind,v,pin);toast(kind==='question'?'Question posted. Manuel will answer here.':'Posted.');load()}catch(e){toast('Could not post. Try again.');ps.disabled=false;ps.textContent=tab==='question'?'Ask':'Post'}}}
-  try{posts=await DB.posts(slug,tab)}catch(e){$('#ls').innerHTML=`<div class="card empty"><h3>Could not load posts</h3><p>Check your connection and try again.</p></div>`;return}
+   ps.onclick=async()=>{const v=tx.value.trim();if(!v)return;ps.disabled=true;ps.innerHTML='<span class="spin"></span>';try{await DB.addPost(slug,kind,v,pin);toast(kind==='question'?'Sent. Manuel will answer here.':'Posted.');load()}catch(e){toast('Could not post. Try again.');ps.disabled=false;ps.textContent=kind==='question'?'Ask':'Post'}}}
+  try{posts=await DB.posts(slug,'')}catch(e){$('#ls').innerHTML=`<div class="card empty"><h3>Could not load posts</h3><p>Check your connection and try again.</p></div>`;return}
   more=posts.length===20;draw()}
- function draw(){const L=$('#ls');if(!posts.length){L.innerHTML=emptyHTML();$('#mo').innerHTML='';return}
+ function draw(){const L=$('#ls');if(!posts.length){L.innerHTML=`<div class="card empty"><h3>No posts yet</h3><p>Say hello or ask Manuel the first question.</p></div>`;$('#mo').innerHTML='';return}
   L.innerHTML=posts.map(postHTML).join('');posts.forEach(p=>wirePost(L.querySelector(`.post[data-id="${p.id}"]`),p));
-  $('#mo').innerHTML=more?'<button class="btn soft" id="mb2">Load more</button>':'';const mb=$('#mb2');if(mb)mb.onclick=async()=>{mb.disabled=true;const last=posts[posts.length-1];const n=await DB.posts(slug,tab,last.at).catch(()=>[]);const seen=new Set(posts.map(p=>p.id));posts=posts.concat(n.filter(p=>!seen.has(p.id)));more=n.length===20;draw()}}
+  $('#mo').innerHTML=more?'<button class="btn soft" id="mb2">Show more</button>':'';const mb=$('#mb2');if(mb)mb.onclick=async()=>{mb.disabled=true;const last=posts[posts.length-1];const n=await DB.posts(slug,'',last.at).catch(()=>[]);const seen=new Set(posts.map(p=>p.id));posts=posts.concat(n.filter(p=>!seen.has(p.id)));more=n.length===20;draw()}}
  document.addEventListener('click',()=>document.querySelectorAll('.post .menu.on').forEach(x=>x.classList.remove('on')));
- await refreshUser();counts();render();setTab('');
+ await refreshUser();counts();render();load();
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&mem&&!document.querySelector('.cms.on')&&!($('#tx')&&$('#tx').value))load()});
 }
 
