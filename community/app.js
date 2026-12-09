@@ -80,7 +80,7 @@ function demoDB(){
   async verify(email,code){if(!/^\d{6}$/.test(code))throw new Error('Enter the 6-digit code.');S.user={id:'me',email};save();return w()},
   async signOut(){S.user=null;S.profile=null;S.members={};save()},
   async profile(){return S.profile},async saveProfile(name){S.profile={id:'me',name};save()},
-  async isAdmin(){return false},async counts(){return{'the-tax-perspective':1240+(S.members['the-tax-perspective']?1:0),'your-past-is-a-lesson':860+(S.members['your-past-is-a-lesson']?1:0)}},
+  async isAdmin(){return false},async counts(){return{}},
   async isMember(c){return !!S.members[c]},async join(c){S.members[c]=1;save()},async leave(c){delete S.members[c];save()},
   async posts(c,kind,before){let r=S.posts.filter(p=>p.c===c&&(!kind||p.kind===kind));if(before)return w([]);r.sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||b.at-a.at);
    return w(r.map(p=>({id:p.id,kind:p.kind,body:p.body,pinned:!!p.pinned,answered:!!p.answered,at:p.at,name:p.name,admin:!!p.admin,likes:p.likes+(p.liked?1:0),comments:p.cm.length,liked:!!p.liked,mine:!!p.mine})))},
