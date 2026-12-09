@@ -957,10 +957,12 @@ body.sky:not(.landed) .hint{display:flex!important;bottom:calc(16px + env(safe-a
 @media(max-width:820px){.skp{font-size:11.5px;padding:8px 12px}}
 #ifx{position:fixed;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
 body.sky .hero .crown,body.sky .hero .globe{visibility:hidden}
-.hero .globe{position:absolute;left:6%;top:-3%;width:88%;aspect-ratio:1;z-index:0;pointer-events:none}.globe canvas,.skc canvas{display:block;width:100%;height:100%}
+.hero .globe{position:absolute;left:6%;top:-3%;width:88%;aspect-ratio:1;z-index:0;pointer-events:none;opacity:0}
+body.sky.landed .hero .globe{animation:gdis 2.2s cubic-bezier(.4,0,.2,1) .15s both}
+@keyframes gdis{0%{opacity:1;transform:none;filter:none}55%{opacity:.55;transform:translateY(10%) scale(1.08,.42);filter:blur(1px)}100%{opacity:0;transform:translateY(16%) scale(1.25,.08);filter:blur(3px)}}.globe canvas,.skc canvas{display:block;width:100%;height:100%}
 .skc{aspect-ratio:1}.skc canvas{filter:drop-shadow(0 26px 40px rgba(10,30,80,.35))}
 body.sky:not(.landed) .hero .belt{opacity:0!important}
-body.sky .hero .belt{transition:opacity .9s ease}
+body.sky .hero .belt{transition:opacity 1.6s ease .7s}
 body.sky .hero .wrap{will-change:transform}
 .hero{z-index:1}
 @media (prefers-reduced-motion:reduce){.crown .gl,.crown .tw{animation:none}}
@@ -1024,14 +1026,14 @@ let T=target();addEventListener('resize',()=>{clouds();fit();T=target()});
 const render=t=>{const e=ease(p),vh=innerHeight,vw=innerWidth;
  sky.style.transform=`translateY(${-e*100}vh)`;wrap.style.transform=`translateY(${(1-e)*92}vh)`;
  const sw=Math.min(vw*.7,vh*.56,470),w=lerp(sw,T.w,e),h=w;const x=lerp(vw/2-sw/2,T.x,e),y=lerp(vh*.47-sw/2+Math.sin(t/900)*8,T.y,e);
- sk.style.width=w+'px';sk.style.transform=`translate(${x}px,${y}px)`;if(!landed&&window.MAGlobe)MAGlobe(skv,t);
+ sk.style.width=w+'px';sk.style.transform=`translate(${x}px,${y}px)`;sk.style.zIndex=e>.45?0:4;if(!landed&&window.MAGlobe)MAGlobe(skv,t);
  sk.style.opacity=landed?0:1;
  const n=pills.length,cx=x+w/2,cy=y+h*.5,nar=vw<700,rx=lerp(Math.max(w*.62,Math.min(vw*.44,360)),w*.9,e),ry=lerp(h*.26*(nar?Math.max(1,n/5):1),h*.3,e),out=landed?1:0;
  pills.forEach((el,i)=>{const an=t/2600+i/n*Math.PI*2,z=Math.sin(an),px=cx+Math.cos(an)*rx*(1+out*.8),py=cy+z*ry,sc=(.78+.22*(z+1)/2)*lerp(1,.7,e);
   el.style.transform=`translate(${px}px,${py}px) translate(-50%,-50%) scale(${sc})`;el.style.zIndex=z>0?5:3;el.style.visibility=landed?'hidden':'';el.style.opacity=((.55+.45*(z+1)/2)*(1-Math.max(0,(e-.85)/.15))).toFixed(3)});
  B.classList.toggle('skyon',e<1)};
 const tick=t=>{if(!onHero()){tp=1;p=1}const d=tp-p;p+=Math.abs(d)<.0005?d:d*.12;
- if(p>.999&&!landed){landed=true;B.classList.add('landed');crown.style.visibility='visible';if(onHero()){sparkle();try{window.SFX&&SFX.crown()}catch(e){}}hold=performance.now()+800}
+ if(p>.999&&!landed){landed=true;B.classList.add('landed');crown.style.visibility='visible';hold=performance.now()+800}
  if(p<.99&&landed){landed=false;B.classList.remove('landed');crown.style.visibility=''}
  render(t);requestAnimationFrame(tick)};requestAnimationFrame(tick);
 const onHero=()=>!B.dataset.sec||B.dataset.sec==='me';
