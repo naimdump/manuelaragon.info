@@ -93,6 +93,8 @@ MAGS=[dict(t="Finance Republic",s="December 2026 · Cover story",img="mag-financ
  dict(t='Times',s='Cover story',img='mag-times.webp',u='',bg="#222",ac="#F2C230",ft='Cover story',yr="",mh=[],hl=[]),
  dict(t='CEO Verve',s='Cover edition',img='mag-ceo-verve.webp',u='',bg="#222",ac="#F2C230",ft='Cover edition',yr="",mh=[],hl=[]),
  dict(t='Dubai',s='July 2025',img='mag-dubai.webp',u='',bg="#222",ac="#F2C230",ft='July 2025',yr="",mh=[],hl=[])]
+NOLINK=[m for m in MAGS if not m['u']];MAGS=[m for m in MAGS if m['u']]
+MAGCAT={'Titan Mag': 'Business & Leadership', 'The Statesmen': 'Business & Leadership', 'The Global Business Times': 'Business & Leadership', 'The Vanguard': 'Business & Leadership', 'Magnate Mag': 'Business & Leadership', 'Capital Insight': 'Business & Leadership', 'Legacy Mag': 'Business & Leadership', 'Achiever Mag': 'Business & Leadership', 'Authority Mag': 'Business & Leadership', 'Spotlight Magazine': 'Business & Leadership', 'InBusiness': 'Business & Leadership', 'Mogul Times': 'Business & Leadership', 'The Industry Mag': 'Business & Leadership', 'Business Insider': 'Business & Leadership', 'Star': 'Business & Leadership', 'Prestige': 'Business & Leadership', 'CIO Mogul': 'Business & Leadership', 'Success Stories': 'Business & Leadership', 'Visionary Today': 'Business & Leadership', 'The Enterprise Nexus': 'Business & Leadership', 'Disrupt': 'Business & Leadership', 'Tycoon': 'Business & Leadership', 'Fortune America': 'Business & Leadership', 'The US Times': 'Business & Leadership', 'CEO Weekly': 'Business & Leadership', 'Entrepreneur Daily Mag': 'Business & Leadership', 'The Executive Lens': 'Business & Leadership', 'Think 7 Figures': 'Business & Leadership', 'Insights Success': 'Business & Leadership', 'The CIO World': 'Business & Leadership', 'Business': 'Business & Leadership', 'Executive': 'Business & Leadership', 'Elite Weekly': 'Business & Leadership', 'CEO Times': 'Business & Leadership', 'Entrepreneur Mirror': 'Business & Leadership', 'Legacy Makers': 'Business & Leadership', 'CEO Verve': 'Business & Leadership', 'Meet Manuel': 'Business & Leadership', 'Trusted Advisors for Tax Season': 'Business & Leadership', 'Finance Republic': 'Finance & Wealth', 'Market Daily': 'Finance & Wealth', 'Wealth Insider': 'Finance & Wealth', 'Economy Magazine': 'Finance & Wealth', 'Finance World': 'Finance & Wealth', 'Money Insider': 'Finance & Wealth', 'MSN': 'News & World', 'US Reporter': 'News & World', 'World Reporter': 'News & World', 'New York Journals': 'News & World', 'LA Weekly Magazine': 'News & World', 'The Los Angeles Tribune': 'News & World', 'Houston Times': 'News & World', 'USA Wire': 'News & World', 'Chicago Weekly': 'News & World', 'America Times': 'News & World', 'America Journals': 'News & World', 'New York': 'News & World', 'Times': 'News & World', 'Ukraine Magazine': 'News & World', 'Qatar Arabia': 'News & World', 'Dubai': 'News & World', 'Gulf Prime Magazine': 'News & World', 'The Meridian': 'Lifestyle & Culture', 'Socialite': 'Lifestyle & Culture', 'Glamoura': 'Lifestyle & Culture', 'Vanity Fair Fashion': 'Lifestyle & Culture', 'Runway Times': 'Lifestyle & Culture', 'GQ British Lifestyle': 'Lifestyle & Culture', "Men's Journal": 'Lifestyle & Culture', 'FHM': 'Lifestyle & Culture', 'LA Lifestyle Magazine': 'Lifestyle & Culture', 'The Face': 'Lifestyle & Culture', 'Iconic Mag': 'Lifestyle & Culture', 'Humans of Globe': 'Lifestyle & Culture', 'The Author Mag': 'Lifestyle & Culture', 'The Hollywood Journal': 'Hollywood & Entertainment', 'Cover Hollywood': 'Hollywood & Entertainment', 'Hollywood': 'Hollywood & Entertainment', 'Star HipHop': 'Hollywood & Entertainment', 'All Around Worlds': 'Hollywood & Entertainment'}
 PRESS=[("Under30CEO","January 2025","What taxpayers should know about the evolving landscape of compliance","https://www.under30ceo.com/what-taxpayers-should-know-about-the-evolving-landscape-of-compliance-manuel-aragon-highlights-key-takeaways/"),
  ("Benzinga","November 2024","Aragon Tax Return Services redefines the industry with transparent, personalized support","https://benzinga.com/partner/general/24/11/42194232/aragon-tax-return-services-redefines-the-industry-with-transparent-personalized-support"),
  ("Also featured in","Syndicated coverage","USA Today · MSN · Investing.com","")]
@@ -413,6 +415,7 @@ RACK_CSS=r"""
 .mov .minf{text-align:center;color:#fff;opacity:0;transform:translateY(8px);transition:opacity .35s .2s,transform .45s .2s}.mov.ready .minf{opacity:1;transform:none}
 .mov .minf h3{margin:0;font:800 clamp(22px,2.6vw,32px)/1.15 var(--sans);letter-spacing:-.02em;color:#fff}
 .mov .minf .s{margin-top:6px;font:500 14px var(--sans);color:rgba(255,255,255,.72)}.mov .minf .l a{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font:600 14px var(--sans);color:#fff}
+.mov .minf .l a{white-space:nowrap}.mov .minf .l a svg{width:14px;height:14px;flex:none}
 .mov .ma,.mov .x{width:46px;height:46px;flex:none;border-radius:var(--rad);border:1px solid rgba(255,255,255,.25);cursor:pointer;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .mov .ma svg,.mov .x svg{width:19px;height:19px}.mov .x{position:absolute;top:20px;right:20px;opacity:0;transition:opacity .3s}.mov.ready .x{opacity:1}
 @media(max-width:820px){.mov .mbk{height:min(60svh,calc(78vw*4/3))}.mov .mrow{gap:0;position:relative}.mov .ma{position:absolute;bottom:-62px;z-index:2}.mov .ma.l{left:calc(50% - 52px)}.mov .ma.r{left:calc(50% + 6px)}.mov .minf{margin-top:60px}.mov .x{top:14px;right:14px}}
@@ -477,9 +480,9 @@ def mcov(m):
 def lazy(h,k):
     return h if k<6 else h.replace(' decoding="async"',' loading="lazy" decoding="async"')
 def rack():
-    return f'<div class="crw"><div class="crate"><img class="cb" src="{B}/img/crate-back.webp" alt="" width="1000" height="692">'+''.join(f'<div class="mz" data-i="{k}">{lazy(mcov(m),k)}</div>' for k,m in enumerate(MAGS))+f'<img class="cfr" src="{B}/img/crate-front.webp" alt="Magazine rack" width="1000" height="692"></div><div class="cnav"><button class="arr l" type="button" aria-label="Previous">{LA}</button><button class="arr r" type="button" aria-label="Next">{RA}</button></div></div>'
+    return f'<div class="crw"><div class="crate"><img class="cb" src="{B}/img/crate-back.webp" alt="" width="1000" height="692">'+''.join(f'<div class="mz" data-i="{k}">{lazy(mcov(m),k)}</div>' for k,m in enumerate(MAGS))+f'<img class="cfr" src="{B}/img/crate-front.webp" alt="Magazine rack" width="1000" height="692"></div><div class="cnav"><button class="arr l" type="button" aria-label="Previous">{LA}</button><button class="key" type="button" aria-label="Open all magazines"><span class="kic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg></span><span>Open all</span></button><button class="arr r" type="button" aria-label="Next">{RA}</button></div></div>'
 RACK_CAP='<div class="rcap"><div class="in"><h3></h3><div class="s"></div><div class="l"></div></div></div>'
-RACK_JS="<script>(()=>{const M="+json.dumps([dict(t=m['t'],s=m['s'],u=m['u'],img=B+'/img/'+m['img']) for m in MAGS])+",X='"+EXT.replace("'","\\'")+"';"+r"""
+RACK_JS="<script>(()=>{const M="+json.dumps([dict(t=m['t'],s=m['s'],u=m['u'],img=B+'/img/'+m['img'],c=MAGCAT.get(m['t'],'Business & Leadership')) for m in MAGS])+",X='"+EXT.replace("'","\\'")+"';"+r"""
 const POS=[[0,0,0,1],[-20,-12,-4,.95],[20,-21,4,.9],[-10,-28,-2,.86]];
 document.querySelectorAll('.crw').forEach(W=>{const cap=W.parentElement.querySelector('.rcap .in'),ms=[...W.querySelectorAll('.mz')];let order=ms.map((_,i)=>i);
  const place=()=>{order.forEach((idx,k)=>{const p=POS[Math.min(k,POS.length-1)],el=ms[idx];el.style.zIndex=40-k;el.style.transform=`translate(${p[0]}%,${p[1]}%) rotate(${p[2]}deg) scale(${p[3]})`;el.style.filter=k?`brightness(${1-k*.07})`:'none'});
@@ -487,17 +490,31 @@ document.querySelectorAll('.crw').forEach(W=>{const cap=W.parentElement.querySel
  const front=i=>{order=[i,...order.filter(x=>x!==i)];place()};
  W.go=d=>{if(d>0)order.push(order.shift());else order.unshift(order.pop());place()};
  const MV=document.createElement('div');MV.className='mov';MV.innerHTML='<button class="x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button><div class="mrow"><button class="ma l" type="button" aria-label="Previous">'+W.querySelector('.arr.l').innerHTML+'</button><div class="mst"><div class="mbk"><img alt=""><i class="sp"></i><i class="gl"></i></div></div><button class="ma r" type="button" aria-label="Next">'+W.querySelector('.arr.r').innerHTML+'</button></div><div class="minf"><h3></h3><div class="s"></div><div class="l"></div></div>';document.body.appendChild(MV);
+ const GV=document.createElement('div');GV.className='gv';const cats=[...new Set(M.map(m=>m.c))],cn=c=>M.filter(m=>m.c===c).length;
+ GV.innerHTML='<div class="gvh"><div class="in"><div class="gvt"><div><b>All magazines</b><span>'+M.length+' covers featuring Manuel R. Aragon</span></div><button class="gx" type="button" aria-label="Close">'+MV.querySelector('.x').innerHTML+'</button></div><div class="gvc"><button type="button" class="on" data-c="">All <i>'+M.length+'</i></button>'+cats.map(c=>'<button type="button" data-c="'+c+'">'+c+' <i>'+cn(c)+'</i></button>').join('')+'</div></div></div><div class="gvb">'+cats.map(c=>'<section data-c="'+c+'"><h4>'+c+'<i>'+cn(c)+'</i></h4><div class="gg">'+M.map((m,i)=>m.c===c?'<button type="button" class="gc" data-i="'+i+'"><span class="gi"><img loading="lazy" decoding="async" src="'+m.img+'" alt="'+m.t.replace(/"/g,'&quot;')+' cover"></span><b>'+m.t+'</b><small>'+m.s+'</small></button>':'').join('')+'</div></section>').join('')+'</div>';
+ document.body.appendChild(GV);
+ ['wheel','touchstart','touchmove','touchend'].forEach(t=>GV.addEventListener(t,e=>e.stopPropagation(),{passive:true}));
+ GV.querySelectorAll('.gg').forEach(g=>[...g.children].forEach((c,k)=>c.style.setProperty('--d',Math.min(k,12)*35+'ms')));
+ const KB=W.querySelector('.key');
+ const openGrid=i=>{GV.classList.add('on');GV.querySelectorAll('.gc.hit').forEach(x=>x.classList.remove('hit'));if(i!=null){const c=GV.querySelector('.gc[data-i="'+i+'"]');if(c){c.classList.add('hit');setTimeout(()=>c.scrollIntoView({block:'center'}),60)}}else GV.scrollTop=0};
+ const closeGrid=()=>{GV.classList.remove('on');KB.classList.remove('turn')};
+ GV.querySelector('.gx').onclick=closeGrid;
+ GV.querySelectorAll('.gvc button').forEach(b=>b.onclick=()=>{GV.querySelectorAll('.gvc button').forEach(x=>x.classList.toggle('on',x===b));const c=b.dataset.c;GV.querySelectorAll('.gvb section').forEach(sec=>sec.style.display=!c||sec.dataset.c===c?'':'none');GV.scrollTop=0;b.scrollIntoView({inline:'center',block:'nearest'})});
+ GV.querySelectorAll('.gc').forEach(c=>c.onclick=()=>open(+c.dataset.i));
+ KB.onclick=()=>{KB.classList.add('turn');setTimeout(()=>openGrid(),420)};
+ addEventListener('keydown',e=>{if(!GV.classList.contains('on')||MV.classList.contains('on'))return;e.stopImmediatePropagation();if(e.key==='Escape')closeGrid()},true);
  const bk=MV.querySelector('.mbk'),im=bk.querySelector('img');let cur=-1,busy=0;
  const fill=i=>{cur=i;im.src=M[i].img;im.alt=M[i].t+' cover';MV.querySelector('h3').textContent=M[i].t;MV.querySelector('.minf .s').textContent=M[i].s;MV.querySelector('.minf .l').innerHTML=M[i].u?`<a href="${M[i].u}" target="_blank" rel="noopener">Read the feature${X}</a>`:''};
+ let src=null;const srcFor=i=>GV.classList.contains('on')?GV.querySelector('.gc[data-i="'+i+'"] .gi'):ms[i];
  const fromEl=(el,inv)=>{const a=el.getBoundingClientRect(),b=bk.getBoundingClientRect();const sx=a.width/b.width,dx=a.left+a.width/2-(b.left+b.width/2),dy=a.top+a.height/2-(b.top+b.height/2);return `translate(${dx}px,${dy}px) scale(${sx}) rotateY(${inv?0:-28}deg)`};
- const open=i=>{if(busy)return;busy=1;fill(i);document.body.classList.add('ov');MV.classList.add('on');bk.style.transition='none';bk.style.transform=fromEl(ms[i]);bk.offsetWidth;requestAnimationFrame(()=>{bk.style.transition='';bk.style.transform='';MV.classList.add('ready');setTimeout(()=>busy=0,700)})};
- const close=()=>{if(busy||!MV.classList.contains('on'))return;busy=1;MV.classList.remove('ready');bk.style.transform=fromEl(ms[cur],1);MV.classList.add('out');setTimeout(()=>{MV.classList.remove('on','out');bk.style.transform='';bk.style.transition='none';document.body.classList.remove('ov');busy=0},520)};
+ const open=i=>{if(busy)return;busy=1;fill(i);document.body.classList.add('ov');MV.classList.add('on');bk.style.transition='none';bk.style.transform=fromEl(srcFor(i));bk.offsetWidth;requestAnimationFrame(()=>{bk.style.transition='';bk.style.transform='';MV.classList.add('ready');setTimeout(()=>busy=0,700)})};
+ const close=()=>{if(busy||!MV.classList.contains('on'))return;busy=1;MV.classList.remove('ready');bk.style.transform=fromEl(srcFor(cur),1);MV.classList.add('out');setTimeout(()=>{MV.classList.remove('on','out');bk.style.transform='';bk.style.transition='none';document.body.classList.remove('ov');busy=0},520)};
  const step=d=>{if(busy)return;const n=(cur+d+M.length)%M.length;bk.classList.add(d>0?'fl':'fr');busy=1;setTimeout(()=>{fill(n);front(n);bk.classList.remove('fl','fr');bk.classList.add(d>0?'il':'ir');bk.offsetWidth;bk.classList.remove('il','ir');setTimeout(()=>busy=0,420)},300)};
  MV.querySelector('.x').onclick=close;MV.onclick=e=>{if(e.target===MV||e.target.classList.contains('mrow'))close()};MV.querySelector('.ma.l').onclick=()=>step(-1);MV.querySelector('.ma.r').onclick=()=>step(1);
  addEventListener('keydown',e=>{if(!MV.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
  MV.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=MV.getBoundingClientRect();bk.parentElement.style.setProperty('--ry',((e.clientX/r.width)-.5)*16+'deg');bk.parentElement.style.setProperty('--rx',(.5-(e.clientY/r.height))*10+'deg')});
  let tx=null;MV.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});MV.addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>45)step(d<0?1:-1)});
- ms.forEach((el,i)=>el.onclick=()=>{front(i);open(i)});
+ ms.forEach((el,i)=>el.onclick=()=>{front(i);KB.classList.add('turn');setTimeout(()=>openGrid(i),380)});
  W.querySelector('.arr.r').onclick=()=>W.go(1);W.querySelector('.arr.l').onclick=()=>W.go(-1);place()})})()</script>"""
 WALL_CSS=r"""
 .wallw{--fw:clamp(70px,min(11vw,14.5svh),150px);display:grid;grid-template-columns:repeat(4,var(--fw));column-gap:calc(var(--fw)*.34);row-gap:calc(var(--fw)*.46);justify-content:center;padding-top:calc(var(--fw)*.24)}
@@ -688,6 +705,45 @@ document.querySelectorAll('.wallw').forEach(w=>{const cap=w.parentElement.queryS
  const pick=i=>{fr.forEach((x,k)=>x.classList.toggle('on',k===i));w.dataset.i=i;cap.classList.add('sw');setTimeout(()=>{cap.querySelector('h3').textContent=A[i][0];cap.querySelector('.s').textContent=A[i][1];cap.querySelector('.l').innerHTML='';cap.classList.remove('sw')},200)};
  fr.forEach((x,k)=>x.onclick=()=>pick(k));w.pick=pick;pick(0)})})()</script>"""
 RACK_CSS+=CRATE_CSS
+RACK_CSS+=r"""
+.crw .cnav{align-items:center}
+.crw .key{height:44px;padding:0 18px 0 7px;border-radius:999px;border:0;display:inline-flex;align-items:center;gap:9px;background:var(--navy,#0B2350);color:#fff;font:600 14px var(--sans);cursor:pointer;box-shadow:0 10px 22px rgba(11,35,80,.25);transition:transform .15s}
+.crw .key:active{transform:scale(.96)}
+.crw .key .kic{width:31px;height:31px;border-radius:50%;background:linear-gradient(150deg,#F3DC9B,#C99A45);display:grid;place-items:center;color:#0B2350}
+.crw .key svg{width:16px;height:16px;transition:transform .45s cubic-bezier(.3,1.5,.5,1);animation:kw 4.5s ease-in-out 2s infinite}
+.crw .key.turn svg{transform:rotate(90deg);animation:none}
+@keyframes kw{0%,86%,100%{transform:rotate(0)}90%{transform:rotate(28deg)}94%{transform:rotate(-12deg)}}
+.gv{position:fixed;inset:0;z-index:190;background:#F5F6F9;overflow-y:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;transform:scale(1.02);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s;-webkit-overflow-scrolling:touch}
+.gv.on{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+.gvh{position:sticky;top:0;z-index:3;background:rgba(245,246,249,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid #E4E8EF}
+.gvh .in,.gvb{max-width:1180px;margin:0 auto;padding-left:20px;padding-right:20px}
+.gvh .in{padding-top:16px;padding-bottom:12px}
+.gvt{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.gvt b{display:block;font:800 clamp(22px,2.6vw,30px)/1.1 var(--sans);letter-spacing:-.02em;color:var(--navy,#0B2350)}
+.gvt span{display:block;font:500 13.5px var(--sans);color:var(--mut,#667085);margin-top:3px}
+.gx{width:44px;height:44px;flex:none;border-radius:var(--rad,12px);border:1px solid #E1E5EC;background:#fff;color:var(--navy,#0B2350);display:grid;place-items:center;cursor:pointer}.gx svg{width:18px;height:18px}
+.gvc{display:flex;gap:8px;margin-top:14px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.gvc::-webkit-scrollbar{display:none}
+.gvc button{flex:none;height:36px;padding:0 14px;border-radius:999px;border:1px solid #E1E5EC;background:#fff;font:600 13.5px var(--sans);color:#344054;cursor:pointer;white-space:nowrap}
+.gvc button i{font-style:normal;color:#98A2B3;margin-left:3px}
+.gvc button.on{background:var(--navy,#0B2350);border-color:var(--navy,#0B2350);color:#fff}.gvc button.on i{color:#E9C77A}
+.gvb{padding-top:8px;padding-bottom:70px}
+.gvb section{padding-top:26px}
+.gvb h4{display:flex;align-items:center;gap:10px;margin:0 0 16px;font:700 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#9A7531}
+.gvb h4 i{font-style:normal;font-size:12px;letter-spacing:0;color:#98A2B3;font-weight:600}
+.gvb h4::after{content:"";flex:1;height:1px;background:#E4E8EF}
+.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:26px 18px}
+.gc{all:unset;display:block;cursor:zoom-in;text-align:left;-webkit-tap-highlight-color:transparent}
+.gv.on .gc{animation:gin .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0ms)}
+@keyframes gin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.gi{display:block;position:relative;aspect-ratio:3/4;border-radius:2px 5px 5px 2px;overflow:hidden;background:#E9ECF2;box-shadow:0 1px 2px rgba(11,35,80,.08),0 12px 26px -8px rgba(11,35,80,.28);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.gi::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(255,255,255,.12) 3%,transparent 7%),linear-gradient(118deg,rgba(255,255,255,.2),transparent 40%);pointer-events:none}
+.gi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.gc:hover .gi{transform:translateY(-5px);box-shadow:0 1px 2px rgba(11,35,80,.08),0 22px 34px -10px rgba(11,35,80,.36)}
+.gc.hit .gi{box-shadow:0 0 0 3px #D9B866,0 18px 30px -8px rgba(11,35,80,.32)}
+.gc b{display:block;margin-top:10px;font:700 14px/1.25 var(--sans);color:var(--navy,#0B2350)}
+.gc small{display:block;margin-top:2px;font:500 12px/1.3 var(--sans);color:var(--mut,#667085)}
+@media(max-width:820px){.gg{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:20px 12px}.gc b{font-size:12.5px}.gc small{font-size:11px}.gvh .in{padding-top:12px}.crw .key{height:40px;font-size:13px;padding:0 14px 0 6px}.crw .key .kic{width:29px;height:29px}}
+"""
 NEWS=[("The Los Angeles Tribune","June 2026","The Boy on the Front Page","https://thelosangelestribune.com/2026/06/23/the-boy-on-the-front-page/"),
  ("ACCESS Newswire","November 2026","Business Elite 40 Under 40 honoree Manuel Aragon expands his tax and accounting services","https://www.pr-inside.com/business-elite-40-under-40-honoree-manuel-aragon-expands-tax-and-accounting-r5241142.htm"),
  ("Under30CEO","January 2025","What taxpayers should know about the evolving landscape of compliance","https://www.under30ceo.com/what-taxpayers-should-know-about-the-evolving-landscape-of-compliance-manuel-aragon-highlights-key-takeaways/"),
@@ -1247,6 +1303,53 @@ for _sec in ['books','awards','magazines','info']:
 for _slug,_sec in [('library','books'),('award-room','awards'),('cover-room','magazines')]:
     os.makedirs(f'{ROOT}/{_slug}',exist_ok=True)
     open(f'{ROOT}/{_slug}/index.html','w').write(f'<!doctype html><meta charset="utf-8"><title>Manuel R. Aragon</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={B}/{_sec}"><script>location.replace("{B}/{_sec}")</script><a href="{B}/{_sec}">Continue</a>')
+
+# ---------------- private page: covers still missing a link ----------------
+NL_CSS=r"""
+html,body{height:auto!important;overflow:auto!important}
+.nl{max-width:1080px;margin:0 auto;padding:120px 20px 140px}
+.nl .k{font:700 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#9A7531}
+.nl h1{margin:8px 0 0;font:800 clamp(28px,4vw,44px)/1.08 var(--sans);letter-spacing:-.025em;color:var(--navy)}
+.nl .lead{margin-top:10px;font:500 16px/1.5 var(--sans);color:var(--mut);max-width:620px}
+.nl .bar{margin-top:22px;display:flex;align-items:center;gap:12px;font:600 14px var(--sans);color:var(--navy)}
+.nl .bar .tr{flex:1;max-width:320px;height:8px;border-radius:8px;background:#E4E8EF;overflow:hidden}.nl .bar .tr i{display:block;height:100%;width:0;background:linear-gradient(90deg,#D9B866,#B8862F);transition:width .4s}
+.ng{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:30px 20px;margin-top:30px}
+.nc .ci{display:block;position:relative;aspect-ratio:3/4;border-radius:2px 5px 5px 2px;overflow:hidden;background:#E9ECF2;box-shadow:0 1px 2px rgba(11,35,80,.08),0 14px 28px -10px rgba(11,35,80,.3)}
+.nc .ci img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.nc .ci .ok{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:#2E8B57;color:#fff;display:grid;place-items:center;opacity:0;transform:scale(.6);transition:all .3s cubic-bezier(.3,1.5,.5,1)}
+.nc .ci .ok svg{width:16px;height:16px}.nc.done .ci .ok{opacity:1;transform:none}
+.nc b{display:block;margin-top:10px;font:700 15px/1.25 var(--sans);color:var(--navy)}
+.nc small{display:block;font:500 12.5px var(--sans);color:var(--mut);margin-top:2px}
+.nc label{display:block;margin-top:10px}
+.nc input{width:100%;box-sizing:border-box;height:44px;padding:0 12px;border-radius:10px;border:1.5px solid #D5DBE5;background:#fff;font:500 14px var(--sans);color:var(--navy);outline:none;transition:border-color .2s,box-shadow .2s}
+.nc input:focus{border-color:#B8862F;box-shadow:0 0 0 4px rgba(217,184,102,.25)}
+.nc.done input{border-color:#2E8B57}
+.nc .er{display:none;font:500 12px var(--sans);color:#C2553A;margin-top:5px}.nc.bad .er{display:block}.nc.bad input{border-color:#C2553A}
+.sendbar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:14px 20px max(14px,env(safe-area-inset-bottom));background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid #E4E8EF}
+.sendbar .in{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.sendbar p{font:500 14px var(--sans);color:var(--mut)}.sendbar p b{color:var(--navy)}
+.sendbar button{height:50px;padding:0 26px;border-radius:999px;border:0;background:var(--navy);color:#fff;font:700 15px var(--sans);cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:0 10px 22px rgba(11,35,80,.25)}
+.sendbar button svg{width:18px;height:18px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:#0B2350;color:#fff;font:600 14px var(--sans);padding:12px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:all .3s;z-index:40}.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:700px){.nl{padding-top:100px}.ng{grid-template-columns:1fr 1fr;gap:26px 14px}.sendbar p{display:none}.sendbar button{width:100%;justify-content:center}}
+"""
+_ok='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+_cards=''.join(f'<div class="nc" data-t="{e(m["t"])}"><span class="ci"><img src="{B}/img/{m["img"]}" alt="{e(m["t"])} cover" loading="lazy" decoding="async"><span class="ok">{_ok}</span></span><b>{e(m["t"])}</b><small>{e(m["s"])}</small><label><input type="url" inputmode="url" autocomplete="off" placeholder="Paste the article link" aria-label="Link for {e(m["t"])}"></label><div class="er">Please paste a full link starting with https://</div></div>' for m in NOLINK)
+NL_BODY=f"""<main class="nl"><div class="k">Magazine covers</div><h1>Add the link for each cover</h1><p class="lead">These covers are not on the website yet because they have no article link. Paste the link under each cover, then tap <b>Send links</b>.</p>
+<div class="bar"><div class="tr"><i id="pr"></i></div><span id="pc">0 of {len(NOLINK)} added</span></div>
+<div class="ng">{_cards}</div></main>
+<div class="sendbar"><div class="in"><p><b id="pc2">0 of {len(NOLINK)}</b> links added. Your links are saved on this device.</p><button type="button" id="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>Send links</button></div></div><div class="toast" id="toast"></div>
+<script>(()=>{{const K='ma-cover-links',C=[...document.querySelectorAll('.nc')],N=C.length;let S={{}};try{{S=JSON.parse(localStorage.getItem(K)||'{{}}')}}catch(e){{}}
+const ok=v=>/^https?:\\/\\/[^\\s.]+\\.[^\\s]+$/i.test(v);
+const upd=()=>{{let n=0;C.forEach(c=>{{const v=c.querySelector('input').value.trim();c.classList.toggle('done',ok(v));c.classList.toggle('bad',!!v&&!ok(v));if(ok(v))n++}});document.getElementById('pc').textContent=n+' of '+N+' added';document.getElementById('pc2').textContent=n+' of '+N;document.getElementById('pr').style.width=(n/N*100)+'%'}};
+C.forEach(c=>{{const i=c.querySelector('input'),t=c.dataset.t;i.value=S[t]||'';i.addEventListener('input',()=>{{S[t]=i.value.trim();try{{localStorage.setItem(K,JSON.stringify(S))}}catch(e){{}}upd()}})}});upd();
+const toast=m=>{{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)}};
+document.getElementById('send').onclick=async()=>{{const L=C.map(c=>[c.dataset.t,c.querySelector('input').value.trim()]).filter(x=>ok(x[1]));if(!L.length){{toast('Paste at least one link first');return}}
+ const txt='Magazine links for manuelraragon.com\\n\\n'+L.map(x=>x[0]+': '+x[1]).join('\\n');
+ if(navigator.share){{try{{await navigator.share({{text:txt}});return}}catch(e){{if(e.name==='AbortError')return}}}}
+ try{{await navigator.clipboard.writeText(txt);toast('Copied. Paste it in a message to us.')}}catch(e){{prompt('Copy these links and send them to us:',txt)}}}};
+}})()</script>"""
+write(f'{ROOT}/magazine-links/index.html',page("Add magazine links · Manuel R. Aragon","Add the article link for each magazine cover.",NL_BODY,NL_CSS,'cover-room').replace('<meta name="description"','<meta name="robots" content="noindex, nofollow"><meta name="description"'))
 open(f'{ROOT}/site.css','w').write(CSS)
 print('built')
 

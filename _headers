@@ -18,3 +18,9 @@
   Cache-Control: no-cache
 /site.webmanifest
   Cache-Control: no-cache
+/magazine-links
+  Cache-Control: no-cache
+  X-Robots-Tag: noindex
+/magazine-links/*
+  Cache-Control: no-cache
+  X-Robots-Tag: noindex
