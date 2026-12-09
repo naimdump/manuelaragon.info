@@ -710,9 +710,9 @@ document.querySelectorAll('.wallw').forEach(w=>{const cap=w.parentElement.queryS
 RACK_CSS+=CRATE_CSS
 RACK_CSS+=r"""
 .crw .cnav{align-items:center}
-.crw .key{height:44px;padding:0 18px 0 7px;border-radius:999px;border:0;display:inline-flex;align-items:center;gap:9px;background:var(--navy,#0B2350);color:#fff;font:600 14px var(--sans);cursor:pointer;box-shadow:0 10px 22px rgba(11,35,80,.25);transition:transform .15s}
+.crw .key{height:46px;padding:0 16px 0 5px;border-radius:var(--rad);border:0;display:inline-flex;align-items:center;gap:9px;background:var(--navy,#0B2350);color:#fff;font:600 14px var(--sans);cursor:pointer;box-shadow:0 10px 22px rgba(11,35,80,.25);transition:transform .15s}
 .crw .key:active{transform:scale(.96)}
-.crw .key .kic{width:31px;height:31px;border-radius:50%;background:linear-gradient(150deg,#F3DC9B,#C99A45);display:grid;place-items:center;color:#0B2350}
+.crw .key .kic{width:36px;height:36px;border-radius:5px;background:linear-gradient(150deg,#F3DC9B,#C99A45);display:grid;place-items:center;color:#0B2350}
 .crw .key svg{width:16px;height:16px;transition:transform .45s cubic-bezier(.3,1.5,.5,1);animation:kw 4.5s ease-in-out 2s infinite}
 .crw .key.turn svg{transform:rotate(90deg);animation:none}
 @keyframes kw{0%,86%,100%{transform:rotate(0)}90%{transform:rotate(28deg)}94%{transform:rotate(-12deg)}}
@@ -726,7 +726,7 @@ RACK_CSS+=r"""
 .mgvt span{display:block;font:500 13.5px var(--sans);color:var(--mut,#667085);margin-top:3px}
 .mgx{width:44px;height:44px;flex:none;border-radius:var(--rad,12px);border:1px solid #E1E5EC;background:#fff;color:var(--navy,#0B2350);display:grid;place-items:center;cursor:pointer}.mgx svg{width:18px;height:18px}
 .mgvc{display:flex;gap:8px;margin-top:14px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.mgvc::-webkit-scrollbar{display:none}
-.mgvc button{flex:none;height:36px;padding:0 14px;border-radius:999px;border:1px solid #E1E5EC;background:#fff;font:600 13.5px var(--sans);color:#344054;cursor:pointer;white-space:nowrap}
+.mgvc button{flex:none;height:36px;padding:0 14px;border-radius:var(--rad);border:1px solid #E1E5EC;background:#fff;font:600 13.5px var(--sans);color:#344054;cursor:pointer;white-space:nowrap}
 .mgvc button i{font-style:normal;color:#98A2B3;margin-left:3px}
 .mgvc button.on{background:var(--navy,#0B2350);border-color:var(--navy,#0B2350);color:#fff}.mgvc button.on i{color:#E9C77A}
 .mgvb{padding-top:8px;padding-bottom:70px}
@@ -738,14 +738,14 @@ RACK_CSS+=r"""
 .mgc{all:unset;display:block;cursor:zoom-in;text-align:left;-webkit-tap-highlight-color:transparent}
 .mgv.on .mgc{animation:gin .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0ms)}
 @keyframes gin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.mgi{display:block;position:relative;aspect-ratio:3/4;border-radius:2px 5px 5px 2px;overflow:hidden;background:#E9ECF2;box-shadow:0 1px 2px rgba(11,35,80,.08),0 12px 26px -8px rgba(11,35,80,.28);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.mgi{display:block;position:relative;aspect-ratio:3/4;border-radius:2px 4px 4px 2px;overflow:hidden;background:#E9ECF2;box-shadow:0 1px 2px rgba(11,35,80,.08),0 12px 26px -8px rgba(11,35,80,.28);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
 .mgi::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(255,255,255,.12) 3%,transparent 7%),linear-gradient(118deg,rgba(255,255,255,.2),transparent 40%);pointer-events:none}
 .mgi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
 .mgc:hover .mgi{transform:translateY(-5px);box-shadow:0 1px 2px rgba(11,35,80,.08),0 22px 34px -10px rgba(11,35,80,.36)}
 .mgc.hit .mgi{box-shadow:0 0 0 3px #D9B866,0 18px 30px -8px rgba(11,35,80,.32)}
 .mgc b{display:block;margin-top:10px;font:700 14px/1.25 var(--sans);color:var(--navy,#0B2350)}
 .mgc small{display:block;margin-top:2px;font:500 12px/1.3 var(--sans);color:var(--mut,#667085)}
-@media(max-width:820px){.mgg{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:20px 12px}.mgc b{font-size:12.5px}.mgc small{font-size:11px}.mgvh .in{padding-top:12px}.crw .key{height:40px;font-size:13px;padding:0 14px 0 6px}.crw .key .kic{width:29px;height:29px}}
+@media(max-width:820px){.mgg{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:20px 12px}.mgc b{font-size:12.5px}.mgc small{font-size:11px}.mgvh .in{padding-top:12px}.crw .key{height:38px;font-size:13px;padding:0 13px 0 4px}.crw .key .kic{width:30px;height:30px;border-radius:6px}}
 """
 NEWS=[("The Los Angeles Tribune","June 2026","The Boy on the Front Page","https://thelosangelestribune.com/2026/06/23/the-boy-on-the-front-page/"),
  ("ACCESS Newswire","November 2026","Business Elite 40 Under 40 honoree Manuel Aragon expands his tax and accounting services","https://www.pr-inside.com/business-elite-40-under-40-honoree-manuel-aragon-expands-tax-and-accounting-r5241142.htm"),
@@ -1321,13 +1321,13 @@ body{{margin:0;background:#F2F5FA;color:var(--navy);font:500 15px/1.5 var(--sans
 .k{{font:700 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#9A7531}}
 h1{{margin:8px 0 0;font:800 clamp(26px,4vw,40px)/1.1 var(--sans);letter-spacing:-.025em}}
 .lead{{margin:10px 0 0;color:var(--mut);max-width:560px}}
-.st{{flex:none;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border-radius:999px;background:#fff;border:1px solid #E1E6EF;font:600 13px var(--sans);color:var(--mut);white-space:nowrap}}
+.st{{flex:none;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border-radius:10px;background:#fff;border:1px solid #E1E6EF;font:600 13px var(--sans);color:var(--mut);white-space:nowrap}}
 .st i{{width:8px;height:8px;border-radius:50%;background:#B8C2D3}}.st.ok i{{background:#2E8B57}}.st.ok{{color:#1F6B43}}.st.busy i{{background:#D9B866;animation:pl 1s infinite}}
 @keyframes pl{{50%{{opacity:.3}}}}
 .bar{{margin-top:20px;display:flex;align-items:center;gap:12px;font:600 14px var(--sans)}}
-.bar .tr{{flex:1;max-width:320px;height:8px;border-radius:8px;background:#E1E6EF;overflow:hidden}}.bar .tr i{{display:block;height:100%;width:0;background:linear-gradient(90deg,#D9B866,#B8862F);transition:width .4s}}
+.bar .tr{{flex:1;max-width:320px;height:8px;border-radius:4px;background:#E1E6EF;overflow:hidden}}.bar .tr i{{display:block;height:100%;width:0;background:linear-gradient(90deg,#D9B866,#B8862F);transition:width .4s}}
 .ng{{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:30px 20px;margin-top:28px}}
-.ci{{display:block;position:relative;aspect-ratio:3/4;border-radius:2px 5px 5px 2px;overflow:hidden;background:#E5E9F0;box-shadow:0 1px 2px rgba(11,35,80,.08),0 14px 28px -10px rgba(11,35,80,.3)}}
+.ci{{display:block;position:relative;aspect-ratio:3/4;border-radius:2px 4px 4px 2px;overflow:hidden;background:#E5E9F0;box-shadow:0 1px 2px rgba(11,35,80,.08),0 14px 28px -10px rgba(11,35,80,.3)}}
 .ci img{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}}
 .ok{{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:#2E8B57;color:#fff;display:grid;place-items:center;opacity:0;transform:scale(.6);transition:all .3s cubic-bezier(.3,1.5,.5,1)}}
 .ok svg{{width:16px;height:16px}}.nc.done .ok{{opacity:1;transform:none}}
