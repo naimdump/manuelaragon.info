@@ -1305,51 +1305,57 @@ for _slug,_sec in [('library','books'),('award-room','awards'),('cover-room','ma
     open(f'{ROOT}/{_slug}/index.html','w').write(f'<!doctype html><meta charset="utf-8"><title>Manuel R. Aragon</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={B}/{_sec}"><script>location.replace("{B}/{_sec}")</script><a href="{B}/{_sec}">Continue</a>')
 
 # ---------------- private page: covers still missing a link ----------------
-NL_CSS=r"""
-html,body{height:auto!important;overflow:auto!important}
-.nl{max-width:1080px;margin:0 auto;padding:120px 20px 140px}
-.nl .k{font:700 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#9A7531}
-.nl h1{margin:8px 0 0;font:800 clamp(28px,4vw,44px)/1.08 var(--sans);letter-spacing:-.025em;color:var(--navy)}
-.nl .lead{margin-top:10px;font:500 16px/1.5 var(--sans);color:var(--mut);max-width:620px}
-.nl .bar{margin-top:22px;display:flex;align-items:center;gap:12px;font:600 14px var(--sans);color:var(--navy)}
-.nl .bar .tr{flex:1;max-width:320px;height:8px;border-radius:8px;background:#E4E8EF;overflow:hidden}.nl .bar .tr i{display:block;height:100%;width:0;background:linear-gradient(90deg,#D9B866,#B8862F);transition:width .4s}
-.ng{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:30px 20px;margin-top:30px}
-.nc .ci{display:block;position:relative;aspect-ratio:3/4;border-radius:2px 5px 5px 2px;overflow:hidden;background:#E9ECF2;box-shadow:0 1px 2px rgba(11,35,80,.08),0 14px 28px -10px rgba(11,35,80,.3)}
-.nc .ci img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
-.nc .ci .ok{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:#2E8B57;color:#fff;display:grid;place-items:center;opacity:0;transform:scale(.6);transition:all .3s cubic-bezier(.3,1.5,.5,1)}
-.nc .ci .ok svg{width:16px;height:16px}.nc.done .ci .ok{opacity:1;transform:none}
-.nc b{display:block;margin-top:10px;font:700 15px/1.25 var(--sans);color:var(--navy)}
-.nc small{display:block;font:500 12.5px var(--sans);color:var(--mut);margin-top:2px}
-.nc label{display:block;margin-top:10px}
-.nc input{width:100%;box-sizing:border-box;height:44px;padding:0 12px;border-radius:10px;border:1.5px solid #D5DBE5;background:#fff;font:500 14px var(--sans);color:var(--navy);outline:none;transition:border-color .2s,box-shadow .2s}
-.nc input:focus{border-color:#B8862F;box-shadow:0 0 0 4px rgba(217,184,102,.25)}
-.nc.done input{border-color:#2E8B57}
-.nc .er{display:none;font:500 12px var(--sans);color:#C2553A;margin-top:5px}.nc.bad .er{display:block}.nc.bad input{border-color:#C2553A}
-.sendbar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:14px 20px max(14px,env(safe-area-inset-bottom));background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid #E4E8EF}
-.sendbar .in{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.sendbar p{font:500 14px var(--sans);color:var(--mut)}.sendbar p b{color:var(--navy)}
-.sendbar button{height:50px;padding:0 26px;border-radius:999px;border:0;background:var(--navy);color:#fff;font:700 15px var(--sans);cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:0 10px 22px rgba(11,35,80,.25)}
-.sendbar button svg{width:18px;height:18px}
-.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:#0B2350;color:#fff;font:600 14px var(--sans);padding:12px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:all .3s;z-index:40}.toast.on{opacity:1;transform:translate(-50%,0)}
-@media(max-width:700px){.nl{padding-top:100px}.ng{grid-template-columns:1fr 1fr;gap:26px 14px}.sendbar p{display:none}.sendbar button{width:100%;justify-content:center}}
-"""
 _ok='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
-_cards=''.join(f'<div class="nc" data-t="{e(m["t"])}"><span class="ci"><img src="{B}/img/{m["img"]}" alt="{e(m["t"])} cover" loading="lazy" decoding="async"><span class="ok">{_ok}</span></span><b>{e(m["t"])}</b><small>{e(m["s"])}</small><label><input type="url" inputmode="url" autocomplete="off" placeholder="Paste the article link" aria-label="Link for {e(m["t"])}"></label><div class="er">Please paste a full link starting with https://</div></div>' for m in NOLINK)
-NL_BODY=f"""<main class="nl"><div class="k">Magazine covers</div><h1>Add the link for each cover</h1><p class="lead">These covers are not on the website yet because they have no article link. Paste the link under each cover, then tap <b>Send links</b>.</p>
+_cards=''.join(f'<div class="nc" data-t="{e(m["t"])}"><span class="ci"><img src="{B}/img/{m["img"]}" alt="{e(m["t"])} cover" loading="lazy" decoding="async"><span class="ok">{_ok}</span></span><b>{e(m["t"])}</b><small>{e(m["s"])}</small><input type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste the article link" aria-label="Link for {e(m["t"])}"><div class="er">Paste a full link starting with https://</div></div>' for m in NOLINK)
+NL=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="only light"><meta name="robots" content="noindex, nofollow">
+<title>Magazine links · Manuel R. Aragon</title><link rel="icon" href="/favicon.ico" sizes="any"><link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+:root{{--navy:#0B2350;--mut:#6B7A93;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}}
+*{{box-sizing:border-box}}html{{-webkit-text-size-adjust:100%}}
+body{{margin:0;background:#F2F5FA;color:var(--navy);font:500 15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}}
+.nl{{max-width:1080px;margin:0 auto;padding:44px 20px 60px}}
+.top{{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}}
+.k{{font:700 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#9A7531}}
+h1{{margin:8px 0 0;font:800 clamp(26px,4vw,40px)/1.1 var(--sans);letter-spacing:-.025em}}
+.lead{{margin:10px 0 0;color:var(--mut);max-width:560px}}
+.st{{flex:none;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border-radius:999px;background:#fff;border:1px solid #E1E6EF;font:600 13px var(--sans);color:var(--mut);white-space:nowrap}}
+.st i{{width:8px;height:8px;border-radius:50%;background:#B8C2D3}}.st.ok i{{background:#2E8B57}}.st.ok{{color:#1F6B43}}.st.busy i{{background:#D9B866;animation:pl 1s infinite}}
+@keyframes pl{{50%{{opacity:.3}}}}
+.bar{{margin-top:20px;display:flex;align-items:center;gap:12px;font:600 14px var(--sans)}}
+.bar .tr{{flex:1;max-width:320px;height:8px;border-radius:8px;background:#E1E6EF;overflow:hidden}}.bar .tr i{{display:block;height:100%;width:0;background:linear-gradient(90deg,#D9B866,#B8862F);transition:width .4s}}
+.ng{{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:30px 20px;margin-top:28px}}
+.ci{{display:block;position:relative;aspect-ratio:3/4;border-radius:2px 5px 5px 2px;overflow:hidden;background:#E5E9F0;box-shadow:0 1px 2px rgba(11,35,80,.08),0 14px 28px -10px rgba(11,35,80,.3)}}
+.ci img{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}}
+.ok{{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:#2E8B57;color:#fff;display:grid;place-items:center;opacity:0;transform:scale(.6);transition:all .3s cubic-bezier(.3,1.5,.5,1)}}
+.ok svg{{width:16px;height:16px}}.nc.done .ok{{opacity:1;transform:none}}
+.nc b{{display:block;margin-top:10px;font:700 15px/1.25 var(--sans)}}
+.nc small{{display:block;font:500 12.5px var(--sans);color:var(--mut);margin-top:2px}}
+.nc input{{display:block;width:100%;margin-top:10px;height:46px;padding:0 12px;border-radius:10px;border:1.5px solid #D5DBE5;background:#fff;font:500 16px var(--sans);color:var(--navy);outline:none;transition:border-color .2s,box-shadow .2s}}
+.nc input:focus{{border-color:#B8862F;box-shadow:0 0 0 4px rgba(217,184,102,.25)}}
+.nc.done input{{border-color:#2E8B57}}
+.er{{display:none;font:500 12px var(--sans);color:#C2553A;margin-top:5px}}.nc.bad .er{{display:block}}.nc.bad input{{border-color:#C2553A}}
+@media(max-width:640px){{.nl{{padding-top:28px}}.top{{flex-direction:column}}.ng{{grid-template-columns:1fr 1fr;gap:24px 12px}}.nc b{{font-size:14px}}.nc input{{height:44px;font-size:16px;padding:0 10px}}}}
+</style></head><body>
+<main class="nl"><div class="top"><div><div class="k">Magazine covers</div><h1>Add the link for each cover</h1><p class="lead">Paste the article link under each cover. Everything saves by itself, so you can leave and come back anytime.</p></div><span class="st" id="st"><i></i><span>Saved</span></span></div>
 <div class="bar"><div class="tr"><i id="pr"></i></div><span id="pc">0 of {len(NOLINK)} added</span></div>
 <div class="ng">{_cards}</div></main>
-<div class="sendbar"><div class="in"><p><b id="pc2">0 of {len(NOLINK)}</b> links added. Your links are saved on this device.</p><button type="button" id="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>Send links</button></div></div><div class="toast" id="toast"></div>
-<script>(()=>{{const K='ma-cover-links',C=[...document.querySelectorAll('.nc')],N=C.length;let S={{}};try{{S=JSON.parse(localStorage.getItem(K)||'{{}}')}}catch(e){{}}
+<script>(()=>{{const K='ma-cover-links',API='/api/cover-links',C=[...document.querySelectorAll('.nc')],N=C.length,st=document.getElementById('st');let S={{}};try{{S=JSON.parse(localStorage.getItem(K)||'{{}}')}}catch(e){{}}
 const ok=v=>/^https?:\\/\\/[^\\s.]+\\.[^\\s]+$/i.test(v);
-const upd=()=>{{let n=0;C.forEach(c=>{{const v=c.querySelector('input').value.trim();c.classList.toggle('done',ok(v));c.classList.toggle('bad',!!v&&!ok(v));if(ok(v))n++}});document.getElementById('pc').textContent=n+' of '+N+' added';document.getElementById('pc2').textContent=n+' of '+N;document.getElementById('pr').style.width=(n/N*100)+'%'}};
-C.forEach(c=>{{const i=c.querySelector('input'),t=c.dataset.t;i.value=S[t]||'';i.addEventListener('input',()=>{{S[t]=i.value.trim();try{{localStorage.setItem(K,JSON.stringify(S))}}catch(e){{}}upd()}})}});upd();
-const toast=m=>{{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)}};
-document.getElementById('send').onclick=async()=>{{const L=C.map(c=>[c.dataset.t,c.querySelector('input').value.trim()]).filter(x=>ok(x[1]));if(!L.length){{toast('Paste at least one link first');return}}
- const txt='Magazine links for manuelraragon.com\\n\\n'+L.map(x=>x[0]+': '+x[1]).join('\\n');
- if(navigator.share){{try{{await navigator.share({{text:txt}});return}}catch(e){{if(e.name==='AbortError')return}}}}
- try{{await navigator.clipboard.writeText(txt);toast('Copied. Paste it in a message to us.')}}catch(e){{prompt('Copy these links and send them to us:',txt)}}}};
-}})()</script>"""
-write(f'{ROOT}/magazine-links/index.html',page("Add magazine links · Manuel R. Aragon","Add the article link for each magazine cover.",NL_BODY,NL_CSS,'cover-room').replace('<meta name="description"','<meta name="robots" content="noindex, nofollow"><meta name="description"'))
+const show=(c,t)=>{{st.className='st '+c;st.lastChild.textContent=t}};
+const upd=()=>{{let n=0;C.forEach(c=>{{const v=c.querySelector('input').value.trim();c.classList.toggle('done',ok(v));c.classList.toggle('bad',!!v&&!ok(v));if(ok(v))n++}});document.getElementById('pc').textContent=n+' of '+N+' added';document.getElementById('pr').style.width=(n/N*100)+'%'}};
+const fill=()=>C.forEach(c=>{{const i=c.querySelector('input');if(document.activeElement!==i)i.value=S[c.dataset.t]||''}});
+const local=()=>{{try{{localStorage.setItem(K,JSON.stringify(S))}}catch(e){{}}}};
+let tm=null,q={{}};
+const push=async()=>{{const body=q;q={{}};try{{const r=await fetch(API,{{method:'POST',headers:{{'content-type':'application/json'}},body:JSON.stringify(body)}});if(!r.ok)throw 0;show('ok','Saved')}}catch(e){{Object.assign(q,body);show('ok','Saved on this device')}}}};
+C.forEach(c=>{{const i=c.querySelector('input'),t=c.dataset.t;
+ const save=()=>{{const v=i.value.trim();if(v&&!ok(v)){{upd();return}}if((S[t]||'')===v)return;S[t]=v;local();q[t]=v;upd();show('busy','Saving…');clearTimeout(tm);tm=setTimeout(push,500)}};
+ i.addEventListener('input',()=>{{upd();clearTimeout(i._t);i._t=setTimeout(save,700)}});i.addEventListener('change',save);i.addEventListener('blur',save);
+ i.addEventListener('paste',()=>setTimeout(save,50))}});
+addEventListener('pagehide',()=>{{if(Object.keys(q).length&&navigator.sendBeacon)navigator.sendBeacon(API,new Blob([JSON.stringify(q)],{{type:'application/json'}}))}});
+fill();upd();
+fetch(API,{{cache:'no-store'}}).then(r=>r.ok?r.json():null).then(d=>{{if(!d||!d.links)return;for(const t in d.links)if(d.links[t]&&!S[t])S[t]=d.links[t];local();fill();upd()}}).catch(()=>{{}});
+}})()</script></body></html>"""
+write(f'{ROOT}/magazine-links/index.html',NL)
 open(f'{ROOT}/site.css','w').write(CSS)
 print('built')
 
