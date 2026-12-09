@@ -958,11 +958,13 @@ body.sky:not(.landed) .hint{display:flex!important;bottom:calc(16px + env(safe-a
 #ifx{position:fixed;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
 body.sky .hero .crown,body.sky .hero .globe{visibility:hidden}
 .hero .globe{position:absolute;left:6%;top:-3%;width:88%;aspect-ratio:1;z-index:0;pointer-events:none;opacity:0}
-body.sky.landed .hero .globe{animation:gdis 2.2s cubic-bezier(.4,0,.2,1) .15s both}
-@keyframes gdis{0%{opacity:1;transform:none;filter:none}55%{opacity:.55;transform:translateY(10%) scale(1.08,.42);filter:blur(1px)}100%{opacity:0;transform:translateY(16%) scale(1.25,.08);filter:blur(3px)}}.globe canvas,.skc canvas{display:block;width:100%;height:100%}
+body.sky.landed .hero .globe{animation:gfd 1.1s ease .1s both}
+@keyframes gfd{0%{opacity:1;transform:none}100%{opacity:0;transform:scale(.94)}}
+.globe canvas,.skc canvas{display:block;width:100%;height:100%}
+.hero .gfx{position:absolute;left:-45%;top:-25%;width:190%;height:150%;z-index:0;pointer-events:none}
 .skc{aspect-ratio:1}.skc canvas{filter:drop-shadow(0 26px 40px rgba(10,30,80,.35))}
 body.sky:not(.landed) .hero .belt{opacity:0!important}
-body.sky .hero .belt{transition:opacity 1.6s ease .7s}
+body.sky .hero .belt{transition:opacity 1.4s ease 1.3s}
 body.sky .hero .wrap{will-change:transform}
 .hero{z-index:1}
 @media (prefers-reduced-motion:reduce){.crown .gl,.crown .tw{animation:none}}
@@ -995,8 +997,24 @@ window.MAGlobe=(cv,t)=>{const w=cv.clientWidth;if(!w)return;const r=Math.min(2,d
  c.globalAlpha=1;const sp=c.createRadialGradient(cx-R*.45,cy-R*.5,0,cx-R*.45,cy-R*.5,R*.9);sp.addColorStop(0,'rgba(255,255,255,.22)');sp.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=sp;c.fillRect(cx-R,cy-R,2*R,2*R);
  const sh=c.createRadialGradient(cx+R*.35,cy+R*.4,R*.2,cx,cy,R*1.02);sh.addColorStop(0,'rgba(0,0,0,0)');sh.addColorStop(.7,'rgba(0,0,0,0)');sh.addColorStop(1,'rgba(2,8,24,.45)');c.fillStyle=sh;c.fillRect(cx-R,cy-R,2*R,2*R);c.restore();
  c.strokeStyle='rgba(170,210,255,.45)';c.lineWidth=1.2;c.beginPath();c.arc(cx,cy,R,0,7);c.stroke()};
-const hc=document.querySelector('.hero .globe canvas');if(!hc)return;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const loop=t=>{const B=document.body;if(!B.classList.contains('sky')||B.classList.contains('landed')){if(!B.dataset.sec||B.dataset.sec==='me')MAGlobe(hc,RM?0:t)}requestAnimationFrame(loop)};requestAnimationFrame(loop)})()</script>'''
+let lastT=0;
+const dots=(w,t)=>{const R=w*.42,cx=w/2,rot=t*0.00012,cr=Math.cos(rot),sr=Math.sin(rot),o=[];for(let i=0;i<N;i++){const x=X[i]*cr+Z[i]*sr,z=-X[i]*sr+Z[i]*cr,y=Y[i],y2=y*cT-z*sT,z2=y*sT+z*cT;if(z2>.02)o.push([cx+x*R,cx-y2*R,z2,x])}return o};
+const hc=document.querySelector('.hero .globe canvas');if(!hc)return;
+const gfx=document.querySelector('.hero .gfx');let job=0;
+window.MAGlobeStop=()=>{job++;if(gfx){const c=gfx.getContext('2d');c.clearRect(0,0,gfx.width,gfx.height)}};
+window.MAGlobeUnravel=()=>{if(!gfx)return;const me=++job;const halo=gfx.parentElement,hw=halo.clientWidth,hh=halo.clientHeight,gw=hc.clientWidth;if(!gw)return;
+ const W=gfx.clientWidth,Hh=gfx.clientHeight,r=Math.min(2,devicePixelRatio||1);gfx.width=W*r;gfx.height=Hh*r;const c=gfx.getContext('2d');c.setTransform(r,0,0,r,0,0);
+ const ox=hw*.45,oy=hh*.25,gx=hc.parentElement.offsetLeft+ox,gy=hc.parentElement.offsetTop+oy,ccx=hw*.5+ox,ccy=hh*.44+oy,rx=Math.min(480,hw*.72),ry=rx*.17,R=gw*.42;
+ const P=dots(gw,lastT).map(([x,y,f,ux])=>{const sx=gx+x,sy=gy+y,th=Math.PI*(.5-ux*.95)+(Math.random()-.5)*.5,dx=sx-(gx+gw/2),dy=sy-(gy+gw/2);
+  return{sx,sy,cx1:sx+dx*.55,cy1:sy+dy*.55-R*.15,th,d:.12+(1-f)*.35+Math.random()*.3,f,px:sx,py:sy}});
+ const t0=performance.now(),DUR=1.15,SPIN=.55;
+ const fr=now=>{if(me!==job)return;const T=(now-t0)/1000;c.clearRect(0,0,W,Hh);c.lineCap='round';let alive=0;
+  for(const p of P){const k=Math.min(1,Math.max(0,(T-p.d)/DUR));const e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;const th=p.th+Math.max(0,T-p.d-DUR*.6)*SPIN;
+   const tx=ccx+Math.cos(th)*rx,ty=ccy+Math.sin(th)*ry,u=1-e;const x=u*u*p.sx+2*u*e*p.cx1+e*e*tx,y=u*u*p.sy+2*u*e*p.cy1+e*e*ty;
+   const fade=Math.max(0,Math.min(1,(T-(p.d+DUR))/.9)),a=(.35+.65*p.f)*(1-fade);if(a<=0.01){p.px=x;p.py=y;continue}alive++;
+   c.strokeStyle=p.f>.55?`rgba(243,220,155,${a})`:`rgba(217,184,102,${a})`;c.lineWidth=Math.max(1.2,R*.016*(.6+.4*p.f));c.beginPath();c.moveTo(p.px,p.py);c.lineTo(x,y);c.stroke();p.px=x;p.py=y}
+  if(alive||T<.3)requestAnimationFrame(fr);else c.clearRect(0,0,W,Hh)};requestAnimationFrame(fr)};const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const loop=t=>{const B=document.body;if(!B.classList.contains('sky')||B.classList.contains('landed')){if(!B.dataset.sec||B.dataset.sec==='me'){lastT=RM?0:t;if(!B.classList.contains('landed')||getComputedStyle(hc.parentElement).opacity>0.01)MAGlobe(hc,lastT)}}else lastT=RM?0:t;requestAnimationFrame(loop)};requestAnimationFrame(loop)})()</script>'''
 INTRO_JS=r'''<script>(()=>{const ACH=__ACH__;const hero=document.getElementById('me'),halo=document.querySelector('.halo.seat'),crown=document.querySelector('.hero .globe'),wrap=hero&&hero.querySelector('.wrap');if(!hero||!halo||!crown)return;
 const path=location.pathname.replace(/\/+$/,'');if(path!=='')return;
 const B=document.body;B.classList.add('sky');
@@ -1033,8 +1051,8 @@ const render=t=>{const e=ease(p),vh=innerHeight,vw=innerWidth;
   el.style.transform=`translate(${px}px,${py}px) translate(-50%,-50%) scale(${sc})`;el.style.zIndex=z>0?5:3;el.style.visibility=landed?'hidden':'';el.style.opacity=((.55+.45*(z+1)/2)*(1-Math.max(0,(e-.85)/.15))).toFixed(3)});
  B.classList.toggle('skyon',e<1)};
 const tick=t=>{if(!onHero()){tp=1;p=1}const d=tp-p;p+=Math.abs(d)<.0005?d:d*.12;
- if(p>.999&&!landed){landed=true;B.classList.add('landed');crown.style.visibility='visible';hold=performance.now()+800}
- if(p<.99&&landed){landed=false;B.classList.remove('landed');crown.style.visibility=''}
+ if(p>.999&&!landed){landed=true;B.classList.add('landed');crown.style.visibility='visible';if(onHero()&&window.MAGlobeUnravel)MAGlobeUnravel();hold=performance.now()+800}
+ if(p<.99&&landed){landed=false;window.MAGlobeStop&&MAGlobeStop();B.classList.remove('landed');crown.style.visibility=''}
  render(t);requestAnimationFrame(tick)};requestAnimationFrame(tick);
 const onHero=()=>!B.dataset.sec||B.dataset.sec==='me';
 const want=d=>{if(!onHero())return false;if(d>0&&(tp<1||!landed||performance.now()<hold))return true;if(d<0&&tp>0)return true;return false};
@@ -1050,7 +1068,7 @@ home=f"""<div class="dots" id="dots"><a href="#me"></a><a href="#books"></a><a h
 <div id="track"><section class="scr hero" id="me"><div class="wrap"><div class="g"><div>
 <h1><span><i>Manuel R.</i></span><span><i>Aragon</i></span></h1>
 <div class="role rv">Tax specialist, author and founder of Aragon Tax Return Services.</div></div>
-<div class="halo seat">{BELT}<div class="globe" aria-hidden="true"><canvas></canvas></div><img class="me2" src="{B}/img/seated.webp" alt="Manuel R. Aragon" width="1000" height="1271" fetchpriority="high">
+<div class="halo seat">{BELT}<div class="globe" aria-hidden="true"><canvas></canvas></div><canvas class="gfx" aria-hidden="true"></canvas><img class="me2" src="{B}/img/seated.webp" alt="Manuel R. Aragon" width="1000" height="1271" fetchpriority="high">
 </div></div></div></section>
 <section class="scr libscr" id="books"><div class="wrap"><div class="lhead rv"><div class="k">The library</div><h2 class="ttl">Books</h2></div>
 <div class="lib"><div class="cabw"><span class="lhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 9.5a2 2 0 0 1 4 0V11"/><path d="M17 10.5a2 2 0 0 1 4 0V15a6 6 0 0 1-6 6h-2a6 6 0 0 1-4.8-2.4L5 15.5a2 2 0 0 1 3-2.6L9 14"/></svg><span><span class="hc">Click</span><span class="ht">Tap</span> a book to open</span></span><img class="cabi" src="{B}/img/cabinet.webp" alt="The Aragon Library" width="1286" height="844"><img class="cabi cabm" src="{B}/img/cabinet-m.webp" alt="" width="834" height="1158" loading="lazy"><div class="row">{''.join(f'<div class="cell">{b3(BOOKS[j])}</div>' for j in SHELF)}</div></div><div class="labels">{''.join(lab(BOOKS[j]) for j in SHELF)}</div></div></div></section>
