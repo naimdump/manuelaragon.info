@@ -341,6 +341,12 @@ def lab(b):
     return f'<div class="lb"><h3>{two.get(b[0],e(b[0]))}</h3><div>{st}</div><div>{lk}</div></div>'
 BOV_CSS=r"""
 .cell{cursor:pointer}
+.lib .row .cell:nth-child(1) .b3{transform:rotateY(12deg)!important}
+.lib .row .cell:nth-child(2) .b3{transform:rotateY(0deg)!important}
+.lib .row .cell:nth-child(3) .b3{transform:rotateY(-12deg)!important}
+.lib .row.row2 .cell:nth-child(1) .b3{transform:rotateY(0deg)!important}
+.lib .row .cell:hover .b3{transform:rotateY(0deg) translateY(-6px)!important}
+.lib .row .cell.on .b3{transform:none!important}
 .lib .row.row2{bottom:33%;--bw:calc(var(--cw)*.105)}
 .bov{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;gap:clamp(24px,5vw,72px);padding:24px;pointer-events:none}
 .bov::before{content:"";position:absolute;inset:0;background:rgba(242,245,250,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0;transition:opacity .4s ease;will-change:opacity}
