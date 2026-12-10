@@ -484,18 +484,27 @@ def mcov(m):
 def lazy(h,k):
     return h if k<6 else h.replace(' decoding="async"',' loading="lazy" decoding="async"')
 def rack():
-    return f'<div class="crw"><div class="crate"><img class="cb" src="{B}/img/crate-back.webp" alt="" width="1000" height="692">'+''.join(f'<div class="mz" data-i="{k}">{lazy(mcov(m),k)}</div>' for k,m in enumerate(MAGS))+f'<img class="cfr" src="{B}/img/crate-front.webp" alt="Magazine rack" width="1000" height="692"></div><div class="cnav"><button class="arr l" type="button" aria-label="Previous">{LA}</button><button class="key" type="button" aria-label="Open all magazines"><span class="kic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg></span><span>Open all</span></button><button class="arr r" type="button" aria-label="Next">{RA}</button></div></div>'
+    n=len(MAGS);h=(n+1)//2
+    def mz(k,m):
+        c=mcov(m)
+        if m.get('img'):c=c.replace(f'{B}/img/{m["img"]}',f'{B}/img/ms/{m["img"]}')
+        return f'<div class="mz" data-i="{k}">{c.replace(' decoding="async"',' loading="lazy" decoding="async"') if k%h>=6 else c}</div>'
+    rows=''.join(f'<div class="srow"><div class="trk">'+''.join(mz(k,MAGS[k]) for k in rng)+'</div></div><div class="shp"><i></i></div>' for rng in (range(0,h),range(h,n)))
+    return f'<div class="crw shv"><div class="wall">{rows}</div><div class="cnav"><button class="arr l" type="button" aria-label="Previous">{LA}</button><button class="key" type="button" aria-label="Open all magazines"><span class="kic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg></span><span>Open all</span></button><button class="arr r" type="button" aria-label="Next">{RA}</button></div></div>'
 RACK_CAP='<div class="rcap"><div class="in"><h3></h3><div class="s"></div><div class="l"></div></div></div>'
 RACK_JS="<script>(()=>{const M="+json.dumps([dict(t=m['t'],s=m['s'],u=m['u'],img=B+'/img/'+m['img'],c=MAGCAT.get(m['t'],'Business & Leadership')) for m in MAGS])+",X='"+EXT.replace("'","\\'")+"';"+r"""
 const SAFE=u=>typeof u==='string'&&/^https?:\/\/[^\s"'<>]+$/i.test(u)?u:'';
 try{const s=JSON.parse(localStorage.getItem('ma-cover-links')||'{}');M.forEach(m=>{if(!m.u&&SAFE(s[m.t]))m.u=SAFE(s[m.t])})}catch(e){}
 fetch('/api/cover-links',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.links)return;M.forEach(m=>{if(!m.u&&SAFE(d.links[m.t]))m.u=SAFE(d.links[m.t])});document.querySelectorAll('.crw').forEach(W=>W.refresh&&W.refresh())}).catch(()=>{});
 const POS=[[0,0,0,1],[-20,-12,-4,.95],[20,-21,4,.9],[-10,-28,-2,.86]];
-document.querySelectorAll('.crw').forEach(W=>{const cap=W.parentElement.querySelector('.rcap .in'),ms=[...W.querySelectorAll('.mz')];let order=ms.map((_,i)=>i);
- const place=()=>{order.forEach((idx,k)=>{const p=POS[Math.min(k,POS.length-1)],el=ms[idx];el.style.zIndex=40-k;el.style.transform=`translate(${p[0]}%,${p[1]}%) rotate(${p[2]}deg) scale(${p[3]})`;el.style.filter=k?`brightness(${1-k*.07})`:'none'});
+document.querySelectorAll('.crw').forEach(W=>{const cap=W.parentElement.querySelector('.rcap .in'),ms=[...W.querySelectorAll('.mz')];let order=ms.map((_,i)=>i);const SH=W.classList.contains('shv'),TR=[...W.querySelectorAll('.trk')];let off=0;
+ const shMax=()=>Math.max(0,...TR.map(t=>t.scrollWidth-t.parentElement.clientWidth));
+ const shSet=v=>{off=Math.max(0,Math.min(shMax(),v));TR.forEach(t=>t.style.transform=`translateX(${-Math.min(off,Math.max(0,t.scrollWidth-t.parentElement.clientWidth))}px)`);W.querySelector('.arr.l').disabled=off<=0;W.querySelector('.arr.r').disabled=off>=shMax()-1};
+ if(SH){let sx=null,so=0;TR.forEach(t=>{const r=t.parentElement;r.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;so=off;TR.forEach(x=>x.style.transition='none')},{passive:true});r.addEventListener('touchmove',e=>{if(sx===null)return;const d=e.touches[0].clientX-sx;if(Math.abs(d)>6){e.stopPropagation();shSet(so-d)}},{passive:true});r.addEventListener('touchend',()=>{sx=null;TR.forEach(x=>x.style.transition='')});r.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();e.stopPropagation();TR.forEach(x=>x.style.transition='none');shSet(off+e.deltaX);clearTimeout(r._t);r._t=setTimeout(()=>TR.forEach(x=>x.style.transition=''),120)}},{passive:false})});addEventListener('resize',()=>shSet(off))}
+ const place=()=>{if(SH){const m=M[order[0]];if(cap){cap.querySelector('h3').textContent=m.t;cap.querySelector('.s').textContent=m.s;cap.querySelector('.l').innerHTML=m.u?`<a href="${m.u}" target="_blank" rel="noopener">Read the feature${X}</a>`:''}return}order.forEach((idx,k)=>{const p=POS[Math.min(k,POS.length-1)],el=ms[idx];el.style.zIndex=40-k;el.style.transform=`translate(${p[0]}%,${p[1]}%) rotate(${p[2]}deg) scale(${p[3]})`;el.style.filter=k?`brightness(${1-k*.07})`:'none'});
   const m=M[order[0]];cap.classList.add('sw');setTimeout(()=>{cap.querySelector('h3').textContent=m.t;cap.querySelector('.s').textContent=m.s;cap.querySelector('.l').innerHTML=m.u?`<a href="${m.u}" target="_blank" rel="noopener">Read the feature${X}</a>`:'';cap.classList.remove('sw')},200)};
  const front=i=>{order=[i,...order.filter(x=>x!==i)];place()};
- W.refresh=()=>place();W.go=d=>{if(d>0)order.push(order.shift());else order.unshift(order.pop());place()};
+ W.refresh=()=>place();W.go=d=>{if(SH){const r=TR[0].parentElement;shSet(off+d*r.clientWidth*.8);return}if(d>0)order.push(order.shift());else order.unshift(order.pop());place()};
  const MV=document.createElement('div');MV.className='mov';MV.innerHTML='<button class="x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button><div class="mrow"><button class="ma l" type="button" aria-label="Previous">'+W.querySelector('.arr.l').innerHTML+'</button><div class="mst"><div class="mbk"><img alt=""><i class="sp"></i><i class="gl"></i></div></div><button class="ma r" type="button" aria-label="Next">'+W.querySelector('.arr.r').innerHTML+'</button></div><div class="minf"><h3></h3><div class="s"></div><div class="l"></div></div>';document.body.appendChild(MV);
  const GV=document.createElement('div');GV.className='mgv';
  const ORD=['Business & Leadership','Finance & Wealth','Lifestyle & Culture','News & World','Hollywood & Entertainment'];const cats=[...ORD.filter(c=>M.some(m=>m.c===c)),...new Set(M.map(m=>m.c).filter(c=>!ORD.includes(c)))];
@@ -531,8 +540,8 @@ document.querySelectorAll('.crw').forEach(W=>{const cap=W.parentElement.querySel
  addEventListener('keydown',e=>{if(!MV.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
  MV.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=MV.getBoundingClientRect();bk.parentElement.style.setProperty('--ry',((e.clientX/r.width)-.5)*16+'deg');bk.parentElement.style.setProperty('--rx',(.5-(e.clientY/r.height))*10+'deg')});
  let tx=null;MV.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});MV.addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>45)step(d<0?1:-1)});
- ms.forEach((el,i)=>el.onclick=()=>{front(i);KB.classList.add('turn');setTimeout(()=>openGrid(i),380)});
- W.querySelector('.arr.r').onclick=()=>W.go(1);W.querySelector('.arr.l').onclick=()=>W.go(-1);place()})})()</script>"""
+ ms.forEach((el,i)=>el.onclick=()=>{if(SH){front(i);open(i);return}front(i);KB.classList.add('turn');setTimeout(()=>openGrid(i),380)});
+ W.querySelector('.arr.r').onclick=()=>W.go(1);W.querySelector('.arr.l').onclick=()=>W.go(-1);place();if(SH)requestAnimationFrame(()=>shSet(0))})})()</script>"""
 WALL_CSS=r"""
 .wallw{--fw:clamp(70px,min(11vw,14.5svh),150px);display:grid;grid-template-columns:repeat(4,var(--fw));column-gap:calc(var(--fw)*.34);row-gap:calc(var(--fw)*.46);justify-content:center;padding-top:calc(var(--fw)*.24)}
 .fr{position:relative;width:var(--fw);aspect-ratio:5/6;cursor:pointer;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
@@ -722,6 +731,22 @@ document.querySelectorAll('.wallw').forEach(w=>{const cap=w.parentElement.queryS
  const pick=i=>{fr.forEach((x,k)=>x.classList.toggle('on',k===i));w.dataset.i=i;cap.classList.add('sw');setTimeout(()=>{cap.querySelector('h3').textContent=A[i][0];cap.querySelector('.s').textContent=A[i][1];cap.querySelector('.l').innerHTML='';cap.classList.remove('sw')},200)};
  fr.forEach((x,k)=>x.onclick=()=>pick(k));w.pick=pick;pick(0)})})()</script>"""
 RACK_CSS+=CRATE_CSS
+RACK_CSS+=r'''
+.shv{--mh:clamp(118px,min(21svh,15vw),205px);width:100%;max-width:1120px;margin:0 auto}
+.shv .wall{--pd:clamp(14px,2.4vw,28px);position:relative;width:100%;padding:clamp(14px,2.4svh,24px) var(--pd) 0;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,rgba(26,10,2,.42),rgba(26,10,2,.58)),url(/manuel-aragon/img/desk.webp) center/cover;box-shadow:inset 0 0 0 1px rgba(255,220,170,.08),inset 0 40px 70px -20px rgba(0,0,0,.55),0 34px 60px -30px rgba(60,25,5,.65)}
+.shv .srow{position:relative;overflow:hidden;padding-top:clamp(10px,2svh,22px);touch-action:pan-y}
+.shv .srow::before{content:"";position:absolute;left:8%;right:8%;top:0;height:60%;background:radial-gradient(50% 60% at 50% 0,rgba(255,190,110,.32),transparent 75%);pointer-events:none}
+.shv .trk{position:relative;display:flex;align-items:flex-end;gap:clamp(12px,1.8vw,24px);height:var(--mh);padding:0 6px;transition:transform .7s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.shv .mz{position:relative;flex:none;height:100%;aspect-ratio:3/4;cursor:pointer;transform-origin:50% 100%;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.shv .mz .mcov{height:100%;width:100%;box-shadow:0 1px 1px rgba(0,0,0,.3),6px 10px 16px rgba(0,0,0,.45)}
+.shv .mz:hover{transform:translateY(-10px) rotate(-1.2deg)}
+.shv .shp{position:relative;z-index:2;height:clamp(12px,1.7svh,18px);margin-left:calc(-1*var(--pd));width:calc(100% + 2*var(--pd));background:linear-gradient(180deg,#D29A62 0,#B07A47 30%,#8A5A30 70%,#6A4222);box-shadow:0 12px 20px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,228,185,.55)}
+.shv .shp i{position:absolute;left:0;right:0;top:100%;height:clamp(10px,1.6svh,16px);background:linear-gradient(180deg,rgba(0,0,0,.35),transparent)}
+.shv .srow+.shp+.srow{margin-top:clamp(6px,1svh,10px)}
+.shv .cnav{margin-top:clamp(14px,2.4svh,24px);justify-content:center}
+.shv .arr:disabled{opacity:.35;cursor:default}
+@media(max-width:820px){.shv{--mh:clamp(110px,22svh,170px)}.shv .wall{border-radius:16px}}
+'''
 RACK_CSS+=r"""
 .crw .cnav{align-items:center}
 .crw .key{height:46px;padding:0 16px 0 5px;border-radius:var(--rad);border:0;display:inline-flex;align-items:center;gap:9px;background:var(--navy,#0B2350);color:#fff;font:600 14px var(--sans);cursor:pointer;box-shadow:0 10px 22px rgba(11,35,80,.25);transition:transform .15s}
