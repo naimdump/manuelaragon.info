@@ -99,7 +99,12 @@ function demoDB(){
   async like(pid,on){const p=S.posts.find(p=>p.id===pid);p.liked=on;save()}
  }}
 
-const DB=(CFG.url&&CFG.key&&window.supabase)?supaDB():demoDB();
+function staticDB(){
+ let P=null;const get=async()=>{if(P)return P;try{const r=await fetch('/community/posts.json',{cache:'no-cache'});P=r.ok?await r.json():{}}catch(e){P={}}return P};
+ return{demo:false,stat:true,async user(){return null},async profile(){return null},async isMember(){return false},async isAdmin(){return false},async counts(){return{}},
+  async publicPosts(c){const d=await get();return(d[c]||[]).map((p,i)=>({id:i+1,kind:p.kind||'update',body:p.body,pinned:!!p.pinned,at:p.date?Date.parse(p.date):Date.now(),name:'Manuel R. Aragon'})).sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||b.at-a.at)}}}
+const SIGNUP=!!(CFG.url&&CFG.key);
+const DB=(CFG.url&&CFG.key&&window.supabase)?supaDB():staticDB();
 
 /* ---------- sign-in sheet ---------- */
 function sheet(onDone){
@@ -141,11 +146,11 @@ async function hub(){
  const ORD=['your-past-is-a-lesson','the-tax-perspective','success-dna'].filter(k=>BOOKS[k]).concat(Object.keys(BOOKS).filter(k=>!['your-past-is-a-lesson','the-tax-perspective','success-dna'].includes(k)));
  root.innerHTML=`${DB.demo?'<div class="pv">Preview with sample posts. Sign-in goes live once the database is connected.</div>':''}
  <section class="hh"><div class="k">Reader communities</div><h1>A community for every book</h1><p>Each of Manuel’s books has its own free space to ask questions, get weekly lessons and grow with other readers.</p>
- <div class="host"><img src="/your-past-is-a-lesson/manuel.jpg" alt=""><div><b>Hosted by Manuel R. Aragon</b><small>Free to join · Sign in with your email</small></div></div></section>
+ <div class="host"><img src="/your-past-is-a-lesson/manuel.jpg" alt=""><div><b>Hosted by Manuel R. Aragon</b><small>${SIGNUP?'Free to join · Sign in with your email':'Free · Member sign-up opens soon'}</small></div></div></section>
  <div class="how">${[['q','Ask Manuel','Post a question. Manuel answers.'],['tip','Weekly lessons','Tips and action steps every week.'],['chat','Reader posts','Share progress with other readers.']].map(([i,t,d])=>`<div class="hw"><span class="hi">${ic(i)}</span><div><b>${t}</b><small>${d}</small></div></div>`).join('')}</div>
  <div class="lt"><h2>Choose your book</h2><span>${ORD.length} communities</span></div>
  <div class="bl">${ORD.map(s=>{const b=BOOKS[s];return`<article class="card br"><a class="cv" href="/community/${s}/" tabindex="-1" aria-hidden="true"><img src="${b.cover}" alt=""></a><div class="tx"><div class="k">Community for this book</div><h2><a href="/community/${s}/">${esc(b.name)}</a></h2><p>${esc(b.about)}</p><ul>${b.perks.map(x=>`<li>${ic('check')}${esc(x)}</li>`).join('')}</ul></div><div class="go"><span class="ct2" data-c="${s}">&nbsp;</span><a class="btn" href="/community/${s}/">Open community ${ic('arrow')}</a></div></article>`}).join('')}</div>`;
- const c=await DB.counts().catch(()=>({}));document.querySelectorAll('[data-c]').forEach(e=>{const n=c[e.dataset.c]||0;e.textContent=n?plural(n,'member'):'Be one of the first members'});
+ const c=await DB.counts().catch(()=>({}));document.querySelectorAll('[data-c]').forEach(e=>{const n=c[e.dataset.c]||0;e.textContent=n?plural(n,'member'):(SIGNUP?'Be one of the first members':'Sign-up opens soon')});
  headerMe();
 }
 
@@ -163,6 +168,7 @@ async function community(slug){
  async function counts(){const c=await DB.counts().catch(()=>({}));const n=c[slug]||0;$('#mc').textContent=n>=10?plural(n,'member'):'Reader community'}
  async function refreshUser(){u=await DB.user();prof=u&&await DB.profile();mem=!!(u&&prof)&&await DB.isMember(slug);adm=!!u&&await DB.isAdmin();if(adm)mem=true;headerMe()}
  function render(){
+  if(!SIGNUP){$('#act').innerHTML='<span class="soonp"><i></i>Member sign-up opens soon</span>';return}
   $('#act').innerHTML=mem?'':`<button class="btn gold" id="jn">Join free</button>`;
   if(!mem)$('#jn').onclick=startJoin;
  }
@@ -199,10 +205,10 @@ async function community(slug){
    <div class="sec"><h2>From Manuel</h2><span class="mut">Open to everyone</span></div><div class="list" id="pub"><div class="sk"></div></div>
    <div class="sec"><h2>Member posts</h2><span class="mut">Members only</span></div>
    <div class="lockwrap"><div class="ghost" aria-hidden="true">${[['Reader','Day 30 of my new habit. One task every single day.'],['Reader','How do I say no without feeling guilty?']].map(([n,t])=>`<div class="card post"><div class="hd"><div class="av">R</div><div class="who"><b>${n}</b><small>today</small></div></div><p class="bd">${t}</p></div>`).join('')}</div>
-   <div class="card lockc"><div class="ic">${ic('lock')}</div><h3>Join free to read and post</h3><p>Name and email. No password.</p><button class="btn gold" id="jn2">Join free</button>${u?'':'<button class="lnk2" id="si">Already joined? Sign in</button>'}</div></div>`;
-   $('#jn2').onclick=startJoin;const si=$('#si');if(si)si.onclick=()=>sh.signin();
+   ${SIGNUP?`<div class="card lockc"><div class="ic">${ic('lock')}</div><h3>Join free to read and post</h3><p>Name and email. No password.</p><button class="btn gold" id="jn2">Join free</button>${u?'':'<button class="lnk2" id="si">Already joined? Sign in</button>'}</div>`:`<div class="card lockc"><div class="ic">${ic('lock')}</div><h3>Member posts open soon</h3><p>Sign-up is on the way. Soon you can join with your name and email to post and ask Manuel questions.</p></div>`}</div>`;
+   if($('#jn2'))$('#jn2').onclick=startJoin;const si=$('#si');if(si)si.onclick=()=>sh.signin();
    const pub=await DB.publicPosts(slug).catch(()=>[]);const P=$('#pub');if(!P)return;
-   P.innerHTML=pub.length?pub.map(p=>`<article class="card post${p.kind==='tip'?' tipc':''}${p.pinned?' pinc':''}"><div class="hd"><div class="av adm">MA</div><div class="who"><b>${esc(p.name)} <span class="tag au">Author</span>${p.kind==='tip'?`<span class="tag tip">${ic('tip')}Tip</span>`:''}</b><small>${ago(p.at)}</small></div></div><p class="bd">${esc(p.body)}</p></article>`).join(''):`<div class="card empty"><h3>First lesson coming soon</h3><p>Join now and you’ll see it the day it’s posted.</p></div>`;
+   P.innerHTML=pub.length?pub.map(p=>`<article class="card post${p.kind==='tip'?' tipc':''}${p.pinned?' pinc':''}"><div class="hd"><div class="av adm">MA</div><div class="who"><b>${esc(p.name)} <span class="tag au">Author</span>${p.kind==='tip'?`<span class="tag tip">${ic('tip')}Tip</span>`:''}</b><small>${ago(p.at)}</small></div></div><p class="bd">${esc(p.body)}</p></article>`).join(''):`<div class="card empty"><h3>First lesson coming soon</h3><p>${SIGNUP?'Join now and you’ll see it the day it’s posted.':'Manuel’s first post will appear here. Check back soon.'}</p></div>`;
    return}
   M.innerHTML=composer()+'<div class="list" id="ls"><div class="sk"></div><div class="sk"></div></div><div class="more" id="mo"></div>';
   const tx=$('#tx');if(tx){grow(tx);const ps=$('#ps');tx.addEventListener('input',()=>ps.disabled=!tx.value.trim());
