@@ -732,8 +732,10 @@ document.querySelectorAll('.wallw').forEach(w=>{const cap=w.parentElement.queryS
  fr.forEach((x,k)=>x.onclick=()=>pick(k));w.pick=pick;pick(0)})})()</script>"""
 RACK_CSS+=CRATE_CSS
 RACK_CSS+=r'''
+#magazines{background:linear-gradient(180deg,rgba(28,10,2,.30),rgba(28,10,2,.52)),radial-gradient(ellipse 120% 90% at 50% 45%,transparent 45%,rgba(10,3,0,.55) 100%),#2A1206 url(/manuel-aragon/img/desk.webp) center/cover no-repeat}
+body[data-sec=magazines] .hint{color:#EBD9BE}body[data-sec=magazines] .hint i{background:rgba(255,235,205,.25)}body[data-sec=magazines] .hint i::after{background:#F2D7A8}
 .shv{--mh:clamp(118px,min(21svh,15vw),205px);width:100%;max-width:1120px;margin:0 auto}
-.shv .wall{--pd:clamp(14px,2.4vw,28px);position:relative;width:100%;padding:clamp(14px,2.4svh,24px) var(--pd) 0;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,rgba(26,10,2,.42),rgba(26,10,2,.58)),url(/manuel-aragon/img/desk.webp) center/cover;box-shadow:inset 0 0 0 1px rgba(255,220,170,.08),inset 0 40px 70px -20px rgba(0,0,0,.55),0 34px 60px -30px rgba(60,25,5,.65)}
+.shv .wall{--pd:0px;position:relative;width:100%;padding:0}
 .shv .srow{position:relative;overflow:hidden;padding-top:clamp(10px,2svh,22px);touch-action:pan-y}
 .shv .srow::before{content:"";position:absolute;left:8%;right:8%;top:0;height:60%;background:radial-gradient(50% 60% at 50% 0,rgba(255,190,110,.32),transparent 75%);pointer-events:none}
 .shv .trk{position:relative;display:flex;align-items:flex-end;gap:clamp(12px,1.8vw,24px);height:var(--mh);padding:0 6px;transition:transform .7s cubic-bezier(.2,.8,.2,1);will-change:transform}
@@ -745,7 +747,7 @@ RACK_CSS+=r'''
 .shv .srow+.shp+.srow{margin-top:clamp(6px,1svh,10px)}
 .shv .cnav{margin-top:clamp(14px,2.4svh,24px);justify-content:center}
 .shv .arr:disabled{opacity:.35;cursor:default}
-@media(max-width:820px){.shv{--mh:clamp(110px,22svh,170px)}.shv .wall{border-radius:16px}}
+@media(max-width:820px){.shv{--mh:clamp(120px,24svh,190px)}}
 '''
 RACK_CSS+=r"""
 .crw .cnav{align-items:center}
@@ -1128,7 +1130,7 @@ home=f"""<div class="dots" id="dots"><a href="#me"></a><a href="#books"></a><a h
 <section class="scr libscr" id="books"><div class="wrap"><div class="lhead rv"><div class="k">The library</div><h2 class="ttl">Books</h2></div>
 <div class="lib"><div class="cabw"><span class="lhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 9.5a2 2 0 0 1 4 0V11"/><path d="M17 10.5a2 2 0 0 1 4 0V15a6 6 0 0 1-6 6h-2a6 6 0 0 1-4.8-2.4L5 15.5a2 2 0 0 1 3-2.6L9 14"/></svg><span><span class="hc">Click</span><span class="ht">Tap</span> a book to open</span></span><img class="cabi" src="{B}/img/cabinet2.webp" alt="The Aragon Library" width="1286" height="844"><img class="cabi cabm" src="{B}/img/cabinet2-m.webp" alt="" width="834" height="1158" loading="lazy"><div class="row">{''.join(f'<div class="cell">{b3(BOOKS[j])}</div>' for j in SHELF[:3])}</div><div class="row row2">{''.join(f'<div class="cell">{b3(BOOKS[j])}</div>' for j in SHELF[3:])}</div></div><div class="labels">{''.join(lab(BOOKS[j]) for j in SHELF)}</div></div></div></section>
 <section class="scr libscr" id="awards"><div class="wrap"><div class="lib">{aw3("h",True)}</div></div></section>
-<section class="scr libscr" id="magazines"><div class="wrap"><div class="lib mlib">{RACK_CAP}{rack()}</div></div></section>{CMSEC}<!--INFOSEC-->
+<section class="scr libscr" id="magazines"><div class="wrap"><div class="lib mlib">{rack()}</div></div></section>{CMSEC}<!--INFOSEC-->
 
 </div>
 <div class="hint"><i></i>Scroll</div>
