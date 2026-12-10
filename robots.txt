@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /magazine-links/
+
+Sitemap: https://manuelraragon.com/sitemap.xml

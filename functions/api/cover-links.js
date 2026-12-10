@@ -3,7 +3,7 @@ const TITLES = new Set(["Finance Republic", "Business", "Hollywood", "America Jo
 const KEY = 'cover-links';
 const json = (d, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 export async function onRequestGet({ env }) {
-  if (!env.COVER_LINKS) return json({ error: 'storage not set up' }, 503);
+  if (!env.COVER_LINKS) return json({ links: {} });
   return json({ links: (await env.COVER_LINKS.get(KEY, 'json')) || {} });
 }
 export async function onRequestPost({ request, env }) {

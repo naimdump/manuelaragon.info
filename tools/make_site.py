@@ -215,10 +215,10 @@ def page(title,desc,body,extra_css='',active=''):
 <meta name="description" content="{e(desc)}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Manuel R. Aragon"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="https://manuelraragon.com/"><meta property="og:image" content="https://manuelraragon.com/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manuel R. Aragon, tax specialist and author">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Manuel R. Aragon"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="https://manuelraragon.com/og.jpg">
-<meta name="robots" content="noindex,nofollow">
+<meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://manuelraragon.com/">
 <meta name="theme-color" content="#F2F5FA">
 {SFX_JS}
-<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><script type="application/ld+json">{{"@context":"https://schema.org","@type":"Person","name":"Manuel R. Aragon","url":"https://manuelraragon.com/","image":"https://manuelraragon.com/og.jpg","jobTitle":"Tax specialist, author and founder","worksFor":{{"@type":"Organization","name":"Aragon Tax Return Services"}}}}</script>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><script type="application/ld+json">{{"@context":"https://schema.org","@graph":[{{"@type":"Person","@id":"https://manuelraragon.com/#person","name":"Manuel R. Aragon","alternateName":["Manuel Aragon","Manuel Robert Aragon","Manuel R Aragon","Manuel Aragón"],"givenName":"Manuel","additionalName":"Robert","familyName":"Aragon","url":"https://manuelraragon.com/","image":"https://manuelraragon.com/og.jpg","description":"Manuel Robert Aragon (Manuel R. Aragon) is a tax specialist, author and founder of Aragon Tax Return Services.","jobTitle":"Tax Specialist, Author and Founder","worksFor":{{"@type":"Organization","name":"Aragon Tax Return Services","url":"https://aragontaxreturnservices.com/"}},"award":["#1 Global Tax Specialist 2026","Honorary Doctorate in Finance","Marquis Who\u2019s Who Inductee","IAOTP Top Tax Specialist"],"sameAs":["https://aragontaxreturnservices.com/"]}},{{"@type":"WebSite","@id":"https://manuelraragon.com/#website","url":"https://manuelraragon.com/","name":"Manuel R. Aragon","alternateName":["Manuel Aragon","Manuel Robert Aragon"],"about":{{"@id":"https://manuelraragon.com/#person"}}}}]}}</script>
 <link rel="preload" href="{B}/fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{B}/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{B}/fonts/fonts.css">
@@ -905,7 +905,7 @@ header{position:fixed;left:0;right:0;background:transparent;border:0;-webkit-bac
 .marq div{display:flex;gap:44px;width:max-content;animation:mq 40s linear infinite;font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(11,35,80,.4)}
 .marq span::after{content:"✦";margin-left:44px;color:var(--amber)}
 @keyframes mq{to{transform:translateX(-50%)}}
-.hint{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:9;font:600 10.5px var(--sans);letter-spacing:.2em;padding-left:.2em;text-transform:uppercase;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:8px}
+.hint{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:9;font:600 12px var(--sans);letter-spacing:.2em;padding-left:.2em;text-transform:uppercase;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:8px}
 .hint{transition:opacity .3s}@media(max-width:820px){body[data-sec=awards] .hint{opacity:0}}
 .hint i{width:1.5px;height:22px;background:rgba(11,35,80,.18);position:relative;overflow:hidden}
 .hint i::after{content:"";position:absolute;left:0;right:0;top:-40%;height:40%;background:var(--navy);animation:hint 1.6s ease-in-out infinite}
@@ -947,6 +947,7 @@ header{position:fixed;left:0;right:0;background:transparent;border:0;-webkit-bac
 .crown .tw{position:absolute;left:var(--x);top:var(--y);width:11%;aspect-ratio:1;margin:-5.5% 0 0 -5.5%;background:radial-gradient(circle,#fff 0 6%,rgba(255,255,255,.0) 7%),conic-gradient(from 0deg,transparent 0 40deg,#fff 45deg,transparent 50deg 130deg,#fff 135deg,transparent 140deg 220deg,#fff 225deg,transparent 230deg 310deg,#fff 315deg,transparent 320deg);-webkit-mask:radial-gradient(circle,#000 0 20%,transparent 52%);mask:radial-gradient(circle,#000 0 20%,transparent 52%);opacity:0;animation:ctw 2.8s ease-in-out var(--d) infinite;filter:drop-shadow(0 0 3px #fff)}
 @keyframes ctw{0%,100%{opacity:0;transform:scale(.2) rotate(0)}12%{opacity:1;transform:scale(1) rotate(45deg)}26%{opacity:0;transform:scale(.3) rotate(90deg)}}
 #sky{position:fixed;left:0;right:0;top:0;height:200vh;z-index:0;pointer-events:none;will-change:transform;background:linear-gradient(180deg,#3F86D6 0%,#79B3EA 22%,#B9DBF5 40%,#E4F0FA 52%,#F7F9FC 62%,#F7F9FC 100%)}
+#sky .skn{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 12vh);text-align:center;color:#fff;text-shadow:0 2px 18px rgba(11,35,80,.35)}#sky .skn span{display:block;font:700 clamp(34px,5vw,58px)/1.05 var(--serif);letter-spacing:-.01em}#sky .skn small{display:block;margin-top:10px;font:600 clamp(12px,1.4vw,15px)/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.92}
 #sky canvas{position:absolute;left:0;top:0;width:100%;height:100vh;-webkit-mask-image:linear-gradient(#000 55%,transparent 100%);mask-image:linear-gradient(#000 55%,transparent 100%)}
 body.sky:not(.landed) .hint{display:flex!important;bottom:calc(16px + env(safe-area-inset-bottom));color:var(--navy)}
 .skc{position:fixed;left:0;top:0;z-index:4;pointer-events:none;will-change:transform;transform-origin:55.94% 73.02%}
@@ -954,7 +955,7 @@ body.sky:not(.landed) .hint{display:flex!important;bottom:calc(16px + env(safe-a
 .skc .gl{position:absolute;inset:0;-webkit-mask:url(/manuel-aragon/img/crown-back.webp) center/100% 100% no-repeat;mask:url(/manuel-aragon/img/crown-back.webp) center/100% 100% no-repeat;background:linear-gradient(110deg,transparent 40%,rgba(255,250,215,.85) 50%,transparent 60%) 0 0/300% 100% no-repeat;animation:cgl 3.6s ease-in-out infinite;mix-blend-mode:screen}
 .skp{position:fixed;left:0;top:0;z-index:3;pointer-events:none;white-space:nowrap;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.9);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);box-shadow:0 10px 26px rgba(20,50,110,.22),inset 0 1px 0 #fff;font:600 13.5px/1 var(--sans);color:var(--navy);will-change:transform,opacity}
 .skp b{color:var(--gold);font-weight:800;margin-right:6px}
-@media(max-width:820px){.skp{font-size:11.5px;padding:8px 12px}}
+@media(max-width:820px){.skp{font-size:12px;padding:8px 12px}}
 #ifx{position:fixed;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
 body.sky .hero .crown,body.sky .hero .globe{visibility:hidden}
 .hero .globe{position:absolute;left:6%;top:-3%;width:88%;aspect-ratio:1;z-index:0;pointer-events:none}
@@ -991,7 +992,8 @@ window.MAGlobe=(cv,t,m=0)=>{const L=(a,b)=>a+(b-a)*m,q=1-m;const w=cv.clientWidt
  for(let la=-60;la<=60;la+=30){const y=Math.sin(la*D),k=Math.cos(la*D);c.beginPath();c.ellipse(cx,cy-(y*cT)*R,k*R,Math.abs(k*sT)*R,0,0,7);c.stroke()}
  const rot=t*0.00012;for(let m=0;m<12;m++){const a=rot+m*Math.PI/6;c.beginPath();for(let k=0;k<=40;k++){const la=-Math.PI/2+k*Math.PI/40,x=Math.cos(la)*Math.sin(a),y=Math.sin(la),z=Math.cos(la)*Math.cos(a),y2=y*cT-z*sT,z2=y*sT+z*cT;if(z2<0){c.moveTo(cx+x*R,cy-y2*R);continue}c.lineTo(cx+x*R,cy-y2*R)}c.stroke()}
  const cr=Math.cos(rot),sr=Math.sin(rot),dr=Math.max(.9,R*.0105);
- for(let i=0;i<N;i++){const x=X[i]*cr+Z[i]*sr,z=-X[i]*sr+Z[i]*cr,y=Y[i],y2=y*cT-z*sT,z2=y*sT+z*cT;if(z2<=0.02||q<.01)continue;const f=z2;c.globalAlpha=(.25+.75*f)*q;c.fillStyle=f>.55?'#F3DC9B':'#D9B866';c.beginPath();c.arc(cx+x*R,cy-y2*R,dr*(.55+.45*f),0,7);c.fill()}
+ if(q>=.01){const BK=[[],[]];for(let b=0;b<5;b++){BK[0].push(new Path2D());BK[1].push(new Path2D())}for(let i=0;i<N;i++){const x=X[i]*cr+Z[i]*sr,z=-X[i]*sr+Z[i]*cr,y=Y[i],y2=y*cT-z*sT,z2=y*sT+z*cT;if(z2<=0.02)continue;const f=z2,b=Math.min(4,(f*5)|0),px=cx+x*R,py=cy-y2*R,rr=dr*(.55+.45*f),pt=BK[f>.55?1:0][b];pt.moveTo(px+rr,py);pt.arc(px,py,rr,0,6.2832)}
+ for(let k=0;k<2;k++){c.fillStyle=k?'#F3DC9B':'#D9B866';for(let b=0;b<5;b++){c.globalAlpha=(.25+.75*(b+.5)/5)*q;c.fill(BK[k][b])}}}
  c.globalAlpha=1;const sp=c.createRadialGradient(cx-R*.45,cy-R*.5,0,cx-R*.45,cy-R*.5,R*.9);sp.addColorStop(0,`rgba(255,255,255,${.22*q})`);sp.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=sp;c.fillRect(cx-R,cy-R,2*R,2*R);
  const sh=c.createRadialGradient(cx+R*.35,cy+R*.4,R*.2,cx,cy,R*1.02);sh.addColorStop(0,'rgba(0,0,0,0)');sh.addColorStop(.7,'rgba(0,0,0,0)');sh.addColorStop(1,`rgba(2,8,24,${.45*q})`);c.fillStyle=sh;c.fillRect(cx-R,cy-R,2*R,2*R);c.restore();
  c.strokeStyle=`rgba(${L(170,11)|0},${L(210,35)|0},${L(255,80)|0},${L(.45,.22)})`;c.lineWidth=L(1.2,1.4);c.beginPath();c.arc(cx,cy,R,0,7);c.stroke()};
@@ -1013,19 +1015,19 @@ window.MAGlobeUnravel=()=>{if(!gfx)return;const me=++job;const halo=gfx.parentEl
    c.strokeStyle=p.f>.55?`rgba(243,220,155,${a})`:`rgba(217,184,102,${a})`;c.lineWidth=Math.max(1.2,R*.016*(.6+.4*p.f));c.beginPath();c.moveTo(p.px,p.py);c.lineTo(x,y);c.stroke();p.px=x;p.py=y}
   if(alive||T<.3)requestAnimationFrame(fr);else c.clearRect(0,0,W,Hh)};requestAnimationFrame(fr)};const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const loop=t=>{const B=document.body,sky=B.classList.contains('sky'),ld=B.classList.contains('landed');lastT=RM?0:t;
- if(!B.dataset.sec||B.dataset.sec==='me'){let m=1;if(sky){if(ld){if(!la)la=t;const k=Math.min(1,(t-la)/1400);m=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2}else{la=0;m=0}}MAGlobe(hc,lastT,m)}
+ if((!B.dataset.sec||B.dataset.sec==='me')&&!(sky&&!ld)){let m=1;if(sky){if(ld){if(!la)la=t;const k=Math.min(1,(t-la)/1400);m=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2}else{la=0;m=0}}MAGlobe(hc,lastT,m)}
  requestAnimationFrame(loop)};requestAnimationFrame(loop)})()</script>'''
 INTRO_JS=r'''<script>(()=>{const ACH=__ACH__;const hero=document.getElementById('me'),halo=document.querySelector('.halo.seat'),crown=document.querySelector('.hero .globe'),wrap=hero&&hero.querySelector('.wrap');if(!hero||!halo||!crown)return;
 const path=location.pathname.replace(/\/+$/,'');if(path!=='')return;
 const B=document.body;B.classList.add('sky');
-const sky=document.createElement('div');sky.id='sky';sky.innerHTML='<canvas></canvas>';B.prepend(sky);
+const sky=document.createElement('div');sky.id='sky';sky.innerHTML='<canvas></canvas><div class="skn"><span>Manuel R. Aragon</span><small>Tax specialist · Author · Founder</small></div>';B.prepend(sky);
 const scv=sky.querySelector('canvas');
-const clouds=()=>{const w=innerWidth,h=innerHeight,r=Math.min(2,devicePixelRatio||1);scv.width=w*r;scv.height=h*r;const c=scv.getContext('2d');c.setTransform(r,0,0,r,0,0);let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const clouds=()=>{const w=innerWidth,h=innerHeight,r=.4;scv.width=Math.ceil(w*r);scv.height=Math.ceil(h*r);const c=scv.getContext('2d');c.setTransform(r,0,0,r,0,0);let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
  const g=c.createRadialGradient(w*.78,h*.14,0,w*.78,h*.14,w*.5);g.addColorStop(0,'rgba(255,248,220,.55)');g.addColorStop(1,'rgba(255,248,220,0)');c.fillStyle=g;c.fillRect(0,0,w,h);
  const cloud=(x,y,s,a)=>{for(let k=0;k<26;k++){const px=x+(rnd()-.5)*s*2.4,py=y+(rnd()-.6)*s*.55,rr=s*(.25+rnd()*.42);const gg=c.createRadialGradient(px,py-rr*.2,0,px,py,rr);gg.addColorStop(0,`rgba(255,255,255,${a})`);gg.addColorStop(.6,`rgba(255,255,255,${a*.55})`);gg.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=gg;c.beginPath();c.arc(px,py,rr,0,7);c.fill()}
   for(let k=0;k<8;k++){const px=x+(rnd()-.5)*s*2,py=y+s*.18,rr=s*(.3+rnd()*.3);const gg=c.createRadialGradient(px,py,0,px,py,rr);gg.addColorStop(0,'rgba(160,190,225,.16)');gg.addColorStop(1,'rgba(160,190,225,0)');c.fillStyle=gg;c.beginPath();c.arc(px,py,rr,0,7);c.fill()}};
  const S=Math.max(w,h);[[.12,.2,.09,.75],[.85,.32,.1,.7],[.5,.08,.06,.5],[.3,.62,.13,.85],[.75,.72,.14,.85],[.05,.85,.12,.9],[.95,.92,.12,.9],[.55,.95,.15,.95]].forEach(([x,y,s,a])=>cloud(w*x,h*y,S*s,a))};
-clouds();
+requestAnimationFrame(()=>setTimeout(clouds,0));
 const sk=document.createElement('div');sk.className='skc';sk.innerHTML='<canvas></canvas>';const skv=sk.querySelector('canvas');B.appendChild(sk);
 const pills=ACH.map(([b,t])=>{const e=document.createElement('div');e.className='skp';e.innerHTML=(b?`<b>${b}</b>`:'')+t;B.appendChild(e);return e});
 const cv=document.createElement('canvas');cv.id='ifx';B.appendChild(cv);const fx=cv.getContext('2d');let P=[],fraf=0;
@@ -1124,7 +1126,7 @@ const run=()=>requestAnimationFrame(draw);(document.fonts&&document.fonts.load?d
 secs[0].classList.add('on');document.fonts.ready.then(()=>mark(cur));mark(0);
 const pid=location.pathname.replace(/\/+$/,'').split('/').pop()||location.hash.slice(1);const h=pid?secs.findIndex(x=>x.id===pid):-1;if(h>0){secs.forEach(x=>x.style.transition='none');go(h);track.offsetHeight;secs.forEach(x=>x.style.transition='')}
 </script>"""
-write(f'{ROOT}/index.html',page("Manuel R. Aragon","Manuel R. Aragon: tax specialist, author, entrepreneur.",home+HOME_JS.replace('__BELTNAMES__',json.dumps(BELTN[:len(BELTN)//2]))+GLOBE_JS+INTRO_JS.replace('__ACH__',json.dumps([['#1','Global Tax Specialist'],['','Marquis Who\'s Who Inductee'],['','IAOTP Top Tax Specialist'],['','Honorary Doctorate in Finance'],['','Best of Mile High Gold'],['','Global Power Leader · London'],['','Upcoming Entrepreneur · Dubai'],['','Brainz 500 Global']]))+RACK_JS+AW3_JS+bov_js(),HOME_CSS+SHELF_CSS+LIBHOME+RACK_CSS+WALL_CSS+AW3_CSS+NEWS_CSS+BOV_CSS+WSL_CSS+GW_CSS).replace('<footer>','<footer style="display:none">').replace(NAVHTML,SECNAV))
+write(f'{ROOT}/index.html',page("Manuel R. Aragon (Manuel Robert Aragon) · Tax Specialist & Author","Official website of Manuel R. Aragon (Manuel Robert Aragon): tax specialist, author of Your Past Is a Lesson, Not a Life Sentence, and founder of Aragon Tax Return Services.",home+HOME_JS.replace('__BELTNAMES__',json.dumps(BELTN[:len(BELTN)//2]))+GLOBE_JS+INTRO_JS.replace('__ACH__',json.dumps([['#1','Global Tax Specialist'],['','Marquis Who\'s Who Inductee'],['','IAOTP Top Tax Specialist'],['','Honorary Doctorate in Finance'],['','Best of Mile High Gold'],['','Global Power Leader · London'],['','Upcoming Entrepreneur · Dubai'],['','Brainz 500 Global']]))+RACK_JS+AW3_JS+bov_js(),HOME_CSS+SHELF_CSS+LIBHOME+RACK_CSS+WALL_CSS+AW3_CSS+NEWS_CSS+BOV_CSS+WSL_CSS+GW_CSS).replace('<footer>','<footer style="display:none">').replace(NAVHTML,SECNAV))
 
 # ---------------- rooms: one screen, swipe sideways ----------------
 ROOM_CSS=r"""
@@ -1272,7 +1274,7 @@ PAPER_HTML=f"""<div class="desk"><div class="sheet main"><div class="lh"><h2>Sen
 <label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label>
 <label class="full">Subject<input name="_subject" required></label><label class="full">Message<textarea name="message" required rows="4"></textarea></label>
 <div class="frow full"><button class="btn" type="submit">Send message{ARR}</button><span class="msg" role="status"></span></div></form><img class="pen penm" src="/manuel-aragon/img/pen.webp" alt="" width="900" height="282" loading="lazy">
-</div><div class="sheet slip"><div class="ofs">{_offs}<div><b>Hours</b><span>Monday to Sunday, 24/7</span></div></div>
+</div><div class="sheet slip"><p class="bio"><b>Manuel Robert Aragon</b>, known as Manuel R. Aragon, is a tax specialist, author and the founder of Aragon Tax Return Services, with offices in Thornton, Colorado and Houston, Texas.</p><div class="ofs">{_offs}<div><b>Hours</b><span>Monday to Sunday, 24/7</span></div></div>
 <div class="pl"><button type="button" data-p="privacy">Privacy policy</button><button type="button" data-p="terms">Terms of use</button></div></div>
 <img class="pen" src="/manuel-aragon/img/pen.webp" alt="" width="900" height="282" loading="lazy"></div>
 <div class="polov" id="polov" hidden><div class="sheet ps"><button class="x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
@@ -1287,7 +1289,7 @@ body[data-sec=info] .hint{opacity:0}
 #info .main{z-index:2;transform:rotate(-.6deg)}
 #info .main::after,#info .slip::after{content:"";position:absolute;inset:-9px;pointer-events:none;background:linear-gradient(118deg,rgba(255,250,235,.22) 0%,transparent 38%,transparent 62%,rgba(70,35,5,.13) 100%);mix-blend-mode:soft-light}
 #info .slip{z-index:1;width:92%;margin:-46px auto 0;padding:56px 26px 6px;transform:rotate(1.1deg) translateX(8px)}
-#info .slip .ofs{position:relative}#info .slip .pl{position:relative}
+#info .slip .bio{position:relative;margin:0 0 14px;font:400 17px/1.5 'EB Garamond',Georgia,serif}#info .slip .ofs{position:relative}#info .slip .pl{position:relative}
 #info .lh h2{margin:0}
 .lh{text-align:center;padding:4px 0 18px;border-bottom:1px solid rgba(90,62,30,.22)}
 .lh span{font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#9A7A45}
@@ -1355,11 +1357,11 @@ open(_hp,'w').write(_h)
 os.makedirs(f'{ROOT}/contact',exist_ok=True)
 open(f'{ROOT}/contact/index.html','w').write(f'<!doctype html><meta charset="utf-8"><title>Info · Manuel R. Aragon</title><meta http-equiv="refresh" content="0;url={B}/info/"><link rel="canonical" href="{B}/info/"><a href="{B}/info/">Info</a>')
 _home=open(f'{ROOT}/index.html').read()
-_T={'books':('Books','Books by Manuel R. Aragon, including Your Past Is a Lesson, Not a Life Sentence.'),'awards':('Awards','Awards and honours received by Manuel R. Aragon.'),'magazines':('Magazines','Magazine covers featuring Manuel R. Aragon.'),'info':('Info','Contact Manuel R. Aragon, plus the privacy policy and terms of use.')}
-_t0='Manuel R. Aragon';_d0='Manuel R. Aragon: tax specialist, author, entrepreneur.'
+_T={'books':('Books','Books by Manuel R. Aragon (Manuel Robert Aragon), including Your Past Is a Lesson, Not a Life Sentence and The Tax Perspective.'),'awards':('Awards','Awards and honours of Manuel R. Aragon (Manuel Robert Aragon), including #1 Global Tax Specialist 2026.'),'magazines':('Magazines','Magazine covers and features on Manuel R. Aragon (Manuel Robert Aragon), tax specialist and author.'),'info':('Contact','Contact Manuel R. Aragon (Manuel Robert Aragon). Offices in Thornton, Colorado and Houston, Texas.')}
+_t0='Manuel R. Aragon (Manuel Robert Aragon) · Tax Specialist &amp; Author';_d0='Official website of Manuel R. Aragon (Manuel Robert Aragon): tax specialist, author of Your Past Is a Lesson, Not a Life Sentence, and founder of Aragon Tax Return Services.'
 for _sec in ['books','awards','magazines','info']:
     _tt=f'{_T[_sec][0]} · Manuel R. Aragon';_dd=_T[_sec][1]
-    _x=_home.replace('https://manuelraragon.com/og.jpg',f'https://manuelraragon.com/og-{_sec}.jpg').replace(f'<title>{_t0}</title>',f'<title>{e(_tt)}</title>').replace(f'content="{_t0}">',f'content="{e(_tt)}">').replace(f'content="{_d0}">',f'content="{e(_dd)}">').replace('content="https://manuelraragon.com/">',f'content="https://manuelraragon.com/{_sec}">')
+    _x=_home.replace('https://manuelraragon.com/og.jpg',f'https://manuelraragon.com/og-{_sec}.jpg').replace(f'<title>{_t0}</title>',f'<title>{e(_tt)}</title>').replace(f'content="{_t0}">',f'content="{e(_tt)}">').replace(f'content="{_d0}">',f'content="{e(_dd)}">').replace('content="https://manuelraragon.com/">',f'content="https://manuelraragon.com/{_sec}">').replace('<link rel="canonical" href="https://manuelraragon.com/">',f'<link rel="canonical" href="https://manuelraragon.com/{_sec}{"/" if _sec=="info" else ""}">')
     os.makedirs(f'{ROOT}/{_sec}',exist_ok=True);open(f'{ROOT}/{_sec}/index.html','w').write(_x)
 for _slug,_sec in [('library','books'),('award-room','awards'),('cover-room','magazines')]:
     os.makedirs(f'{ROOT}/{_slug}',exist_ok=True)
@@ -1445,3 +1447,10 @@ for _f in glob.glob(os.path.join(OUT,'**','*.html'),recursive=True):
     _n=re.sub(r'(?<![\w.])(/(?:img/|og|favicon|apple-touch|icon-)[\w\-/.]*\.(?:webp|png|jpg|jpeg|svg|ico))(?![?\w])',_hb,_n)
     _n=re.sub(r'https://manuelraragon\.com/(og[\w\-]*\.jpg)(?!\?)',lambda m:m.group(0)+'?v='+hashlib.md5(open(os.path.join(OUT,m.group(1)),'rb').read()).hexdigest()[:8],_n)
     if _n!=_t:open(_f,'w',encoding='utf-8').write(_n)
+
+# SEO: robots.txt and sitemap
+_today=__import__('datetime').date.today().isoformat()
+open(os.path.join(OUT,'robots.txt'),'w').write("User-agent: *\nAllow: /\nDisallow: /magazine-links/\n\nSitemap: https://manuelraragon.com/sitemap.xml\n")
+_urls=['/','/books','/awards','/magazines','/info/','/your-past-is-a-lesson/','/community/','/community/the-tax-perspective/','/community/your-past-is-a-lesson/']
+open(os.path.join(OUT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>https://manuelraragon.com{u}</loc><lastmod>{_today}</lastmod><priority>{"1.0" if u=="/" else "0.8"}</priority></url>\n' for u in _urls)+'</urlset>\n')
+print('seo files written')
