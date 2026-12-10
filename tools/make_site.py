@@ -600,13 +600,19 @@ AW3_CSS=r"""
 """
 def frame(i,t,o,y,on=False):
     return f'<div class="fr{" on" if on else ""}"><i class="wire"></i><i class="nail"></i><div class="bx"><div class="mat">{badge(i,t,o,y)}</div></div></div>'
+def _p0(k):
+    N=len(AWARDS);p=k%N
+    if p>N/2:p-=N
+    return max(-3,min(3,p))
+def _slots(pre):
+    return '<div class="slots">'+''.join(f'<div class="fx{" c" if _p0(i)==0 else ""}{" lit" if abs(_p0(i))<=1 else ""}" data-i="{i}" style="--p:{_p0(i)}">{frame(i,t,o,y).replace(f"b{i}",f"{pre}x{i}")}</div>' for i,(t,o,y) in enumerate(AWARDS))+'</div>'
 def aw3(pre,full=False):
     if full:
-        slots='<div class="slots">'+''.join(f'<div class="fx" data-i="{i}">{frame(i,t,o,y).replace(f"b{i}",f"{pre}x{i}")}</div>' for i,(t,o,y) in enumerate(AWARDS))+'</div>'
+        slots=_slots(pre)
         grid=''.join(f'<button class="gi{" on" if i==0 else ""}" type="button" data-i="{i}">{html.escape(t)}</button>' for i,(t,o,y) in enumerate(AWARDS))
         lamps='<div class="lamps">'+''.join(f'<img class="lmp" style="--k:{k}" src="/manuel-aragon/img/lamp.webp" alt="" width="900" height="371">' for k in (-1,0,1))+'</div>'
         return f'<div class="awx gwx full"><div class="gw"><img class="gwi" src="/manuel-aragon/img/wall-full.webp" alt="Award wall" width="1448" height="1086">{slots}{lamps}<button class="arr l" type="button" aria-label="Previous">{LA}</button><button class="arr r" type="button" aria-label="Next">{RA}</button><div class="aws">{grid}</div></div></div>'
-    slots='<div class="slots">'+''.join(f'<div class="fx" data-i="{i}">{frame(i,t,o,y).replace(f"b{i}",f"{pre}x{i}")}</div>' for i,(t,o,y) in enumerate(AWARDS))+'</div>'
+    slots=_slots(pre)
     grid=''.join(f'<button class="gi{" on" if i==0 else ""}" type="button" data-i="{i}">{html.escape(t)}</button>' for i,(t,o,y) in enumerate(AWARDS))
     return f'<div class="awx gwx"><div class="gw"><img class="gwi" src="/manuel-aragon/img/wall.webp" alt="Award wall" width="1600" height="900"><img class="gwi gwm" src="/manuel-aragon/img/wall-m.webp" alt="" width="1122" height="1402">{slots}<button class="arr l" type="button" aria-label="Previous">{LA}</button><button class="arr r" type="button" aria-label="Next">{RA}</button><div class="aws">{grid}</div></div></div>'
 GW_CSS=r"""
@@ -1368,6 +1374,7 @@ for _sec in ['books','awards','magazines','info']:
     _a=_x.find(f'id="{_sec}"');_b=_x.find('<section',_a+10);_b=len(_x) if _b<0 else _b
     _blk=_x[_a:_b]
     if _sec=='awards':_blk=_re.sub(r'(<img[^>]*aw-iaotp[^>]*?) loading="lazy"',r'\1 fetchpriority="high"',_blk)
+    if _sec=='awards':_blk=_re.sub(r'(<div class="fx[^"]*\blit\b[^"]*"[^>]*>.*?</div></div></div></div>)',lambda m:m.group(1).replace(' loading="lazy"',''),_blk,flags=_re.S)
     else:_blk=_blk.replace(' loading="lazy"','')
     _x=_x[:_a]+_blk+_x[_b:]
     os.makedirs(f'{ROOT}/{_sec}',exist_ok=True);open(f'{ROOT}/{_sec}/index.html','w').write(_x)
