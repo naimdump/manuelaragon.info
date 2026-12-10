@@ -102,7 +102,7 @@ BOOKS=[("Your Past Is a Lesson, Not a Life Sentence","The new book","/manuel-ara
  ("The Tax Perspective","Coming soon","/manuel-aragon/img/ttp.webp","","","soon","#0C3323"),
  ("Success DNA","International bestseller · Co-author","/manuel-aragon/img/sdna.webp","https://www.amazon.com/dp/163735388X","Buy on Amazon","live","#0D0C0A",1.59),
  ("Top 50 Fearless Leaders, Vol. 5","Stories of Resilience, Strength, Perseverance & Passion","/manuel-aragon/img/t50.webp","https://a.co/d/03hqtISx","Buy on Amazon","live","#0A0A0A",0.978)]
-SHELF=[2,0,1,3]
+SHELF=[2,0,3,1]
 CMSLUG={'Your Past Is a Lesson, Not a Life Sentence':'your-past-is-a-lesson','The Tax Perspective':'the-tax-perspective','Success DNA':'success-dna','Top 50 Fearless Leaders, Vol. 5':'top-50-fearless-leaders'}
 e=html.escape
 ARR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>'
@@ -278,7 +278,7 @@ html,body{height:100%;overflow:hidden}body{display:flex;flex-direction:column}fo
 .lib.used .lhint{opacity:0;pointer-events:none}
 .lib .cell{position:relative}
 .lib .cell{perspective:1100px;perspective-origin:50% 100%}
-.lib .row{--bw:calc(var(--cw)*.118);--gap:calc(var(--cw)*.045)}
+.lib .row{--bw:calc(var(--cw)*.118);--gap:calc(var(--cw)*.045)}.lib .row:has(.cell:nth-child(4)){--gap:calc(var(--cw)*.04)}
 .lib .cell:nth-child(1) .b3{transform:rotateY(30deg)}
 .lib .cell:nth-child(2) .b3{transform:rotateY(0deg)}
 .lib .cell:nth-child(3) .b3{transform:rotateY(-30deg)}
@@ -297,6 +297,7 @@ html,body{height:100%;overflow:hidden}body{display:flex;flex-direction:column}fo
  .lib .cabw{aspect-ratio:834/1158}
  .lib .cabi:not(.cabm){display:none}.lib .cabm{display:block}
  .lib .row{bottom:67.1%;--bw:calc(var(--cw)*.205)!important;--gap:calc(var(--cw)*.035)!important}
+ .lib .row:has(.cell:nth-child(4)){--bw:calc(var(--cw)*.165)!important;--gap:calc(var(--cw)*.03)!important}
  .lib .cell{perspective:1100px;perspective-origin:50% 100%}
 .lib .row{--bw:calc(var(--cw)*.118)}
  .lib .labels{grid-template-columns:repeat(3,calc(var(--cw)*.245))!important;column-gap:0!important}
@@ -340,9 +341,6 @@ def lab(b):
     return f'<div class="lb"><h3>{two.get(b[0],e(b[0]))}</h3><div>{st}</div><div>{lk}</div></div>'
 BOV_CSS=r"""
 .cell{cursor:pointer}
-.lib .ontop{position:absolute;z-index:3;right:10%;left:auto;top:auto;bottom:calc(100% - var(--cw)*.012);--bw:calc(var(--cw)*.12);display:flex;align-items:flex-end}
-.lib .ontop .cell{position:relative;perspective:1100px;perspective-origin:50% 100%}
-@media(max-width:820px) and (orientation:portrait){.lib .ontop{right:auto;left:4%;bottom:calc(100% - var(--cw)*.018);--bw:calc(var(--cw)*.165)}}
 .bov{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;gap:clamp(24px,5vw,72px);padding:24px;pointer-events:none}
 .bov::before{content:"";position:absolute;inset:0;background:rgba(242,245,250,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0;transition:opacity .4s ease;will-change:opacity}
 .bov>*:not(.x){position:relative;z-index:1}.bov .x{z-index:2}
@@ -1076,7 +1074,7 @@ home=f"""<div class="dots" id="dots"><a href="#me"></a><a href="#books"></a><a h
 <div class="halo seat">{BELT}<div class="globe" aria-hidden="true"><canvas></canvas></div><img class="me2" src="{B}/img/seated.webp" alt="Manuel R. Aragon" width="1000" height="1271" fetchpriority="high">
 </div></div></div></section>
 <section class="scr libscr" id="books"><div class="wrap"><div class="lhead rv"><div class="k">The library</div><h2 class="ttl">Books</h2></div>
-<div class="lib"><div class="cabw"><span class="lhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 9.5a2 2 0 0 1 4 0V11"/><path d="M17 10.5a2 2 0 0 1 4 0V15a6 6 0 0 1-6 6h-2a6 6 0 0 1-4.8-2.4L5 15.5a2 2 0 0 1 3-2.6L9 14"/></svg><span><span class="hc">Click</span><span class="ht">Tap</span> a book to open</span></span><img class="cabi" src="{B}/img/cabinet.webp" alt="The Aragon Library" width="1286" height="844"><img class="cabi cabm" src="{B}/img/cabinet-m.webp" alt="" width="834" height="1158" loading="lazy"><div class="row">{''.join(f'<div class="cell">{b3(BOOKS[j])}</div>' for j in SHELF[:3])}</div>{''.join(f'<div class="ontop"><div class="cell">{b3(BOOKS[j])}</div></div>' for j in SHELF[3:])}</div><div class="labels">{''.join(lab(BOOKS[j]) for j in SHELF)}</div></div></div></section>
+<div class="lib"><div class="cabw"><span class="lhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 9.5a2 2 0 0 1 4 0V11"/><path d="M17 10.5a2 2 0 0 1 4 0V15a6 6 0 0 1-6 6h-2a6 6 0 0 1-4.8-2.4L5 15.5a2 2 0 0 1 3-2.6L9 14"/></svg><span><span class="hc">Click</span><span class="ht">Tap</span> a book to open</span></span><img class="cabi" src="{B}/img/cabinet.webp" alt="The Aragon Library" width="1286" height="844"><img class="cabi cabm" src="{B}/img/cabinet-m.webp" alt="" width="834" height="1158" loading="lazy"><div class="row">{''.join(f'<div class="cell">{b3(BOOKS[j])}</div>' for j in SHELF)}</div></div><div class="labels">{''.join(lab(BOOKS[j]) for j in SHELF)}</div></div></div></section>
 <section class="scr libscr" id="awards"><div class="wrap"><div class="lib">{aw3("h",True)}</div></div></section>
 <section class="scr libscr" id="magazines"><div class="wrap"><div class="lib mlib">{RACK_CAP}{rack()}</div></div></section><!--INFOSEC-->
 
@@ -1175,7 +1173,7 @@ write(f'{ROOT}/award-room/index.html',page("Awards · Manuel R. Aragon","All awa
 
 shelf=[BOOKS[j] for j in SHELF]
 body=f"""<main class="room"><div class="wrap"><div class="phead"><div><a class="backl" href="{B}/">{BACK}Home</a><div class="k" style="display:flex;margin-top:16px">The library</div><h1>Books</h1></div></div></div>
-<div class="lib"><div class="cabw"><span class="lhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 9.5a2 2 0 0 1 4 0V11"/><path d="M17 10.5a2 2 0 0 1 4 0V15a6 6 0 0 1-6 6h-2a6 6 0 0 1-4.8-2.4L5 15.5a2 2 0 0 1 3-2.6L9 14"/></svg><span><span class="hc">Click</span><span class="ht">Tap</span> a book to open</span></span><img class="cabi" src="{B}/img/cabinet.webp" alt="The Aragon Library" width="1286" height="844"><img class="cabi cabm" src="{B}/img/cabinet-m.webp" alt="" width="834" height="1158" loading="lazy"><div class="row">{''.join(f'<div class="cell">{b3(b)}</div>' for b in shelf[:3])}</div>{''.join(f'<div class="ontop"><div class="cell">{b3(b)}</div></div>' for b in shelf[3:])}</div><div class="labels">{''.join(lab(b) for b in shelf)}</div></div></main>
+<div class="lib"><div class="cabw"><span class="lhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 9.5a2 2 0 0 1 4 0V11"/><path d="M17 10.5a2 2 0 0 1 4 0V15a6 6 0 0 1-6 6h-2a6 6 0 0 1-4.8-2.4L5 15.5a2 2 0 0 1 3-2.6L9 14"/></svg><span><span class="hc">Click</span><span class="ht">Tap</span> a book to open</span></span><img class="cabi" src="{B}/img/cabinet.webp" alt="The Aragon Library" width="1286" height="844"><img class="cabi cabm" src="{B}/img/cabinet-m.webp" alt="" width="834" height="1158" loading="lazy"><div class="row">{''.join(f'<div class="cell">{b3(b)}</div>' for b in shelf)}</div></div><div class="labels">{''.join(lab(b) for b in shelf)}</div></div></main>
 {bov_js()}"""
 write(f'{ROOT}/library/index.html',page("Books · Manuel R. Aragon","Books by Manuel R. Aragon.",body,LIB_CSS+BOV_CSS,'library'))
 
