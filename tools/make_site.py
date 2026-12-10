@@ -550,8 +550,8 @@ WALL_CSS=r"""
 """
 BADGE_THEME=[('#0B2350','gold'),('#121212','gold'),('#6E1B2B','gold'),('#0F4A35','gold'),('#13306B','gold'),('#1A1A1A','gold'),('#173A6B','silver'),('#222831','silver')]
 def badge(i,t,o,y):
-    if t in LOGO_CAP:return f'<div class="lgc"><img class="bimg" src="/manuel-aragon/img/aw-{BADGE_IMG[t]}.webp" alt="{html.escape(LOGO_ALT.get(t,o))}" loading="lazy">{'<i class="pre">presents</i>' if t in LOGO_PRE else ''}<b>{html.escape(t)}</b>{f'<small>{html.escape(LOGO_SUB[t])}</small>' if t in LOGO_SUB else ''}</div>'
-    if t in BADGE_IMG:return f'<img class="bimg" src="/manuel-aragon/img/aw-{BADGE_IMG[t]}.webp" alt="{html.escape(t)}" loading="lazy">'
+    if t in LOGO_CAP:return f'<div class="lgc"><img class="bimg" src="/manuel-aragon/img/aw-{BADGE_IMG[t]}-s.webp" data-f="/manuel-aragon/img/aw-{BADGE_IMG[t]}.webp" alt="{html.escape(LOGO_ALT.get(t,o))}" loading="lazy">{'<i class="pre">presents</i>' if t in LOGO_PRE else ''}<b>{html.escape(t)}</b>{f'<small>{html.escape(LOGO_SUB[t])}</small>' if t in LOGO_SUB else ''}</div>'
+    if t in BADGE_IMG:return f'<img class="bimg" src="/manuel-aragon/img/aw-{BADGE_IMG[t]}-s.webp" data-f="/manuel-aragon/img/aw-{BADGE_IMG[t]}.webp" alt="{html.escape(t)}" loading="lazy">'
     import math,html as H
     ring,metal=BADGE_THEME[i%len(BADGE_THEME)]
     g=('#7A5520','#F6E2A2','#C99A45','#8A6526') if metal=='gold' else ('#5E6672','#F4F7FA','#AEB6C2','#626A76')
@@ -694,7 +694,7 @@ const ov=document.createElement('div');ov.className='bov aov';ov.innerHTML='<but
 let fly=null,srcEl=null,pend=null,pt=null;
 function fin(){clearTimeout(pt);if(!pend)return;const p=pend;pend=null;p.f.remove();p.e.style.visibility='';if(!fly)document.body.classList.remove('ov')}
 function pop(el,i){if(fly)return;fin();srcEl=el;const r0=el.getBoundingClientRect();ov.querySelector('.inf').innerHTML=`<div class="lb"><h3>${A[i][0]}</h3><div style="margin-top:10px;font:500 15px Inter,sans-serif;color:#6B7A93">${A[i][1]}</div></div>`;
- fly=document.createElement('div');fly.className='afly';const cl=el.cloneNode(true);cl.style.setProperty('--fw',r0.width+'px');cl.querySelector('.bx').insertAdjacentHTML('beforeend','<i class="gl"></i>');fly.appendChild(cl);
+ fly=document.createElement('div');fly.className='afly';const cl=el.cloneNode(true);cl.style.setProperty('--fw',r0.width+'px');cl.querySelector('.bx').insertAdjacentHTML('beforeend','<i class="gl"></i>');cl.querySelectorAll('img[data-f]').forEach(m=>m.src=m.dataset.f);fly.appendChild(cl);
  Object.assign(fly.style,{width:r0.width+'px',height:r0.height+'px',transform:`translate(${r0.left}px,${r0.top}px)`});document.body.appendChild(fly);el.style.visibility='hidden';
  document.body.classList.add('ov');ov.classList.add('on');whoosh();
  requestAnimationFrame(()=>requestAnimationFrame(()=>{const r1=ov.querySelector('.ph').getBoundingClientRect(),sc=r1.height/r0.height;fly.style.transition='transform .78s cubic-bezier(.2,.85,.25,1)';fly.style.transform=`translate(${r1.left+(r1.width-r0.width*sc)/2}px,${r1.top}px) scale(${sc})`;
@@ -1369,7 +1369,7 @@ _t0='Manuel R. Aragon (Manuel Robert Aragon) · Tax Specialist &amp; Author';_d0
 for _sec in ['books','awards','magazines','info']:
     _tt=f'{_T[_sec][0]} · Manuel R. Aragon';_dd=_T[_sec][1]
     _x=_home.replace('https://manuelraragon.com/og.jpg',f'https://manuelraragon.com/og-{_sec}.jpg').replace(f'<title>{_t0}</title>',f'<title>{e(_tt)}</title>').replace(f'content="{_t0}">',f'content="{e(_tt)}">').replace(f'content="{_d0}">',f'content="{e(_dd)}">').replace('content="https://manuelraragon.com/">',f'content="https://manuelraragon.com/{_sec}/">').replace('<link rel="canonical" href="https://manuelraragon.com/">',f'<link rel="canonical" href="https://manuelraragon.com/{_sec}/">')
-    _pre={'books':[('cabinet-m.webp','(max-width:820px) and (orientation:portrait)'),('cabinet.webp','(min-width:821px), (orientation:landscape)')],'awards':[('aw-iaotp.webp','')],'magazines':[('crate-back.webp',''),('crate-front.webp','')],'info':[('desk.webp',''),('paper.webp',''),('pen.webp','')]}[_sec]
+    _pre={'books':[('cabinet-m.webp','(max-width:820px) and (orientation:portrait)'),('cabinet.webp','(min-width:821px), (orientation:landscape)')],'awards':[('aw-iaotp-s.webp','')],'magazines':[('crate-back.webp',''),('crate-front.webp','')],'info':[('desk.webp',''),('paper.webp',''),('pen.webp','')]}[_sec]
     _x=_x.replace('</title>','</title>'+''.join(f'<link rel="preload" as="image" href="{B}/img/{f}" fetchpriority="high"'+(f' media="{m}"' if m else '')+'>' for f,m in _pre),1)
     _a=_x.find(f'id="{_sec}"');_b=_x.find('<section',_a+10);_b=len(_x) if _b<0 else _b
     _blk=_x[_a:_b]
