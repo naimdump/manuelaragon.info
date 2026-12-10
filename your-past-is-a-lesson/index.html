@@ -108,7 +108,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
 <template id="star"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0C21.4 14 26 18.6 40 20 26 21.4 21.4 26 20 40 18.6 26 14 21.4 0 20 14 18.6 18.6 14 20 0Z"/></svg></template>
 
 <main class="reader" id="reader">
-<figure class="pp" id="p1"><img src="/your-past-is-a-lesson/p/001.webp?v=5" width="1000" height="1500" alt="Front cover" draggable="false"><figcaption>1</figcaption></figure>
+<figure class="pp" id="p1"><img fetchpriority="high" src="/your-past-is-a-lesson/p/001.webp?v=5" width="1000" height="1500" alt="Front cover" draggable="false"><figcaption>1</figcaption></figure>
 <figure class="pp" id="p2"><img src="/your-past-is-a-lesson/p/002.webp?v=5" width="1000" height="1500" alt="Back cover" draggable="false"><figcaption>2</figcaption></figure>
 </main>
 <nav class="bar" aria-label="Book navigation">
@@ -171,7 +171,7 @@ const BUY='https://www.amazon.com/dp/B0HTQSGSSM';
 const FACTS=["Grew up in <b>North Denver</b>", "<b>Age 12:</b> paper route before sunrise", "<b>Age 14:</b> a 10-second mistake", "<b>2 years</b> at Lookout Mountain", "High school done in <b>18 months</b>", "Drove wholesale flowers across <b>Colorado</b>", "Chose accounting: <b>taxes never go away</b>", "Worked <b>3 to 4 jobs</b> at once", "Denied his PTIN, approved <b>6 months later</b>", "Founder · <b>Aragon Tax Return Services</b>"];
 // ---- sound (Web Audio, no files). Browsers only allow sound after a tap, so the context is made on the tap itself.
 let ac=null,master=null;
-const unlock=()=>{try{if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=new C();master=ac.createGain();master.gain.value=.9;const comp=ac.createDynamicsCompressor();master.connect(comp).connect(ac.destination)}if(ac.state!=='running')ac.resume();
+const unlock=()=>{try{if(!ac&&navigator.userActivation&&!navigator.userActivation.hasBeenActive)return;if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=new C();master=ac.createGain();master.gain.value=.9;const comp=ac.createDynamicsCompressor();master.connect(comp).connect(ac.destination)}if(ac.state!=='running')ac.resume();
   // iOS: a silent blip inside the gesture opens the audio path
   const b=ac.createBuffer(1,1,22050),n=ac.createBufferSource();n.buffer=b;n.connect(ac.destination);n.start(0)}catch(e){}};
 ['pointerdown','touchstart','touchend','keydown','click'].forEach(e=>addEventListener(e,unlock,{passive:true,capture:true}));

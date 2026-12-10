@@ -20,11 +20,11 @@ for slug, title, desc, og in PAGES:
 <link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/community/app.css?v={V}">
 </head>
 <body{f' data-community="{slug}"' if slug else ''}>
-<header><div class="wrap"><div class="hp"><a class="logo" href="/"><i>MA</i><span>Manuel R. Aragon</span></a><div class="me"><a class="back" href="{'/community/' if slug else '/'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span>{'All communities' if slug else 'Main site'}</span></a><div id="me"></div></div></div></div></header>
+<header><div class="wrap"><div class="hp"><a class="logo" href="/"><i>MA</i><span>Manuel R. Aragon</span></a><div class="me"><a class="back" href="{'/community/' if slug else '/'}" aria-label="{'All communities' if slug else 'Main site'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span>{'All communities' if slug else 'Main site'}</span></a><div id="me"></div></div></div></div></header>
 <main><div class="wrap {'cm' if slug else 'hub'}" id="app"></div></main>
 <footer><div class="wrap"><span>© 2026 Manuel R. Aragon</span><span>Reader communities</span></div></footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="/community/config.js?v={V}"></script><script src="/community/app.js?v={V}"></script>
+<script src="/community/config.js?v={V}"></script>
+<script>(function(){{var go=function(){{var a=document.createElement('script');a.src='/community/app.js?v={V}';document.body.appendChild(a)}};var c=window.CM_CONFIG||{{}};if(c.url&&c.key){{var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';s.onload=go;s.onerror=go;document.body.appendChild(s)}}else go()}})()</script>
 </body></html>
 '''
     d = os.path.join(ROOT, "community", slug) if slug else os.path.join(ROOT, "community")

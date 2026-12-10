@@ -1020,7 +1020,7 @@ const loop=t=>{const B=document.body,sky=B.classList.contains('sky'),ld=B.classL
 INTRO_JS=r'''<script>(()=>{const ACH=__ACH__;const hero=document.getElementById('me'),halo=document.querySelector('.halo.seat'),crown=document.querySelector('.hero .globe'),wrap=hero&&hero.querySelector('.wrap');if(!hero||!halo||!crown)return;
 const path=location.pathname.replace(/\/+$/,'');if(path!=='')return;
 const B=document.body;B.classList.add('sky');
-const sky=document.createElement('div');sky.id='sky';sky.innerHTML='<canvas></canvas><div class="skn"><span>Manuel R. Aragon</span><small>Tax specialist · Author · Founder</small></div>';B.prepend(sky);
+const sky=document.createElement('div');sky.id='sky';sky.innerHTML='<canvas></canvas><div class="skn"><span>Manuel R. Aragon</span></div>';B.prepend(sky);
 const scv=sky.querySelector('canvas');
 const clouds=()=>{const w=innerWidth,h=innerHeight,r=.4;scv.width=Math.ceil(w*r);scv.height=Math.ceil(h*r);const c=scv.getContext('2d');c.setTransform(r,0,0,r,0,0);let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
  const g=c.createRadialGradient(w*.78,h*.14,0,w*.78,h*.14,w*.5);g.addColorStop(0,'rgba(255,248,220,.55)');g.addColorStop(1,'rgba(255,248,220,0)');c.fillStyle=g;c.fillRect(0,0,w,h);
