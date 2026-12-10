@@ -12,6 +12,10 @@ const BOOKS={
  'success-dna':{name:'Success DNA',short:'Success DNA',cover:'/img/sdna.webp',amazon:'https://www.amazon.com/dp/163735388X',
   about:'For readers of Success DNA, the international bestseller Manuel co-authored. Talk through the ideas, ask Manuel questions and share your wins.',
   perks:['Ask Manuel about his chapter','Ideas you can use at work','Share your wins with readers'],
+  rules:['Be kind and respectful','No spam or selling','Keep private details private']},
+ 'top-50-fearless-leaders':{name:'Top 50 Fearless Leaders, Vol. 5',short:'Top 50 Fearless Leaders',cover:'/img/t50.webp',amazon:'https://a.co/d/03hqtISx',
+  about:'For readers of Top 50 Fearless Leaders, Vol. 5 by IAOTP, which features Manuel among its leaders. Talk about resilience, ask Manuel questions and share your wins.',
+  perks:['Ask Manuel about his story','Lessons on resilience and strength','Share your wins with readers'],
   rules:['Be kind and respectful','No spam or selling','Keep private details private']}
 };
 const I={
@@ -143,7 +147,7 @@ async function headerMe(){
 /* ---------- hub ---------- */
 async function hub(){
  const root=$('#app');
- const ORD=['your-past-is-a-lesson','the-tax-perspective','success-dna'].filter(k=>BOOKS[k]).concat(Object.keys(BOOKS).filter(k=>!['your-past-is-a-lesson','the-tax-perspective','success-dna'].includes(k)));
+ const ORD=['your-past-is-a-lesson','the-tax-perspective','success-dna','top-50-fearless-leaders'].filter(k=>BOOKS[k]).concat(Object.keys(BOOKS).filter(k=>!['your-past-is-a-lesson','the-tax-perspective','success-dna','top-50-fearless-leaders'].includes(k)));
  root.innerHTML=`${DB.demo?'<div class="pv">Preview with sample posts. Sign-in goes live once the database is connected.</div>':''}
  <section class="hh"><div class="k">Reader communities</div><h1>A community for every book</h1><p>Each of Manuel’s books has its own free space to ask questions, get weekly lessons and grow with other readers.</p>
  <div class="host"><img src="/your-past-is-a-lesson/manuel.jpg" alt=""><div><b>Hosted by Manuel R. Aragon</b><small>${SIGNUP?'Free to join · Sign in with your email':'Free · Member sign-up opens soon'}</small></div></div></section>

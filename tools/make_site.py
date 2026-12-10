@@ -100,9 +100,10 @@ PRESS=[("Under30CEO","January 2025","What taxpayers should know about the evolvi
  ("Also featured in","Syndicated coverage","USA Today · MSN · Investing.com","")]
 BOOKS=[("Your Past Is a Lesson, Not a Life Sentence","The new book","/manuel-aragon/img/ypl.webp","/your-past-is-a-lesson/","Get the book","live","#0B2350"),
  ("The Tax Perspective","Coming soon","/manuel-aragon/img/ttp.webp","","","soon","#0C3323"),
- ("Success DNA","International bestseller · Co-author","/manuel-aragon/img/sdna.webp","https://www.amazon.com/dp/163735388X","Buy on Amazon","live","#0D0C0A",1.59)]
-SHELF=[2,0,1]
-CMSLUG={'Your Past Is a Lesson, Not a Life Sentence':'your-past-is-a-lesson','The Tax Perspective':'the-tax-perspective','Success DNA':'success-dna'}
+ ("Success DNA","International bestseller · Co-author","/manuel-aragon/img/sdna.webp","https://www.amazon.com/dp/163735388X","Buy on Amazon","live","#0D0C0A",1.59),
+ ("Top 50 Fearless Leaders, Vol. 5","Stories of Resilience, Strength, Perseverance & Passion","/manuel-aragon/img/t50.webp","https://a.co/d/03hqtISx","Buy on Amazon","live","#0A0A0A",0.978)]
+SHELF=[2,0,1,3]
+CMSLUG={'Your Past Is a Lesson, Not a Life Sentence':'your-past-is-a-lesson','The Tax Perspective':'the-tax-perspective','Success DNA':'success-dna','Top 50 Fearless Leaders, Vol. 5':'top-50-fearless-leaders'}
 e=html.escape
 ARR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>'
 EXT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>'
@@ -335,10 +336,13 @@ def lab(b):
         ext=b[3].startswith('http')
         lk=f'<a class="{"buy" if b[5]=="live" else ""}" href="{b[3]}"{" target=_blank rel=noopener" if ext else ""}>{b[4].replace('Buy on ','<span class=bo>Buy on </span>')}{EXT if ext else ARR}</a>'
     if not lk: lk='<span class="dis" aria-disabled="true">Get the book</span>'
-    two={'Success DNA':'Success<br>DNA','Your Past Is a Lesson, Not a Life Sentence':'Your Past<br>Is a Lesson','The Tax Perspective':'The Tax<br>Perspective'}
+    two={'Top 50 Fearless Leaders, Vol. 5':'Top 50<br>Fearless Leaders','Success DNA':'Success<br>DNA','Your Past Is a Lesson, Not a Life Sentence':'Your Past<br>Is a Lesson','The Tax Perspective':'The Tax<br>Perspective'}
     return f'<div class="lb"><h3>{two.get(b[0],e(b[0]))}</h3><div>{st}</div><div>{lk}</div></div>'
 BOV_CSS=r"""
 .cell{cursor:pointer}
+.lib .ontop{position:absolute;z-index:3;right:10%;left:auto;top:auto;bottom:calc(100% - var(--cw)*.012);--bw:calc(var(--cw)*.12);display:flex;align-items:flex-end}
+.lib .ontop .cell{position:relative;perspective:1100px;perspective-origin:50% 100%}
+@media(max-width:820px) and (orientation:portrait){.lib .ontop{right:auto;left:4%;bottom:calc(100% - var(--cw)*.018);--bw:calc(var(--cw)*.165)}}
 .bov{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;gap:clamp(24px,5vw,72px);padding:24px;pointer-events:none}
 .bov::before{content:"";position:absolute;inset:0;background:rgba(242,245,250,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0;transition:opacity .4s ease;will-change:opacity}
 .bov>*:not(.x){position:relative;z-index:1}.bov .x{z-index:2}
@@ -1072,7 +1076,7 @@ home=f"""<div class="dots" id="dots"><a href="#me"></a><a href="#books"></a><a h
 <div class="halo seat">{BELT}<div class="globe" aria-hidden="true"><canvas></canvas></div><img class="me2" src="{B}/img/seated.webp" alt="Manuel R. Aragon" width="1000" height="1271" fetchpriority="high">
 </div></div></div></section>
 <section class="scr libscr" id="books"><div class="wrap"><div class="lhead rv"><div class="k">The library</div><h2 class="ttl">Books</h2></div>
-<div class="lib"><div class="cabw"><span class="lhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 9.5a2 2 0 0 1 4 0V11"/><path d="M17 10.5a2 2 0 0 1 4 0V15a6 6 0 0 1-6 6h-2a6 6 0 0 1-4.8-2.4L5 15.5a2 2 0 0 1 3-2.6L9 14"/></svg><span><span class="hc">Click</span><span class="ht">Tap</span> a book to open</span></span><img class="cabi" src="{B}/img/cabinet.webp" alt="The Aragon Library" width="1286" height="844"><img class="cabi cabm" src="{B}/img/cabinet-m.webp" alt="" width="834" height="1158" loading="lazy"><div class="row">{''.join(f'<div class="cell">{b3(BOOKS[j])}</div>' for j in SHELF)}</div></div><div class="labels">{''.join(lab(BOOKS[j]) for j in SHELF)}</div></div></div></section>
+<div class="lib"><div class="cabw"><span class="lhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 9.5a2 2 0 0 1 4 0V11"/><path d="M17 10.5a2 2 0 0 1 4 0V15a6 6 0 0 1-6 6h-2a6 6 0 0 1-4.8-2.4L5 15.5a2 2 0 0 1 3-2.6L9 14"/></svg><span><span class="hc">Click</span><span class="ht">Tap</span> a book to open</span></span><img class="cabi" src="{B}/img/cabinet.webp" alt="The Aragon Library" width="1286" height="844"><img class="cabi cabm" src="{B}/img/cabinet-m.webp" alt="" width="834" height="1158" loading="lazy"><div class="row">{''.join(f'<div class="cell">{b3(BOOKS[j])}</div>' for j in SHELF[:3])}</div>{''.join(f'<div class="ontop"><div class="cell">{b3(BOOKS[j])}</div></div>' for j in SHELF[3:])}</div><div class="labels">{''.join(lab(BOOKS[j]) for j in SHELF)}</div></div></div></section>
 <section class="scr libscr" id="awards"><div class="wrap"><div class="lib">{aw3("h",True)}</div></div></section>
 <section class="scr libscr" id="magazines"><div class="wrap"><div class="lib mlib">{RACK_CAP}{rack()}</div></div></section><!--INFOSEC-->
 
@@ -1171,7 +1175,7 @@ write(f'{ROOT}/award-room/index.html',page("Awards · Manuel R. Aragon","All awa
 
 shelf=[BOOKS[j] for j in SHELF]
 body=f"""<main class="room"><div class="wrap"><div class="phead"><div><a class="backl" href="{B}/">{BACK}Home</a><div class="k" style="display:flex;margin-top:16px">The library</div><h1>Books</h1></div></div></div>
-<div class="lib"><div class="cabw"><span class="lhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 9.5a2 2 0 0 1 4 0V11"/><path d="M17 10.5a2 2 0 0 1 4 0V15a6 6 0 0 1-6 6h-2a6 6 0 0 1-4.8-2.4L5 15.5a2 2 0 0 1 3-2.6L9 14"/></svg><span><span class="hc">Click</span><span class="ht">Tap</span> a book to open</span></span><img class="cabi" src="{B}/img/cabinet.webp" alt="The Aragon Library" width="1286" height="844"><img class="cabi cabm" src="{B}/img/cabinet-m.webp" alt="" width="834" height="1158" loading="lazy"><div class="row">{''.join(f'<div class="cell">{b3(b)}</div>' for b in shelf)}</div></div><div class="labels">{''.join(lab(b) for b in shelf)}</div></div></main>
+<div class="lib"><div class="cabw"><span class="lhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 9.5a2 2 0 0 1 4 0V11"/><path d="M17 10.5a2 2 0 0 1 4 0V15a6 6 0 0 1-6 6h-2a6 6 0 0 1-4.8-2.4L5 15.5a2 2 0 0 1 3-2.6L9 14"/></svg><span><span class="hc">Click</span><span class="ht">Tap</span> a book to open</span></span><img class="cabi" src="{B}/img/cabinet.webp" alt="The Aragon Library" width="1286" height="844"><img class="cabi cabm" src="{B}/img/cabinet-m.webp" alt="" width="834" height="1158" loading="lazy"><div class="row">{''.join(f'<div class="cell">{b3(b)}</div>' for b in shelf[:3])}</div>{''.join(f'<div class="ontop"><div class="cell">{b3(b)}</div></div>' for b in shelf[3:])}</div><div class="labels">{''.join(lab(b) for b in shelf)}</div></div></main>
 {bov_js()}"""
 write(f'{ROOT}/library/index.html',page("Books · Manuel R. Aragon","Books by Manuel R. Aragon.",body,LIB_CSS+BOV_CSS,'library'))
 
@@ -1464,6 +1468,6 @@ for _rel,_first in {'index.html':'me','books/index.html':'books','awards/index.h
 # SEO: robots.txt and sitemap
 _today=__import__('datetime').date.today().isoformat()
 open(os.path.join(OUT,'robots.txt'),'w').write("User-agent: *\nAllow: /\nDisallow: /magazine-links/\n\nSitemap: https://manuelraragon.com/sitemap.xml\n")
-_urls=['/','/books/','/awards/','/magazines/','/info/','/your-past-is-a-lesson/','/community/','/community/the-tax-perspective/','/community/your-past-is-a-lesson/','/community/success-dna/']
+_urls=['/','/books/','/awards/','/magazines/','/info/','/your-past-is-a-lesson/','/community/','/community/the-tax-perspective/','/community/your-past-is-a-lesson/','/community/success-dna/','/community/top-50-fearless-leaders/']
 open(os.path.join(OUT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>https://manuelraragon.com{u}</loc><lastmod>{_today}</lastmod><priority>{"1.0" if u=="/" else "0.8"}</priority></url>\n' for u in _urls)+'</urlset>\n')
 print('seo files written')
