@@ -1356,12 +1356,20 @@ _h=_h.replace('<a class="ct" href="/manuel-aragon/info/"','<a class="ct" href="/
 open(_hp,'w').write(_h)
 os.makedirs(f'{ROOT}/contact',exist_ok=True)
 open(f'{ROOT}/contact/index.html','w').write(f'<!doctype html><meta charset="utf-8"><title>Info · Manuel R. Aragon</title><meta http-equiv="refresh" content="0;url={B}/info/"><link rel="canonical" href="{B}/info/"><a href="{B}/info/">Info</a>')
+import re as _re
 _home=open(f'{ROOT}/index.html').read()
 _T={'books':('Books','Books by Manuel R. Aragon (Manuel Robert Aragon), including Your Past Is a Lesson, Not a Life Sentence and The Tax Perspective.'),'awards':('Awards','Awards and honours of Manuel R. Aragon (Manuel Robert Aragon), including #1 Global Tax Specialist 2026.'),'magazines':('Magazines','Magazine covers and features on Manuel R. Aragon (Manuel Robert Aragon), tax specialist and author.'),'info':('Contact','Contact Manuel R. Aragon (Manuel Robert Aragon). Offices in Thornton, Colorado and Houston, Texas.')}
 _t0='Manuel R. Aragon (Manuel Robert Aragon) · Tax Specialist &amp; Author';_d0='Official website of Manuel R. Aragon (Manuel Robert Aragon): tax specialist, author of Your Past Is a Lesson, Not a Life Sentence, and founder of Aragon Tax Return Services.'
 for _sec in ['books','awards','magazines','info']:
     _tt=f'{_T[_sec][0]} · Manuel R. Aragon';_dd=_T[_sec][1]
-    _x=_home.replace('https://manuelraragon.com/og.jpg',f'https://manuelraragon.com/og-{_sec}.jpg').replace(f'<title>{_t0}</title>',f'<title>{e(_tt)}</title>').replace(f'content="{_t0}">',f'content="{e(_tt)}">').replace(f'content="{_d0}">',f'content="{e(_dd)}">').replace('content="https://manuelraragon.com/">',f'content="https://manuelraragon.com/{_sec}">').replace('<link rel="canonical" href="https://manuelraragon.com/">',f'<link rel="canonical" href="https://manuelraragon.com/{_sec}{"/" if _sec=="info" else ""}">')
+    _x=_home.replace('https://manuelraragon.com/og.jpg',f'https://manuelraragon.com/og-{_sec}.jpg').replace(f'<title>{_t0}</title>',f'<title>{e(_tt)}</title>').replace(f'content="{_t0}">',f'content="{e(_tt)}">').replace(f'content="{_d0}">',f'content="{e(_dd)}">').replace('content="https://manuelraragon.com/">',f'content="https://manuelraragon.com/{_sec}/">').replace('<link rel="canonical" href="https://manuelraragon.com/">',f'<link rel="canonical" href="https://manuelraragon.com/{_sec}/">')
+    _pre={'books':[('cabinet-m.webp','(max-width:820px) and (orientation:portrait)'),('cabinet.webp','(min-width:821px), (orientation:landscape)')],'awards':[('aw-leading.webp','')],'magazines':[('crate-back.webp',''),('crate-front.webp','')],'info':[('desk.webp',''),('paper.webp',''),('pen.webp','')]}[_sec]
+    _x=_x.replace('</title>','</title>'+''.join(f'<link rel="preload" as="image" href="{B}/img/{f}" fetchpriority="high"'+(f' media="{m}"' if m else '')+'>' for f,m in _pre),1)
+    _a=_x.find(f'id="{_sec}"');_b=_x.find('<section',_a+10);_b=len(_x) if _b<0 else _b
+    _blk=_x[_a:_b]
+    if _sec=='awards':_blk=_re.sub(r'(<img[^>]*aw-leading[^>]*?) loading="lazy"',r'\1 fetchpriority="high"',_blk)
+    else:_blk=_blk.replace(' loading="lazy"','')
+    _x=_x[:_a]+_blk+_x[_b:]
     os.makedirs(f'{ROOT}/{_sec}',exist_ok=True);open(f'{ROOT}/{_sec}/index.html','w').write(_x)
 for _slug,_sec in [('library','books'),('award-room','awards'),('cover-room','magazines')]:
     os.makedirs(f'{ROOT}/{_slug}',exist_ok=True)
@@ -1451,6 +1459,6 @@ for _f in glob.glob(os.path.join(OUT,'**','*.html'),recursive=True):
 # SEO: robots.txt and sitemap
 _today=__import__('datetime').date.today().isoformat()
 open(os.path.join(OUT,'robots.txt'),'w').write("User-agent: *\nAllow: /\nDisallow: /magazine-links/\n\nSitemap: https://manuelraragon.com/sitemap.xml\n")
-_urls=['/','/books','/awards','/magazines','/info/','/your-past-is-a-lesson/','/community/','/community/the-tax-perspective/','/community/your-past-is-a-lesson/']
+_urls=['/','/books/','/awards/','/magazines/','/info/','/your-past-is-a-lesson/','/community/','/community/the-tax-perspective/','/community/your-past-is-a-lesson/']
 open(os.path.join(OUT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>https://manuelraragon.com{u}</loc><lastmod>{_today}</lastmod><priority>{"1.0" if u=="/" else "0.8"}</priority></url>\n' for u in _urls)+'</urlset>\n')
 print('seo files written')
