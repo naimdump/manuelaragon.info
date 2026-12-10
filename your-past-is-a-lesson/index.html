@@ -41,7 +41,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
 #intro .lid{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 #intro .plate{position:absolute;left:7.81%;top:58.7%;width:18.09%;height:15.35%;display:flex;align-items:center;justify-content:center;gap:.55em;font:600 var(--pf,10px)/1 Inter,system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#E9EEF6;white-space:nowrap}
 #intro .plate i{display:block;width:1em;height:1em;fill:#E2B850}#intro .plate i svg{display:block;width:100%;height:100%}
-#intro .chip{position:absolute;left:0;top:0;white-space:nowrap;font:600 15px/1 Inter,system-ui,sans-serif;letter-spacing:.01em;color:#0A1A38;background:#FFFFFF;border-radius:10px;padding:11px 18px;box-shadow:0 0 0 1px rgba(11,35,80,.22),0 8px 22px rgba(15,25,55,.16);will-change:transform,opacity;opacity:0;z-index:4}
+#intro .chip{position:absolute;left:0;top:0;white-space:nowrap;font:600 15px/1 Inter,system-ui,sans-serif;letter-spacing:.01em;color:#0A1A38;background:#FFFFFF;border-radius:10px;padding:11px 18px;box-shadow:0 0 0 1px rgba(11,35,80,.22),0 8px 22px rgba(15,25,55,.16);will-change:transform,filter;filter:opacity(0);z-index:4}
 #intro .chip b{color:#1C4FA6;font-weight:700}
 @media (max-width:480px){#intro .chip{font-size:13.5px;padding:10px 15px}}
 /* the print window (fast-forward view through the cassette) */
@@ -88,7 +88,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
 </style><script>window.cpHash0=location.hash</script>
 </head><body oncontextmenu="return false">
 <div id="intro" aria-label="Your Past Is a Lesson, Not a Life Sentence">
-<div class="cam">
+<div class="cam" aria-hidden="true">
 <div class="bshadow"></div>
 <div class="book"><div class="b3"><div class="back"><img src="/your-past-is-a-lesson/p/002.webp?v=5" alt=""></div><div class="top"></div><div class="spine"><span>YOUR PAST IS A LESSON <i>✦</i> MANUEL R. ARAGON</span></div><div class="edge"></div><div class="inner"><img src="/your-past-is-a-lesson/p/002.webp?v=5" alt=""></div><div class="cv"><img src="/your-past-is-a-lesson/p/001.webp?v=5" alt="Your Past Is a Lesson, Not a Life Sentence by Manuel R. Aragon"><div class="in"></div><div class="gl"></div></div></div></div>
 <div class="pr"><img src="/your-past-is-a-lesson/printer.webp?v=1" alt="" draggable="false"><span class="plate"></span>
@@ -108,7 +108,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
 <template id="star"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0C21.4 14 26 18.6 40 20 26 21.4 21.4 26 20 40 18.6 26 14 21.4 0 20 14 18.6 18.6 14 20 0Z"/></svg></template>
 
 <main class="reader" id="reader">
-<figure class="pp" id="p1"><img fetchpriority="high" src="/your-past-is-a-lesson/p/001.webp?v=5" srcset="/your-past-is-a-lesson/p/001-s.webp 600w, /your-past-is-a-lesson/p/001.webp?v=5 1000w" sizes="(max-width:700px) 92vw, 460px" width="1000" height="1500" alt="Front cover" draggable="false"><figcaption>1</figcaption></figure>
+<figure class="pp" id="p1"><img fetchpriority="high" src="/your-past-is-a-lesson/p/001.webp?v=5" srcset="/your-past-is-a-lesson/p/001-s.webp?v=6 700w, /your-past-is-a-lesson/p/001.webp?v=5 1000w" sizes="(max-width:700px) 92vw, 460px" width="1000" height="1500" alt="Front cover" draggable="false"><figcaption>1</figcaption></figure>
 <figure class="pp" id="p2"><img src="/your-past-is-a-lesson/p/002.webp?v=5" width="1000" height="1500" alt="Back cover" draggable="false"><figcaption>2</figcaption></figure>
 </main>
 <nav class="bar" aria-label="Book navigation">
@@ -237,7 +237,7 @@ const drawLid=a=>{const sa=Math.sin(a),ca=Math.cos(a),yf=49+98*ca-300*sa,hw=563-
   lt.setAttribute('d',`M${f(p1[0])} ${f(p1[1])} L${f(p2[0])} ${f(p2[1])} L${f(p3[0])} ${f(p3[1])} L${f(p4[0])} ${f(p4[1])} Z`);
   const th=14*sa;le.setAttribute('d',`M${f(FL[0])} ${f(yf)} L${f(FR[0])} ${f(yf)} L${f(FR[0])} ${f(yf+th)} L${f(FL[0])} ${f(yf+th)} Z`);
   lidg.setAttribute('opacity',cl(a/(12*Math.PI/180)).toFixed(3));cav.setAttribute('opacity',cl(a/(9*Math.PI/180)).toFixed(3))};
-const chips=FACTS.map((f,k)=>{const c=document.createElement('span');c.className='chip';c.innerHTML=f;intro.appendChild(c);return{c,k,t0:CH.start+k*CH.gap,side:k%2?1:-1,row:k%3,dropped:false}});
+const chips=FACTS.map((f,k)=>{const c=document.createElement('span');c.className='chip';c.setAttribute('aria-hidden','true');c.innerHTML=f;intro.appendChild(c);return{c,k,t0:CH.start+k*CH.gap,side:k%2?1:-1,row:k%3,dropped:false}});
 let lastGrp=-1,t0=0,started=false,last=performance.now(),done=false,raf,openAt=0,lastL=0,openFrom=null,openTo=0,flags={};
 const once=(k,fn)=>{if(!flags[k]){flags[k]=1;fn()}};
 const tick=now=>{const e0=started?now-t0:-1,e=started?e0-1500:-1,dt=now-last;last=now;O=((H-P.h)/2-P.y)*(1-ease(cl((e0-350)/1000)));
@@ -248,12 +248,12 @@ const tick=now=>{const e0=started?now-t0:-1,e=started?e0-1500:-1,dt=now-last;las
   if(ac2>=1)once('thump',thump);
   // ---- the career goes in, one by one, slowly enough to read
   const lidTop=P.y+(49+98*Math.cos(LIDMAX)-300*Math.sin(LIDMAX))*s,into={x:P.x+600*s,y:P.y+108*s};
-  chips.forEach(ch=>{const u=e-ch.t0,c=ch.c;if(u<0||ch.gone){c.style.opacity=0;return}
+  chips.forEach(ch=>{const u=e-ch.t0,c=ch.c;if(u<0||ch.gone){c.style.filter='opacity(0)';return}
     const w=c.offsetWidth,h=c.offsetHeight,ry=lidTop-30-h/2-ch.row*(chipH+16),sx=ch.side<0?-w/2-20:W+w/2+20,cx=W/2;
     const k1=out(cl(u/CH.inn)),kd=cl((u-CH.inn-CH.hold)/CH.drop),d2=kd*kd;
     let x=sx+(cx-sx)*k1,y=ry-(1-k1)*40+Math.sin(u*.004+ch.k)*2*(1-kd),r=(1-k1)*ch.side*-9,sc=1,op=cl(u/220);
     if(kd>0){x=x+(into.x-x)*d2;y=y+(into.y-y)*d2;sc=1-.82*d2;r=ch.side*6*d2;op=1-cl((kd-.6)/.4)}
-    c.style.transform=`translate3d(${(x-w/2).toFixed(1)}px,${(y-h/2+O).toFixed(1)}px,0) scale(${sc.toFixed(3)}) rotate(${r.toFixed(1)}deg)`;c.style.opacity=op.toFixed(3);
+    c.style.transform=`translate3d(${(x-w/2).toFixed(1)}px,${(y-h/2+O).toFixed(1)}px,0) scale(${sc.toFixed(3)}) rotate(${r.toFixed(1)}deg)`;c.style.filter=`opacity(${op.toFixed(3)})`;
     if(u>0&&!ch.came){ch.came=true;swish(ch.side)}
     if(kd>.8&&!ch.dropped){ch.dropped=true;plip(ch.side)}if(kd>=1)ch.gone=true});
   // ---- the camera: in to the print window, fast-forward the printing, back out
