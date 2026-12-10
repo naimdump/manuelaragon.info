@@ -3,16 +3,15 @@
 import os, html, time
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 V = str(int(time.time()))
-PAGES = [("", "Reader Communities · Manuel R. Aragon", "Free reader communities for Manuel R. Aragon's books. Ask questions, get weekly tips, learn from other readers.", "/og.jpg"),
-         ("the-tax-perspective", "The Tax Perspective Community · Manuel R. Aragon", "A free community for readers of The Tax Perspective. Ask Manuel tax questions and get weekly tips.", "/og-books.jpg"),
+PAGES = [("the-tax-perspective", "The Tax Perspective Community · Manuel R. Aragon", "A free community for readers of The Tax Perspective. Ask Manuel tax questions and get weekly tips.", "/og-books.jpg"),
          ("your-past-is-a-lesson", "Your Past Is a Lesson Community · Manuel R. Aragon", "A free community for readers of Your Past Is a Lesson, Not a Life Sentence. Share progress and ask Manuel.", "/your-past-is-a-lesson/og.jpg")]
 ARW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 LOGO={
  "your-past-is-a-lesson":('<svg class="lm" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#0B2350"/><path d="M10 33h7v-6h6v-6h6v-6h5" fill="none" stroke="#F2B33D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="15" r="2.6" fill="#F2B33D"/></svg>',"Your Past Is a Lesson","Reader community"),
  "the-tax-perspective":('<svg class="lm" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#0F3D2A"/><circle cx="15.5" cy="15.5" r="4.2" fill="none" stroke="#D9B866" stroke-width="2.8"/><circle cx="28.5" cy="28.5" r="4.2" fill="none" stroke="#D9B866" stroke-width="2.8"/><path d="M30 13 14 31" stroke="#D9B866" stroke-width="2.8" stroke-linecap="round"/></svg>',"The Tax Perspective","Reader community"),
  "":('<svg class="lm" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#0B2350"/><circle cx="17" cy="18" r="4.6" fill="none" stroke="#F2B33D" stroke-width="2.6"/><circle cx="28" cy="18" r="4.6" fill="none" stroke="#fff" stroke-width="2.6" opacity=".9"/><path d="M9.5 32c1.2-4.6 4.4-7 7.5-7s6.3 2.4 7.5 7M20.5 32c1.2-4.6 4.4-7 7.5-7s6.3 2.4 7.5 7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".9"/></svg>',"Reader Communities","Manuel R. Aragon’s books")}
-HR={"your-past-is-a-lesson":'<a class="hl" href="/community/">All communities</a><a class="hb" href="#access">Get access</a>',
-    "the-tax-perspective":'<a class="hl" href="/community/">All communities</a><a class="hb" href="#access">Get access</a>',
+HR={"your-past-is-a-lesson":'<a class="hl" href="/">Main site</a><a class="hb" href="#access">Get access</a>',
+    "the-tax-perspective":'<a class="hl" href="/">Main site</a><a class="hb" href="#access">Get access</a>',
     "":'<a class="hl" href="/">Main site</a>'}
 for slug, title, desc, og in PAGES:
     e = html.escape
