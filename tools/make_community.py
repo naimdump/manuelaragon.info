@@ -3,8 +3,8 @@
 import os, html, time
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 V = str(int(time.time()))
-PAGES = [("the-tax-perspective", "The Tax Perspective Community · Manuel R. Aragon", "A free community for readers of The Tax Perspective. Ask Manuel tax questions and get weekly tips.", "/og-books.jpg"),
-         ("your-past-is-a-lesson", "Your Past Is a Lesson Community · Manuel R. Aragon", "A free community for readers of Your Past Is a Lesson, Not a Life Sentence. Share progress and ask Manuel.", "/your-past-is-a-lesson/og.jpg")]
+PAGES = [("the-tax-perspective", "The Tax Perspective Community · Manuel R. Aragon", "A free community for readers of The Tax Perspective. Ask Manuel tax questions and get weekly tips.", "/community/the-tax-perspective/og.jpg"),
+         ("your-past-is-a-lesson", "Your Past Is a Lesson Community · Manuel R. Aragon", "A free community for readers of Your Past Is a Lesson, Not a Life Sentence. Share progress and ask Manuel.", "/community/your-past-is-a-lesson/og.jpg")]
 ARW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 LOGO={
  "your-past-is-a-lesson":('<svg class="lm" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#0B2350"/><path d="M10 33h7v-6h6v-6h6v-6h5" fill="none" stroke="#F2B33D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="15" r="2.6" fill="#F2B33D"/></svg>',"Your Past Is a Lesson","Reader community"),
@@ -20,7 +20,7 @@ for slug, title, desc, og in PAGES:
 <html lang="en"><head><meta charset="utf-8">
 <meta name="color-scheme" content="only light"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Manuel R. Aragon"><meta property="og:url" content="{url}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="https://manuelraragon.com{og}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="https://manuelraragon.com{og}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Manuel R. Aragon"><meta property="og:url" content="{url}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="https://manuelraragon.com{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="https://manuelraragon.com{og}">
 <meta name="theme-color" content="#F2F5FA"><link rel="canonical" href="{url}">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
