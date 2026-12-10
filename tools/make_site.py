@@ -102,6 +102,7 @@ BOOKS=[("Your Past Is a Lesson, Not a Life Sentence","The new book","/manuel-ara
  ("The Tax Perspective","Coming soon","/manuel-aragon/img/ttp.webp","","","soon","#0C3323"),
  ("Success DNA","International bestseller · Co-author","/manuel-aragon/img/sdna.webp","https://www.amazon.com/dp/163735388X","Buy on Amazon","live","#0D0C0A",1.59)]
 SHELF=[2,0,1]
+CMSLUG={'Your Past Is a Lesson, Not a Life Sentence':'your-past-is-a-lesson','The Tax Perspective':'the-tax-perspective','Success DNA':'success-dna'}
 e=html.escape
 ARR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>'
 EXT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>'
@@ -188,7 +189,7 @@ def clip_html(p,cw=None):
     st=f' style="--cw:{cw}"' if cw else ''
     return f'<div class="clip"{st}><div class="o">{e(p[0])}</div><div class="d">{e(p[1])}</div><hr><div class="h">{e(p[2])}</div></div>'
 NAVHTML=f'<nav><a href="{B}/">About</a><a href="{B}/books">Books</a><a href="{B}/awards">Awards</a><a href="{B}/magazines">Magazines</a><a class="ni" href="{B}/info/">Info</a></nav>'
-SECNAV='<nav class="secs" id="secnav"><a href="/manuel-aragon/" class="on">About</a><a href="/manuel-aragon/books">Books</a><a href="/manuel-aragon/awards">Awards</a><a href="/manuel-aragon/magazines">Magazines</a><a class="ni" href="/manuel-aragon/info/">Info</a><span class="ind" id="ind"></span></nav>'
+SECNAV='<nav class="secs" id="secnav"><a href="/manuel-aragon/" class="on">About</a><a href="/manuel-aragon/books">Books</a><a href="/manuel-aragon/awards">Awards</a><a href="/manuel-aragon/magazines">Magazines</a><a class="cmn" href="/community/">Community</a><a class="ni" href="/manuel-aragon/info/">Info</a><span class="ind" id="ind"></span></nav>'
 SFX_JS=r"""<script>window.SFX=(()=>{let a=null,nb=null;const C=window.AudioContext||window.webkitAudioContext;
 const get=()=>{if(!C)return null;if(!a){a=new C();const n=a.sampleRate*1.2;nb=a.createBuffer(1,n,a.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1}if(a.state!=='running')a.resume();return a};
 ['pointerdown','pointerup','touchstart','touchend','click','keydown','wheel'].forEach(ev=>addEventListener(ev,get,{passive:true,capture:true}));
@@ -348,7 +349,7 @@ BOV_CSS=r"""
 .bov h3{margin:0;font:800 clamp(26px,3vw,40px)/1.1 var(--sans);letter-spacing:-.03em;color:var(--navy)}
 .bov .lb{display:block;text-align:left}.bov .lb .st{margin-top:14px;font-size:13px;padding:6px 12px}
 .bov .go{display:inline-flex;align-items:center;gap:9px;margin-top:22px;padding:13px 22px;border-radius:var(--rad);font:600 15px var(--sans);color:#fff;background:var(--navy)}
-.bov .go svg{width:16px;height:16px}
+.bov .go svg{width:16px;height:16px}.bov .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.bov .acts{flex-direction:column;align-items:flex-start}.bov .acts .go{margin-top:0;min-width:252px;justify-content:center}.bov .go.cmb{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1.5px rgba(11,35,80,.18)}.bov .go.cmb:hover{box-shadow:inset 0 0 0 1.5px var(--navy)}@media(max-width:820px){.bov .acts{align-items:center}}
 .bov .x{position:absolute;top:20px;right:20px;transition:opacity .25s!important;width:44px;height:44px;border-radius:var(--rad);border:0;cursor:pointer;background:#fff;box-shadow:inset 0 0 0 1px var(--line),0 8px 20px rgba(11,35,80,.1);color:var(--navy);display:grid;place-items:center;opacity:0;transition:opacity .4s}
 .bov.ready .x{opacity:1}.bov .x svg{width:18px;height:18px}
 @property --bw{syntax:'<length>';inherits:true;initial-value:100px}
@@ -367,7 +368,7 @@ BOV_CSS=r"""
 @media(max-width:820px){.bov{flex-direction:column;gap:20px;text-align:center}.bov .ph{height:min(48svh,110vw)}.bov .lb{text-align:center}.bov .inf{max-width:88vw}.bov h3{font-size:24px}.bov .x{top:12px;right:12px}}
 """
 def bov_js():
-    data=[dict(t=b[0],img=b[2],u=b[3],cta=b[4],live=b[5]=='live',sp=b[6],r=(b[7] if len(b)>7 else 1.5)) for b in [BOOKS[j] for j in SHELF]]
+    data=[dict(t=b[0],img=b[2],u=b[3],cta=b[4],live=b[5]=='live',sp=b[6],r=(b[7] if len(b)>7 else 1.5),cm=CMSLUG.get(b[0],'')) for b in [BOOKS[j] for j in SHELF]]
     X=EXT.replace("'","\\'");A=ARR.replace("'","\\'")
     return "<script>(()=>{const D="+json.dumps(data)+",EX='"+X+"',AR='"+A+"';"+r"""
 const {whoosh,chime,back}=SFX;
@@ -378,7 +379,7 @@ const clr=()=>{tmr.forEach(clearTimeout);tmr=[]},later=(f,ms)=>tmr.push(setTimeo
 function finish(){if(!pend)return;const p=pend;pend=null;p.f.remove();p.s.style.visibility='';if(!fly)document.body.classList.remove('ov')}
 function geo(r0,b,w1){return {s:r0.width/w1,x:r0.left,y:r0.bottom-r0.width*b.r}}
 function open(i,thenGo){if(fly)return;clr();finish();const b=D[i];cellEl=cells()[i];src=cellEl.querySelector('.b3');
- ov.style.setProperty('--r',b.r);ov.querySelector('.inf').innerHTML=`<div class="lb"><h3>${b.t}</h3><span class="st ${b.live?'live':'soon'}"><i></i>${b.live?'Available now':'Coming soon'}</span></div>`+(b.u?`<a class="go" href="${b.u}">${b.cta}${b.u.startsWith('http')?EX:AR}</a>`:'');
+ ov.style.setProperty('--r',b.r);ov.querySelector('.inf').innerHTML=`<div class="lb"><h3>${b.t}</h3><span class="st ${b.live?'live':'soon'}"><i></i>${b.live?'Available now':'Coming soon'}</span></div>`+(b.u||b.cm?`<div class="acts">${b.u?`<a class="go" href="${b.u}">${b.cta}${b.u.startsWith('http')?EX:AR}</a>`:''}${b.cm?`<a class="go cmb" href="/community/${b.cm}/">Community for this book${AR}</a>`:''}</div>`:'');
  document.body.classList.add('ov');ov.classList.add('on');
  const r0=cellEl.getBoundingClientRect(),r1=ov.querySelector('.ph').getBoundingClientRect(),w1=r1.height/b.r,x1=r1.left+(r1.width-w1)/2,y1=r1.top,g=geo(r0,b,w1);
  const f=document.createElement('div');f.className='fly3';const cl=src.cloneNode(true);const t0=getComputedStyle(src).transform;cl.style.transform=t0;cl.style.transition='none';
@@ -913,7 +914,7 @@ header{position:fixed;left:0;right:0;background:transparent;border:0;-webkit-bac
 .dots{display:none}
 .secs{display:flex;gap:4px;padding:0}.hp nav.secs{position:absolute}
 .secs a{position:relative;z-index:1;padding:12px 18px;background:none!important;border-radius:var(--rad);font:600 13.5px var(--sans);color:var(--mut);transition:color .35s}
-.secs a.on{color:#fff}
+.secs a.on{color:#fff}@media(max-width:820px){.secs a.cmn{display:none}}
 .secs .ind{position:absolute;z-index:0;top:0;bottom:0;left:0;width:0;border-radius:7px;background:var(--navy);transition:transform .5s cubic-bezier(.6,0,.2,1),width .5s cubic-bezier(.6,0,.2,1)}
 @media(min-width:821px) and (max-width:1100px){.halo.seat .chip.c2,.halo.seat .chip.c3{right:-6%!important}.halo.seat .chip.c1{left:-12%!important}.g{gap:36px}.halo{height:auto;width:min(100%,66svh)}.chip.c1{left:-4%}.chip.c2,.chip.c3{right:-2%}}
 @media(max-width:820px){
@@ -1061,7 +1062,7 @@ let ty=null,used=false;addEventListener('touchstart',e=>{ty=e.touches[0].clientY
 addEventListener('touchmove',e=>{if(ty===null)return;const y=e.touches[0].clientY,d=ty-y;if(!want(d)&&!used)return;used=true;e.preventDefault();ty=y;tp=Math.max(0,Math.min(1,tp+d*.0032))},{passive:false,capture:true});
 addEventListener('touchend',e=>{if(used){e.stopImmediatePropagation();used=false;if(tp>.6&&tp<1)tp=1;else if(tp<.4&&tp>0)tp=tp}ty=null},{capture:true});
 addEventListener('keydown',e=>{const k=e.key;const d=['ArrowDown','PageDown',' '].includes(k)?1:['ArrowUp','PageUp'].includes(k)?-1:0;if(!d||!want(d))return;e.preventDefault();e.stopImmediatePropagation();tp=Math.max(0,Math.min(1,tp+d*.34))},{capture:true});
-document.querySelectorAll('#secnav a').forEach((a,k)=>a.addEventListener('click',()=>{if(k===0)return;tp=1;p=1},{capture:true}));
+document.querySelectorAll('#secnav a:not(.cmn)').forEach((a,k)=>a.addEventListener('click',()=>{if(k===0)return;tp=1;p=1},{capture:true}));
 })()</script>'''
 BELT='<div class="belt" aria-hidden="true"><div class="bring">'+''.join(f'<span class="sg" style="--a:{k*360/72:.3f}deg;--k:{k}"></span>' for k in range(72))+'</div></div>'
 home=f"""<div class="dots" id="dots"><a href="#me"></a><a href="#books"></a><a href="#awards"></a><a href="#magazines"></a><a href="#info"></a></div>
@@ -1091,7 +1092,7 @@ LIBHOME=r"""
 @media(max-width:820px){.lhead{margin-bottom:2svh}.libscr .ttl{font-size:28px}}
 """
 HOME_JS=r"""<style>html,body{overscroll-behavior:none}</style><script>
-const track=document.getElementById('track'),secs=[...track.children],dl=[...document.querySelectorAll('#dots a')],sn=[...document.querySelectorAll('#secnav a')],ind=document.getElementById('ind');
+const track=document.getElementById('track'),secs=[...track.children],dl=[...document.querySelectorAll('#dots a')],sn=[...document.querySelectorAll('#secnav a:not(.cmn)')],ind=document.getElementById('ind');
 function mark(i){sn.forEach((a,k)=>a.classList.toggle('on',k===i));const a=sn[i];if(a){ind.style.width=a.offsetWidth+'px';ind.style.transform=`translateX(${a.offsetLeft}px)`}}
 sn.forEach((a,k)=>a.onclick=e=>{e.preventDefault();go(k)});window.__goInfo=()=>go(secs.length-1);window.__secGo=d=>go(cur+d);addEventListener('resize',()=>mark(cur));let cur=0,lock=0,wl=0,armed=true,acc=0,la=0;
 function go(i){i=Math.max(0,Math.min(secs.length-1,i));if(i===cur)return;secs[cur].classList.remove('on');cur=i;try{history.replaceState(null,'',i?'/manuel-aragon/'+secs[i].id:'/manuel-aragon/')}catch(e){}document.body.dataset.sec=secs[i].id;secs[i].classList.add('on');dl.forEach((d,k)=>d.classList.toggle('on',k===i));mark(i);lock=performance.now()+650}
@@ -1463,6 +1464,6 @@ for _rel,_first in {'index.html':'me','books/index.html':'books','awards/index.h
 # SEO: robots.txt and sitemap
 _today=__import__('datetime').date.today().isoformat()
 open(os.path.join(OUT,'robots.txt'),'w').write("User-agent: *\nAllow: /\nDisallow: /magazine-links/\n\nSitemap: https://manuelraragon.com/sitemap.xml\n")
-_urls=['/','/books/','/awards/','/magazines/','/info/','/your-past-is-a-lesson/','/community/','/community/the-tax-perspective/','/community/your-past-is-a-lesson/']
+_urls=['/','/books/','/awards/','/magazines/','/info/','/your-past-is-a-lesson/','/community/','/community/the-tax-perspective/','/community/your-past-is-a-lesson/','/community/success-dna/']
 open(os.path.join(OUT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>https://manuelraragon.com{u}</loc><lastmod>{_today}</lastmod><priority>{"1.0" if u=="/" else "0.8"}</priority></url>\n' for u in _urls)+'</urlset>\n')
 print('seo files written')

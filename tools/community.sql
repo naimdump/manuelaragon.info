@@ -9,13 +9,13 @@ create table if not exists cm_profiles (
 create table if not exists cm_admins (user_id uuid primary key references auth.users on delete cascade);
 create table if not exists cm_members (
   user_id uuid not null references cm_profiles(id) on delete cascade,
-  community text not null check (community in ('the-tax-perspective','your-past-is-a-lesson')),
+  community text not null check (community ~ '^[a-z0-9-]{2,60}$'),
   joined_at timestamptz not null default now(),
   primary key (user_id, community)
 );
 create table if not exists cm_posts (
   id bigint generated always as identity primary key,
-  community text not null check (community in ('the-tax-perspective','your-past-is-a-lesson')),
+  community text not null check (community ~ '^[a-z0-9-]{2,60}$'),
   author uuid not null default auth.uid() references cm_profiles(id) on delete cascade,
   kind text not null default 'post' check (kind in ('post','question','tip','update')),
   body text not null check (char_length(body) between 1 and 4000),

@@ -5,7 +5,8 @@ ROOT = os.path.join(os.path.dirname(__file__), "..")
 V = str(int(time.time()))
 PAGES = [("", "Reader Communities · Manuel R. Aragon", "Free reader communities for Manuel R. Aragon's books. Ask questions, get weekly tips, learn from other readers.", "/og.jpg"),
          ("the-tax-perspective", "The Tax Perspective Community · Manuel R. Aragon", "A free community for readers of The Tax Perspective. Ask Manuel tax questions and get weekly tips.", "/og-books.jpg"),
-         ("your-past-is-a-lesson", "Your Past Is a Lesson Community · Manuel R. Aragon", "A free community for readers of Your Past Is a Lesson, Not a Life Sentence. Share progress and ask Manuel.", "/your-past-is-a-lesson/og.jpg")]
+         ("your-past-is-a-lesson", "Your Past Is a Lesson Community · Manuel R. Aragon", "A free community for readers of Your Past Is a Lesson, Not a Life Sentence. Share progress and ask Manuel.", "/your-past-is-a-lesson/og.jpg"),
+         ("success-dna", "Success DNA Community · Manuel R. Aragon", "A free community for readers of Success DNA. Talk through the ideas and ask Manuel questions.", "/og-books.jpg")]
 for slug, title, desc, og in PAGES:
     e = html.escape
     url = "https://manuelraragon.com/community/" + (slug + "/" if slug else "")

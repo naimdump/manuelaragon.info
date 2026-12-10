@@ -8,7 +8,11 @@ const BOOKS={
  'your-past-is-a-lesson':{name:'Your Past Is a Lesson, Not a Life Sentence',short:'Your Past Is a Lesson',cover:'/img/ypl.webp',amazon:'https://www.amazon.com/dp/B0HTQSGSSM',
   about:'For readers of Your Past Is a Lesson. Share your progress, answer the Check Yourself questions together and ask Manuel what you’re stuck on.',
   perks:['Ask Manuel what you’re stuck on','Weekly lessons and action steps','Support from people on the same road'],
-  rules:['Be kind. Everyone here is building.','No judging anyone’s past','Keep private details private']}
+  rules:['Be kind. Everyone here is building.','No judging anyone’s past','Keep private details private']},
+ 'success-dna':{name:'Success DNA',short:'Success DNA',cover:'/img/sdna.webp',amazon:'https://www.amazon.com/dp/163735388X',
+  about:'For readers of Success DNA, the international bestseller Manuel co-authored. Talk through the ideas, ask Manuel questions and share your wins.',
+  perks:['Ask Manuel about his chapter','Ideas you can use at work','Share your wins with readers'],
+  rules:['Be kind and respectful','No spam or selling','Keep private details private']}
 };
 const I={
  back:'<path d="M15 18l-6-6 6-6"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',lock:'<rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
@@ -63,7 +67,7 @@ function supaDB(){
 
 /* ---------- data: preview (no database yet) ---------- */
 function demoDB(){
- const K='cm-demo-v1',now=Date.now(),h=36e5;
+ const K='cm-demo-v2',now=Date.now(),h=36e5;
  const seed={user:null,profile:null,members:{},posts:[
   {id:1,c:'the-tax-perspective',kind:'update',body:'Welcome to The Tax Perspective community! Ask anything about the book, post your wins, and check the Tips tab every week.',pinned:true,at:now-50*h,name:'Manuel R. Aragon',admin:true,likes:24,cm:[]},
   {id:2,c:'the-tax-perspective',kind:'tip',body:'Keep every receipt for business costs, even the small ones. A $4 parking fee here and there adds up by April.',at:now-20*h,name:'Manuel R. Aragon',admin:true,likes:18,cm:[]},
@@ -72,7 +76,8 @@ function demoDB(){
   {id:5,c:'your-past-is-a-lesson',kind:'update',body:'Welcome! This is a place to build, not to judge. Share where you are, answer the Check Yourself questions, and ask me anything.',pinned:true,at:now-48*h,name:'Manuel R. Aragon',admin:true,likes:31,cm:[]},
   {id:6,c:'your-past-is-a-lesson',kind:'tip',body:'This week: write down the last three times anger made a choice for you. Who was there? What happened right before? Look for the pattern.',at:now-22*h,name:'Manuel R. Aragon',admin:true,likes:22,cm:[]},
   {id:7,c:'your-past-is-a-lesson',kind:'question',body:'How do I say no to family who keep asking for money without feeling like a traitor?',answered:true,at:now-9*h,name:'Jordan T.',likes:7,cm:[{id:71,body:'You can love someone and still say no. Set your rule before the ask, then say it calmly. Chapter 2 has the exact steps.',at:now-8*h,name:'Manuel R. Aragon',admin:true}]},
-  {id:8,c:'your-past-is-a-lesson',kind:'post',body:'Day 30 of my new habit. Finished one task every single day, even the bad ones.',at:now-3*h,name:'Dee M.',likes:14,cm:[]}]};
+  {id:8,c:'your-past-is-a-lesson',kind:'post',body:'Day 30 of my new habit. Finished one task every single day, even the bad ones.',at:now-3*h,name:'Dee M.',likes:14,cm:[]},
+  {id:9,c:'success-dna',kind:'update',body:'Welcome to the Success DNA readers community! Tell us which idea from the book you are putting to work, and ask me anything about my chapter.',pinned:true,at:now-30*h,name:'Manuel R. Aragon',admin:true,likes:12,cm:[]}]};
  let S;try{S=JSON.parse(localStorage.getItem(K))||seed}catch(e){S=seed}
  const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}},w=v=>new Promise(r=>setTimeout(()=>r(v),180));
  let nid=1000;
@@ -133,7 +138,13 @@ async function headerMe(){
 /* ---------- hub ---------- */
 async function hub(){
  const root=$('#app');
- root.innerHTML=`${DB.demo?'<div class="pv">Preview with sample posts. Sign-in goes live once the database is connected.</div>':''}<div class="hd"><div class="k">Reader communities</div><h1>Join the readers</h1><p>Every book has its own free community. Ask Manuel questions, get weekly tips and learn from other readers.</p></div><div class="books">${Object.entries(BOOKS).map(([s,b])=>`<div class="card bc"><a class="cv" href="/community/${s}/"><img src="${b.cover}" alt="${esc(b.name)} cover"></a><div class="tx"><div class="k">Book community</div><h2>${esc(b.short)}</h2><ul>${b.perks.map(x=>`<li>${ic('check')}${esc(x)}</li>`).join('')}</ul><div class="ft"><span class="ct2" data-c="${s}">&nbsp;</span><a class="btn" href="/community/${s}/">Open community ${ic('arrow')}</a></div></div></div>`).join('')}</div>`;
+ const ORD=['your-past-is-a-lesson','the-tax-perspective','success-dna'].filter(k=>BOOKS[k]).concat(Object.keys(BOOKS).filter(k=>!['your-past-is-a-lesson','the-tax-perspective','success-dna'].includes(k)));
+ root.innerHTML=`${DB.demo?'<div class="pv">Preview with sample posts. Sign-in goes live once the database is connected.</div>':''}
+ <section class="hh"><div class="k">Reader communities</div><h1>A community for every book</h1><p>Each of Manuel’s books has its own free space to ask questions, get weekly lessons and grow with other readers.</p>
+ <div class="host"><img src="/your-past-is-a-lesson/manuel.jpg" alt=""><div><b>Hosted by Manuel R. Aragon</b><small>Free to join · Sign in with your email</small></div></div></section>
+ <div class="how">${[['q','Ask Manuel','Post a question. Manuel answers.'],['tip','Weekly lessons','Tips and action steps every week.'],['chat','Reader posts','Share progress with other readers.']].map(([i,t,d])=>`<div class="hw"><span class="hi">${ic(i)}</span><div><b>${t}</b><small>${d}</small></div></div>`).join('')}</div>
+ <div class="lt"><h2>Choose your book</h2><span>${ORD.length} communities</span></div>
+ <div class="bl">${ORD.map(s=>{const b=BOOKS[s];return`<article class="card br"><a class="cv" href="/community/${s}/" tabindex="-1" aria-hidden="true"><img src="${b.cover}" alt=""></a><div class="tx"><div class="k">Community for this book</div><h2><a href="/community/${s}/">${esc(b.name)}</a></h2><p>${esc(b.about)}</p><ul>${b.perks.map(x=>`<li>${ic('check')}${esc(x)}</li>`).join('')}</ul></div><div class="go"><span class="ct2" data-c="${s}">&nbsp;</span><a class="btn" href="/community/${s}/">Open community ${ic('arrow')}</a></div></article>`}).join('')}</div>`;
  const c=await DB.counts().catch(()=>({}));document.querySelectorAll('[data-c]').forEach(e=>{const n=c[e.dataset.c]||0;e.textContent=n?plural(n,'member'):'Be one of the first members'});
  headerMe();
 }
@@ -143,7 +154,7 @@ async function community(slug){
  const B=BOOKS[slug],root=$('#app');
  let u=null,prof=null,mem=false,adm=false,posts=[],more=true;
  root.innerHTML=`${DB.demo?'<div class="pv">Preview with sample posts. Sign-in goes live once the database is connected.</div>':''}
- <div class="card top"><div class="cv"><img src="${B.cover}" alt=""></div><div class="tx"><h1>${esc(B.short)}</h1><div class="mc"><i></i><span id="mc">Reader community</span></div></div><div class="act" id="act"></div></div>
+ <div class="card top"><div class="cv"><img src="${B.cover}" alt=""></div><div class="tx"><div class="k">Community for this book</div><h1>${esc(B.short)}</h1><div class="mc"><i></i><span id="mc">Reader community</span></div></div><div class="act" id="act"></div></div>
  <div class="grid"><div id="main"></div>
  <aside class="side"><div class="card sb"><div class="au" style="margin:0"><img src="/your-past-is-a-lesson/manuel.jpg" alt=""><div><b>Manuel R. Aragon</b><small>Author · answers your questions</small></div></div><p>${esc(B.about)}</p><p style="font-size:13.5px">${esc(B.rules.join(' · '))}</p>${B.amazon?`<a class="lnk" href="${B.amazon}" target="_blank" rel="noopener">Get the book on Amazon ${ic('arrow')}</a>`:''}</div></aside></div>`;
  const sh=sheet(async()=>{await refreshUser();if(!mem){await joinNow()}else{render();load()}});
