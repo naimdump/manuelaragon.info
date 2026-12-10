@@ -190,7 +190,7 @@ def clip_html(p,cw=None):
     st=f' style="--cw:{cw}"' if cw else ''
     return f'<div class="clip"{st}><div class="o">{e(p[0])}</div><div class="d">{e(p[1])}</div><hr><div class="h">{e(p[2])}</div></div>'
 NAVHTML=f'<nav><a href="{B}/">About</a><a href="{B}/books">Books</a><a href="{B}/awards">Awards</a><a href="{B}/magazines">Magazines</a><a class="ni" href="{B}/info/">Info</a></nav>'
-SECNAV='<nav class="secs" id="secnav"><a href="/manuel-aragon/" class="on">About</a><a href="/manuel-aragon/books">Books</a><a href="/manuel-aragon/awards">Awards</a><a href="/manuel-aragon/magazines">Magazines</a><a class="cmn" href="/community/">Community</a><a class="ni" href="/manuel-aragon/info/">Info</a><span class="ind" id="ind"></span></nav>'
+SECNAV='<nav class="secs" id="secnav"><a href="/manuel-aragon/" class="on">About</a><a href="/manuel-aragon/books">Books</a><a href="/manuel-aragon/awards">Awards</a><a href="/manuel-aragon/magazines">Magazines</a><a href="/manuel-aragon/community">Community</a><a class="ni" href="/manuel-aragon/info/">Info</a><span class="ind" id="ind"></span></nav>'
 SFX_JS=r"""<script>window.SFX=(()=>{let a=null,nb=null;const C=window.AudioContext||window.webkitAudioContext;
 const get=()=>{if(!C)return null;if(!a){a=new C();const n=a.sampleRate*1.2;nb=a.createBuffer(1,n,a.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1}if(a.state!=='running')a.resume();return a};
 ['pointerdown','pointerup','touchstart','touchend','click','keydown','wheel'].forEach(ev=>addEventListener(ev,get,{passive:true,capture:true}));
@@ -1065,10 +1065,32 @@ let ty=null,used=false;addEventListener('touchstart',e=>{ty=e.touches[0].clientY
 addEventListener('touchmove',e=>{if(ty===null)return;const y=e.touches[0].clientY,d=ty-y;if(!want(d)&&!used)return;used=true;e.preventDefault();ty=y;tp=Math.max(0,Math.min(1,tp+d*.0032))},{passive:false,capture:true});
 addEventListener('touchend',e=>{if(used){e.stopImmediatePropagation();used=false;if(tp>.6&&tp<1)tp=1;else if(tp<.4&&tp>0)tp=tp}ty=null},{capture:true});
 addEventListener('keydown',e=>{const k=e.key;const d=['ArrowDown','PageDown',' '].includes(k)?1:['ArrowUp','PageUp'].includes(k)?-1:0;if(!d||!want(d))return;e.preventDefault();e.stopImmediatePropagation();tp=Math.max(0,Math.min(1,tp+d*.34))},{capture:true});
-document.querySelectorAll('#secnav a:not(.cmn)').forEach((a,k)=>a.addEventListener('click',()=>{if(k===0)return;tp=1;p=1},{capture:true}));
+document.querySelectorAll('#secnav a').forEach((a,k)=>a.addEventListener('click',()=>{if(k===0)return;tp=1;p=1},{capture:true}));
 })()</script>'''
 BELT='<div class="belt" aria-hidden="true"><div class="bring">'+''.join(f'<span class="sg" style="--a:{k*360/72:.3f}deg;--k:{k}"></span>' for k in range(72))+'</div></div>'
-home=f"""<div class="dots" id="dots"><a href="#me"></a><a href="#books"></a><a href="#awards"></a><a href="#magazines"></a><a href="#info"></a></div>
+_cmb=[BOOKS[j] for j in [0,1,2,3]]
+CMSEC='<section class="scr cmscr" id="community"><style>'+r"""
+.cmscr{overflow-y:auto;overscroll-behavior:contain;align-items:flex-start}
+.cmscr .wrap{margin-top:auto;margin-bottom:auto}.cmh .ttl{text-wrap:balance}
+.cmh{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:clamp(6px,3vh,40px) 0 clamp(18px,3.4vh,34px)}
+.cmh .ttl{margin-top:10px;max-width:none}
+.cmh p{margin:10px 0 0;color:var(--mut);font-size:16.5px;max-width:520px}
+.cmh .all{flex:none;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:var(--rad);background:var(--navy);color:#fff;font:600 14.5px var(--sans)}
+.cmh .all svg{width:16px;height:16px}
+.cmg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cmc{display:flex;flex-direction:column;padding:16px 16px 18px;border-radius:var(--rad2);background:#fff;box-shadow:inset 0 0 0 1px var(--line),0 8px 24px rgba(11,35,80,.06);transition:transform .25s,box-shadow .25s}
+.cmc:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px var(--line),0 16px 34px rgba(11,35,80,.12)}
+.cmc .cv{height:clamp(130px,25vh,210px);display:flex;align-items:flex-end;justify-content:center;padding:14px 0 16px;border-radius:calc(var(--rad2) - 6px);background:linear-gradient(180deg,#F4F6FA,#EAEEF5)}
+.cmc .cv img{height:100%;width:auto;max-width:86%;object-fit:contain;border-radius:2px 5px 5px 2px;box-shadow:0 10px 22px rgba(11,35,80,.25)}
+.cmc .kk{margin-top:14px;font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#8A6516}
+.cmc b{display:block;margin-top:6px;font:700 17px/1.25 var(--serif);color:var(--ink)}
+.cmc .op{margin-top:auto;padding-top:14px;display:inline-flex;align-items:center;gap:7px;font:600 14px var(--sans);color:var(--navy)}
+.cmc .op svg{width:15px;height:15px}
+@media(max-width:820px){.cmscr{padding:76px 0 64px}.cmh{flex-direction:column;align-items:flex-start;margin:6px 0 16px}.cmh p{font-size:15px;margin-top:6px}.cmh .all{display:none}
+ .cmg{grid-template-columns:1fr 1fr;gap:10px}.cmc{padding:10px 10px 12px}.cmc .cv{height:clamp(96px,17svh,150px);padding:10px 0 12px}.cmc .kk{margin-top:10px;font-size:9px;letter-spacing:.04em;white-space:nowrap}.cmc b{font-size:14.5px}.cmc .op{font-size:13px;padding-top:10px}.cmall{display:flex!important}body[data-sec=community] .hint{opacity:0}}
+.cmall{display:none;justify-content:center;margin-top:14px}.cmall a{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:var(--rad);background:var(--navy);color:#fff;font:600 14px var(--sans)}.cmall svg{width:15px;height:15px}
+"""+'</style><div class="wrap"><div class="cmh"><div><div class="k">Reader communities</div><h2 class="ttl">A community for every book</h2><p>Ask Manuel questions, get weekly lessons and grow with other readers. Free for every reader.</p></div><a class="all" href="/community/">All communities'+ARR+'</a></div><div class="cmg">'+''.join(f'<a class="cmc" href="/community/{CMSLUG[b[0]]}/"><span class="cv"><img src="{b[2]}" alt="{e(b[0])} cover" loading="lazy"></span><span class="kk">Community for this book</span><b>{e(b[0])}</b><span class="op">Open community{ARR}</span></a>' for b in _cmb)+'</div><div class="cmall"><a href="/community/">All communities'+ARR+'</a></div></div></section>'
+home=f"""<div class="dots" id="dots"><a href="#me"></a><a href="#books"></a><a href="#awards"></a><a href="#magazines"></a><a href="#community"></a><a href="#info"></a></div>
 <div id="track"><section class="scr hero" id="me"><div class="wrap"><div class="g"><div>
 <h1><span><i>Manuel R.</i></span><span><i>Aragon</i></span></h1>
 <div class="role rv">Tax specialist, author and founder of Aragon Tax Return Services.</div></div>
@@ -1077,7 +1099,7 @@ home=f"""<div class="dots" id="dots"><a href="#me"></a><a href="#books"></a><a h
 <section class="scr libscr" id="books"><div class="wrap"><div class="lhead rv"><div class="k">The library</div><h2 class="ttl">Books</h2></div>
 <div class="lib"><div class="cabw"><span class="lhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 9.5a2 2 0 0 1 4 0V11"/><path d="M17 10.5a2 2 0 0 1 4 0V15a6 6 0 0 1-6 6h-2a6 6 0 0 1-4.8-2.4L5 15.5a2 2 0 0 1 3-2.6L9 14"/></svg><span><span class="hc">Click</span><span class="ht">Tap</span> a book to open</span></span><img class="cabi" src="{B}/img/cabinet2.webp" alt="The Aragon Library" width="1286" height="844"><img class="cabi cabm" src="{B}/img/cabinet2-m.webp" alt="" width="834" height="1158" loading="lazy"><div class="row">{''.join(f'<div class="cell">{b3(BOOKS[j])}</div>' for j in SHELF[:3])}</div><div class="row row2">{''.join(f'<div class="cell">{b3(BOOKS[j])}</div>' for j in SHELF[3:])}</div></div><div class="labels">{''.join(lab(BOOKS[j]) for j in SHELF)}</div></div></div></section>
 <section class="scr libscr" id="awards"><div class="wrap"><div class="lib">{aw3("h",True)}</div></div></section>
-<section class="scr libscr" id="magazines"><div class="wrap"><div class="lib mlib">{RACK_CAP}{rack()}</div></div></section><!--INFOSEC-->
+<section class="scr libscr" id="magazines"><div class="wrap"><div class="lib mlib">{RACK_CAP}{rack()}</div></div></section>{CMSEC}<!--INFOSEC-->
 
 </div>
 <div class="hint"><i></i>Scroll</div>
@@ -1095,7 +1117,7 @@ LIBHOME=r"""
 @media(max-width:820px){.lhead{margin-bottom:2svh}.libscr .ttl{font-size:28px}}
 """
 HOME_JS=r"""<style>html,body{overscroll-behavior:none}</style><script>
-const track=document.getElementById('track'),secs=[...track.children],dl=[...document.querySelectorAll('#dots a')],sn=[...document.querySelectorAll('#secnav a:not(.cmn)')],ind=document.getElementById('ind');
+const track=document.getElementById('track'),secs=[...track.children],dl=[...document.querySelectorAll('#dots a')],sn=[...document.querySelectorAll('#secnav a')],ind=document.getElementById('ind');
 function mark(i){sn.forEach((a,k)=>a.classList.toggle('on',k===i));const a=sn[i];if(a){ind.style.width=a.offsetWidth+'px';ind.style.transform=`translateX(${a.offsetLeft}px)`}}
 sn.forEach((a,k)=>a.onclick=e=>{e.preventDefault();go(k)});window.__goInfo=()=>go(secs.length-1);window.__secGo=d=>go(cur+d);addEventListener('resize',()=>mark(cur));let cur=0,lock=0,wl=0,armed=true,acc=0,la=0;
 function go(i){i=Math.max(0,Math.min(secs.length-1,i));if(i===cur)return;secs[cur].classList.remove('on');cur=i;try{history.replaceState(null,'',i?'/manuel-aragon/'+secs[i].id:'/manuel-aragon/')}catch(e){}document.body.dataset.sec=secs[i].id;secs[i].classList.add('on');dl.forEach((d,k)=>d.classList.toggle('on',k===i));mark(i);lock=performance.now()+650}
