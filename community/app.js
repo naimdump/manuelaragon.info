@@ -1,11 +1,11 @@
 (()=>{
 const CFG=window.CM_CONFIG||{};
 const BOOKS={
- 'the-tax-perspective':{name:'The Tax Perspective',short:'Tax Perspective',cover:'/community/ttp-s.webp',amazon:'',
+ 'the-tax-perspective':{name:'The Tax Perspective',short:'Tax Perspective',cover:'/img/ttp.webp',amazon:'',
   about:'For readers of The Tax Perspective. Ask tax questions, get Manuel’s weekly tips and learn from other families and small business owners.',
   perks:['Ask Manuel your tax questions','Weekly tax tips and new rules','Talk with other readers'],
   rules:['Be kind and respectful','No personal tax IDs or account numbers','General guidance, not personal tax advice']},
- 'your-past-is-a-lesson':{name:'Your Past Is a Lesson, Not a Life Sentence',short:'Your Past Is a Lesson',cover:'/community/ypl-s.webp',amazon:'https://www.amazon.com/dp/B0HTQSGSSM',
+ 'your-past-is-a-lesson':{name:'Your Past Is a Lesson, Not a Life Sentence',short:'Your Past Is a Lesson',cover:'/img/ypl.webp',amazon:'https://www.amazon.com/dp/B0HTQSGSSM',
   about:'For readers of Your Past Is a Lesson. Share your progress, answer the Check Yourself questions together and ask Manuel what you’re stuck on.',
   perks:['Ask Manuel what you’re stuck on','Weekly lessons and action steps','Support from people on the same road'],
   rules:['Be kind. Everyone here is building.','No judging anyone’s past','Keep private details private']}
@@ -145,7 +145,7 @@ async function community(slug){
  root.innerHTML=`${DB.demo?'<div class="pv">Preview with sample posts. Sign-in goes live once the database is connected.</div>':''}
  <div class="card top"><div class="cv"><img src="${B.cover}" alt=""></div><div class="tx"><h1>${esc(B.short)}</h1><div class="mc"><i></i><span id="mc">Reader community</span></div></div><div class="act" id="act"></div></div>
  <div class="grid"><div id="main"></div>
- <aside class="side"><div class="card sb"><div class="au" style="margin:0"><img src="/community/manuel-a.webp" alt=""><div><b>Manuel R. Aragon</b><small>Author · answers your questions</small></div></div><p>${esc(B.about)}</p><p style="font-size:13.5px">${esc(B.rules.join(' · '))}</p>${B.amazon?`<a class="lnk" href="${B.amazon}" target="_blank" rel="noopener">Get the book on Amazon ${ic('arrow')}</a>`:''}</div></aside></div>`;
+ <aside class="side"><div class="card sb"><div class="au" style="margin:0"><img src="/your-past-is-a-lesson/manuel.jpg" alt=""><div><b>Manuel R. Aragon</b><small>Author · answers your questions</small></div></div><p>${esc(B.about)}</p><p style="font-size:13.5px">${esc(B.rules.join(' · '))}</p>${B.amazon?`<a class="lnk" href="${B.amazon}" target="_blank" rel="noopener">Get the book on Amazon ${ic('arrow')}</a>`:''}</div></aside></div>`;
  const sh=sheet(async()=>{await refreshUser();if(!mem){await joinNow()}else{render();load()}});
  async function joinNow(){try{await DB.join(slug);mem=true;toast('Welcome! You’re in.');counts();render();load()}catch(e){toast('Could not join. Try again.')}}
  const startJoin=async()=>{if(u&&prof)return joinNow();if(u&&!prof)return sh.name();sh.open()};

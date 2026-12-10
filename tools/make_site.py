@@ -497,7 +497,7 @@ document.querySelectorAll('.crw').forEach(W=>{const cap=W.parentElement.querySel
  const ORD=['Business & Leadership','Finance & Wealth','Lifestyle & Culture','News & World','Hollywood & Entertainment'];const cats=[...ORD.filter(c=>M.some(m=>m.c===c)),...new Set(M.map(m=>m.c).filter(c=>!ORD.includes(c)))];
  const key=t=>t.replace(/^the\s+/i,'').toLowerCase(),inCat=c=>M.map((m,i)=>[m,i]).filter(x=>x[0].c===c).sort((x,y)=>key(x[0].t).localeCompare(key(y[0].t)));
  const SI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
- GV.innerHTML='<div class="mgvh"><div class="in"><div class="mgvt"><div class="tt"><b>Magazines</b><span>'+M.length+' covers · '+cats.length+' categories</span></div><label class="mgs">'+SI+'<input type="search" placeholder="Search magazines" aria-label="Search magazines" autocomplete="off"></label><button class="mgx" type="button" aria-label="Close">'+MV.querySelector('.x').innerHTML+'</button></div><div class="mgvc"><button type="button" class="on" data-c="">All <i>'+M.length+'</i></button>'+cats.map(c=>'<button type="button" data-c="'+c+'">'+c+' <i>'+inCat(c).length+'</i></button>').join('')+'</div></div></div><div class="mgvb">'+cats.map(c=>'<section data-c="'+c+'"><div class="mgsh"><h4>'+c+'</h4><span>'+inCat(c).length+' magazines</span></div><div class="mgg">'+inCat(c).map(([m,i])=>'<button type="button" class="mgc" data-i="'+i+'" data-q="'+(m.t+' '+m.s+' '+c).toLowerCase().replace(/"/g,'')+'"><span class="mgi"><img loading="lazy" decoding="async" src="'+m.img.replace('/img/mag-','/img/t/mag-')+'" alt="'+m.t.replace(/"/g,'&quot;')+' cover"></span><b>'+m.t+'</b><small>'+m.s+'</small></button>').join('')+'</div></section>').join('')+'<p class="mge">No magazines match your search.</p></div>';
+ GV.innerHTML='<div class="mgvh"><div class="in"><div class="mgvt"><div class="tt"><b>Magazines</b><span>'+M.length+' covers · '+cats.length+' categories</span></div><label class="mgs">'+SI+'<input type="search" placeholder="Search magazines" aria-label="Search magazines" autocomplete="off"></label><button class="mgx" type="button" aria-label="Close">'+MV.querySelector('.x').innerHTML+'</button></div><div class="mgvc"><button type="button" class="on" data-c="">All <i>'+M.length+'</i></button>'+cats.map(c=>'<button type="button" data-c="'+c+'">'+c+' <i>'+inCat(c).length+'</i></button>').join('')+'</div></div></div><div class="mgvb">'+cats.map(c=>'<section data-c="'+c+'"><div class="mgsh"><h4>'+c+'</h4><span>'+inCat(c).length+' magazines</span></div><div class="mgg">'+inCat(c).map(([m,i])=>'<button type="button" class="mgc" data-i="'+i+'" data-q="'+(m.t+' '+m.s+' '+c).toLowerCase().replace(/"/g,'')+'"><span class="mgi"><img loading="lazy" decoding="async" src="'+m.img+'" alt="'+m.t.replace(/"/g,'&quot;')+' cover"></span><b>'+m.t+'</b><small>'+m.s+'</small></button>').join('')+'</div></section>').join('')+'<p class="mge">No magazines match your search.</p></div>';
  document.body.appendChild(GV);
  ['wheel','touchstart','touchmove','touchend'].forEach(t=>GV.addEventListener(t,e=>e.stopPropagation(),{passive:true}));
  GV.querySelectorAll('.mgg').forEach(g=>[...g.children].forEach((c,k)=>c.style.setProperty('--d',Math.min(k,12)*30+'ms')));
@@ -550,8 +550,8 @@ WALL_CSS=r"""
 """
 BADGE_THEME=[('#0B2350','gold'),('#121212','gold'),('#6E1B2B','gold'),('#0F4A35','gold'),('#13306B','gold'),('#1A1A1A','gold'),('#173A6B','silver'),('#222831','silver')]
 def badge(i,t,o,y):
-    if t in LOGO_CAP:return f'<div class="lgc"><img class="bimg" src="/manuel-aragon/img/aw-{BADGE_IMG[t]}-s.webp" data-f="/manuel-aragon/img/aw-{BADGE_IMG[t]}.webp" alt="{html.escape(LOGO_ALT.get(t,o))}" loading="lazy">{'<i class="pre">presents</i>' if t in LOGO_PRE else ''}<b>{html.escape(t)}</b>{f'<small>{html.escape(LOGO_SUB[t])}</small>' if t in LOGO_SUB else ''}</div>'
-    if t in BADGE_IMG:return f'<img class="bimg" src="/manuel-aragon/img/aw-{BADGE_IMG[t]}-s.webp" data-f="/manuel-aragon/img/aw-{BADGE_IMG[t]}.webp" alt="{html.escape(t)}" loading="lazy">'
+    if t in LOGO_CAP:return f'<div class="lgc"><img class="bimg" src="/manuel-aragon/img/aw-{BADGE_IMG[t]}.webp" alt="{html.escape(LOGO_ALT.get(t,o))}" loading="lazy">{'<i class="pre">presents</i>' if t in LOGO_PRE else ''}<b>{html.escape(t)}</b>{f'<small>{html.escape(LOGO_SUB[t])}</small>' if t in LOGO_SUB else ''}</div>'
+    if t in BADGE_IMG:return f'<img class="bimg" src="/manuel-aragon/img/aw-{BADGE_IMG[t]}.webp" alt="{html.escape(t)}" loading="lazy">'
     import math,html as H
     ring,metal=BADGE_THEME[i%len(BADGE_THEME)]
     g=('#7A5520','#F6E2A2','#C99A45','#8A6526') if metal=='gold' else ('#5E6672','#F4F7FA','#AEB6C2','#626A76')
@@ -600,19 +600,13 @@ AW3_CSS=r"""
 """
 def frame(i,t,o,y,on=False):
     return f'<div class="fr{" on" if on else ""}"><i class="wire"></i><i class="nail"></i><div class="bx"><div class="mat">{badge(i,t,o,y)}</div></div></div>'
-def _p0(k):
-    N=len(AWARDS);p=k%N
-    if p>N/2:p-=N
-    return max(-3,min(3,p))
-def _slots(pre):
-    return '<div class="slots">'+''.join(f'<div class="fx{" c" if _p0(i)==0 else ""}{" lit" if abs(_p0(i))<=1 else ""}" data-i="{i}" style="--p:{_p0(i)}">{frame(i,t,o,y).replace(f"b{i}",f"{pre}x{i}")}</div>' for i,(t,o,y) in enumerate(AWARDS))+'</div>'
 def aw3(pre,full=False):
     if full:
-        slots=_slots(pre)
+        slots='<div class="slots">'+''.join(f'<div class="fx" data-i="{i}">{frame(i,t,o,y).replace(f"b{i}",f"{pre}x{i}")}</div>' for i,(t,o,y) in enumerate(AWARDS))+'</div>'
         grid=''.join(f'<button class="gi{" on" if i==0 else ""}" type="button" data-i="{i}">{html.escape(t)}</button>' for i,(t,o,y) in enumerate(AWARDS))
         lamps='<div class="lamps">'+''.join(f'<img class="lmp" style="--k:{k}" src="/manuel-aragon/img/lamp.webp" alt="" width="900" height="371">' for k in (-1,0,1))+'</div>'
         return f'<div class="awx gwx full"><div class="gw"><img class="gwi" src="/manuel-aragon/img/wall-full.webp" alt="Award wall" width="1448" height="1086">{slots}{lamps}<button class="arr l" type="button" aria-label="Previous">{LA}</button><button class="arr r" type="button" aria-label="Next">{RA}</button><div class="aws">{grid}</div></div></div>'
-    slots=_slots(pre)
+    slots='<div class="slots">'+''.join(f'<div class="fx" data-i="{i}">{frame(i,t,o,y).replace(f"b{i}",f"{pre}x{i}")}</div>' for i,(t,o,y) in enumerate(AWARDS))+'</div>'
     grid=''.join(f'<button class="gi{" on" if i==0 else ""}" type="button" data-i="{i}">{html.escape(t)}</button>' for i,(t,o,y) in enumerate(AWARDS))
     return f'<div class="awx gwx"><div class="gw"><img class="gwi" src="/manuel-aragon/img/wall.webp" alt="Award wall" width="1600" height="900"><img class="gwi gwm" src="/manuel-aragon/img/wall-m.webp" alt="" width="1122" height="1402">{slots}<button class="arr l" type="button" aria-label="Previous">{LA}</button><button class="arr r" type="button" aria-label="Next">{RA}</button><div class="aws">{grid}</div></div></div>'
 GW_CSS=r"""
@@ -694,7 +688,7 @@ const ov=document.createElement('div');ov.className='bov aov';ov.innerHTML='<but
 let fly=null,srcEl=null,pend=null,pt=null;
 function fin(){clearTimeout(pt);if(!pend)return;const p=pend;pend=null;p.f.remove();p.e.style.visibility='';if(!fly)document.body.classList.remove('ov')}
 function pop(el,i){if(fly)return;fin();srcEl=el;const r0=el.getBoundingClientRect();ov.querySelector('.inf').innerHTML=`<div class="lb"><h3>${A[i][0]}</h3><div style="margin-top:10px;font:500 15px Inter,sans-serif;color:#6B7A93">${A[i][1]}</div></div>`;
- fly=document.createElement('div');fly.className='afly';const cl=el.cloneNode(true);cl.style.setProperty('--fw',r0.width+'px');cl.querySelector('.bx').insertAdjacentHTML('beforeend','<i class="gl"></i>');cl.querySelectorAll('img[data-f]').forEach(m=>m.src=m.dataset.f);fly.appendChild(cl);
+ fly=document.createElement('div');fly.className='afly';const cl=el.cloneNode(true);cl.style.setProperty('--fw',r0.width+'px');cl.querySelector('.bx').insertAdjacentHTML('beforeend','<i class="gl"></i>');fly.appendChild(cl);
  Object.assign(fly.style,{width:r0.width+'px',height:r0.height+'px',transform:`translate(${r0.left}px,${r0.top}px)`});document.body.appendChild(fly);el.style.visibility='hidden';
  document.body.classList.add('ov');ov.classList.add('on');whoosh();
  requestAnimationFrame(()=>requestAnimationFrame(()=>{const r1=ov.querySelector('.ph').getBoundingClientRect(),sc=r1.height/r0.height;fly.style.transition='transform .78s cubic-bezier(.2,.85,.25,1)';fly.style.transform=`translate(${r1.left+(r1.width-r0.width*sc)/2}px,${r1.top}px) scale(${sc})`;
@@ -837,7 +831,7 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 header{position:fixed;left:0;right:0;background:transparent;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
 #track{position:relative;height:100vh;height:100svh;touch-action:none}
 .scr{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .2s ease,visibility 0s .2s;display:flex;align-items:center;padding:84px 0 56px;overflow:hidden}
-.scr.on{opacity:1;visibility:visible;transition:opacity .45s ease .12s,visibility 0s}.scr:not(.on):not(.seen){content-visibility:hidden}
+.scr.on{opacity:1;visibility:visible;transition:opacity .45s ease .12s,visibility 0s}
 .scr>.wrap{width:100%}
 .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:center}
 .ttl{margin:14px 0 0;font:800 clamp(34px,4.4vw,58px)/1.04 var(--sans);letter-spacing:-.035em;color:var(--navy);max-width:13ch}
@@ -911,7 +905,7 @@ header{position:fixed;left:0;right:0;background:transparent;border:0;-webkit-bac
 .marq div{display:flex;gap:44px;width:max-content;animation:mq 40s linear infinite;font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(11,35,80,.4)}
 .marq span::after{content:"✦";margin-left:44px;color:var(--amber)}
 @keyframes mq{to{transform:translateX(-50%)}}
-.hint{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:9;font:600 12px var(--sans);letter-spacing:.2em;padding-left:.2em;text-transform:uppercase;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:8px}
+.hint{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:9;font:600 10.5px var(--sans);letter-spacing:.2em;padding-left:.2em;text-transform:uppercase;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:8px}
 .hint{transition:opacity .3s}@media(max-width:820px){body[data-sec=awards] .hint{opacity:0}}
 .hint i{width:1.5px;height:22px;background:rgba(11,35,80,.18);position:relative;overflow:hidden}
 .hint i::after{content:"";position:absolute;left:0;right:0;top:-40%;height:40%;background:var(--navy);animation:hint 1.6s ease-in-out infinite}
@@ -953,7 +947,6 @@ header{position:fixed;left:0;right:0;background:transparent;border:0;-webkit-bac
 .crown .tw{position:absolute;left:var(--x);top:var(--y);width:11%;aspect-ratio:1;margin:-5.5% 0 0 -5.5%;background:radial-gradient(circle,#fff 0 6%,rgba(255,255,255,.0) 7%),conic-gradient(from 0deg,transparent 0 40deg,#fff 45deg,transparent 50deg 130deg,#fff 135deg,transparent 140deg 220deg,#fff 225deg,transparent 230deg 310deg,#fff 315deg,transparent 320deg);-webkit-mask:radial-gradient(circle,#000 0 20%,transparent 52%);mask:radial-gradient(circle,#000 0 20%,transparent 52%);opacity:0;animation:ctw 2.8s ease-in-out var(--d) infinite;filter:drop-shadow(0 0 3px #fff)}
 @keyframes ctw{0%,100%{opacity:0;transform:scale(.2) rotate(0)}12%{opacity:1;transform:scale(1) rotate(45deg)}26%{opacity:0;transform:scale(.3) rotate(90deg)}}
 #sky{position:fixed;left:0;right:0;top:0;height:200vh;z-index:0;pointer-events:none;will-change:transform;background:linear-gradient(180deg,#3F86D6 0%,#79B3EA 22%,#B9DBF5 40%,#E4F0FA 52%,#F7F9FC 62%,#F7F9FC 100%)}
-#sky .skn{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 12vh);text-align:center;color:#fff;text-shadow:0 2px 18px rgba(11,35,80,.35)}#sky .skn span{display:block;font:700 clamp(34px,5vw,58px)/1.05 var(--serif);letter-spacing:-.01em}#sky .skn small{display:block;margin-top:10px;font:600 clamp(12px,1.4vw,15px)/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.92}
 #sky canvas{position:absolute;left:0;top:0;width:100%;height:100vh;-webkit-mask-image:linear-gradient(#000 55%,transparent 100%);mask-image:linear-gradient(#000 55%,transparent 100%)}
 body.sky:not(.landed) .hint{display:flex!important;bottom:calc(16px + env(safe-area-inset-bottom));color:var(--navy)}
 .skc{position:fixed;left:0;top:0;z-index:4;pointer-events:none;will-change:transform;transform-origin:55.94% 73.02%}
@@ -961,7 +954,7 @@ body.sky:not(.landed) .hint{display:flex!important;bottom:calc(16px + env(safe-a
 .skc .gl{position:absolute;inset:0;-webkit-mask:url(/manuel-aragon/img/crown-back.webp) center/100% 100% no-repeat;mask:url(/manuel-aragon/img/crown-back.webp) center/100% 100% no-repeat;background:linear-gradient(110deg,transparent 40%,rgba(255,250,215,.85) 50%,transparent 60%) 0 0/300% 100% no-repeat;animation:cgl 3.6s ease-in-out infinite;mix-blend-mode:screen}
 .skp{position:fixed;left:0;top:0;z-index:3;pointer-events:none;white-space:nowrap;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.9);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);box-shadow:0 10px 26px rgba(20,50,110,.22),inset 0 1px 0 #fff;font:600 13.5px/1 var(--sans);color:var(--navy);will-change:transform,opacity}
 .skp b{color:var(--gold);font-weight:800;margin-right:6px}
-@media(max-width:820px){.skp{font-size:12px;padding:8px 12px}}
+@media(max-width:820px){.skp{font-size:11.5px;padding:8px 12px}}
 #ifx{position:fixed;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
 body.sky .hero .crown,body.sky .hero .globe{visibility:hidden}
 .hero .globe{position:absolute;left:6%;top:-3%;width:88%;aspect-ratio:1;z-index:0;pointer-events:none}
@@ -998,8 +991,7 @@ window.MAGlobe=(cv,t,m=0)=>{const L=(a,b)=>a+(b-a)*m,q=1-m;const w=cv.clientWidt
  for(let la=-60;la<=60;la+=30){const y=Math.sin(la*D),k=Math.cos(la*D);c.beginPath();c.ellipse(cx,cy-(y*cT)*R,k*R,Math.abs(k*sT)*R,0,0,7);c.stroke()}
  const rot=t*0.00012;for(let m=0;m<12;m++){const a=rot+m*Math.PI/6;c.beginPath();for(let k=0;k<=40;k++){const la=-Math.PI/2+k*Math.PI/40,x=Math.cos(la)*Math.sin(a),y=Math.sin(la),z=Math.cos(la)*Math.cos(a),y2=y*cT-z*sT,z2=y*sT+z*cT;if(z2<0){c.moveTo(cx+x*R,cy-y2*R);continue}c.lineTo(cx+x*R,cy-y2*R)}c.stroke()}
  const cr=Math.cos(rot),sr=Math.sin(rot),dr=Math.max(.9,R*.0105);
- if(q>=.01){const BK=[[],[]];for(let b=0;b<5;b++){BK[0].push(new Path2D());BK[1].push(new Path2D())}for(let i=0;i<N;i++){const x=X[i]*cr+Z[i]*sr,z=-X[i]*sr+Z[i]*cr,y=Y[i],y2=y*cT-z*sT,z2=y*sT+z*cT;if(z2<=0.02)continue;const f=z2,b=Math.min(4,(f*5)|0),px=cx+x*R,py=cy-y2*R,rr=dr*(.55+.45*f),pt=BK[f>.55?1:0][b];pt.moveTo(px+rr,py);pt.arc(px,py,rr,0,6.2832)}
- for(let k=0;k<2;k++){c.fillStyle=k?'#F3DC9B':'#D9B866';for(let b=0;b<5;b++){c.globalAlpha=(.25+.75*(b+.5)/5)*q;c.fill(BK[k][b])}}}
+ for(let i=0;i<N;i++){const x=X[i]*cr+Z[i]*sr,z=-X[i]*sr+Z[i]*cr,y=Y[i],y2=y*cT-z*sT,z2=y*sT+z*cT;if(z2<=0.02||q<.01)continue;const f=z2;c.globalAlpha=(.25+.75*f)*q;c.fillStyle=f>.55?'#F3DC9B':'#D9B866';c.beginPath();c.arc(cx+x*R,cy-y2*R,dr*(.55+.45*f),0,7);c.fill()}
  c.globalAlpha=1;const sp=c.createRadialGradient(cx-R*.45,cy-R*.5,0,cx-R*.45,cy-R*.5,R*.9);sp.addColorStop(0,`rgba(255,255,255,${.22*q})`);sp.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=sp;c.fillRect(cx-R,cy-R,2*R,2*R);
  const sh=c.createRadialGradient(cx+R*.35,cy+R*.4,R*.2,cx,cy,R*1.02);sh.addColorStop(0,'rgba(0,0,0,0)');sh.addColorStop(.7,'rgba(0,0,0,0)');sh.addColorStop(1,`rgba(2,8,24,${.45*q})`);c.fillStyle=sh;c.fillRect(cx-R,cy-R,2*R,2*R);c.restore();
  c.strokeStyle=`rgba(${L(170,11)|0},${L(210,35)|0},${L(255,80)|0},${L(.45,.22)})`;c.lineWidth=L(1.2,1.4);c.beginPath();c.arc(cx,cy,R,0,7);c.stroke()};
@@ -1021,19 +1013,19 @@ window.MAGlobeUnravel=()=>{if(!gfx)return;const me=++job;const halo=gfx.parentEl
    c.strokeStyle=p.f>.55?`rgba(243,220,155,${a})`:`rgba(217,184,102,${a})`;c.lineWidth=Math.max(1.2,R*.016*(.6+.4*p.f));c.beginPath();c.moveTo(p.px,p.py);c.lineTo(x,y);c.stroke();p.px=x;p.py=y}
   if(alive||T<.3)requestAnimationFrame(fr);else c.clearRect(0,0,W,Hh)};requestAnimationFrame(fr)};const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const loop=t=>{const B=document.body,sky=B.classList.contains('sky'),ld=B.classList.contains('landed');lastT=RM?0:t;
- if((!B.dataset.sec||B.dataset.sec==='me')&&!(sky&&!ld)){let m=1;if(sky){if(ld){if(!la)la=t;const k=Math.min(1,(t-la)/1400);m=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2}else{la=0;m=0}}MAGlobe(hc,lastT,m)}
+ if(!B.dataset.sec||B.dataset.sec==='me'){let m=1;if(sky){if(ld){if(!la)la=t;const k=Math.min(1,(t-la)/1400);m=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2}else{la=0;m=0}}MAGlobe(hc,lastT,m)}
  requestAnimationFrame(loop)};requestAnimationFrame(loop)})()</script>'''
 INTRO_JS=r'''<script>(()=>{const ACH=__ACH__;const hero=document.getElementById('me'),halo=document.querySelector('.halo.seat'),crown=document.querySelector('.hero .globe'),wrap=hero&&hero.querySelector('.wrap');if(!hero||!halo||!crown)return;
 const path=location.pathname.replace(/\/+$/,'');if(path!=='')return;
 const B=document.body;B.classList.add('sky');
-const sky=document.createElement('div');sky.id='sky';sky.innerHTML='<canvas></canvas><div class="skn"><span>Manuel R. Aragon</span></div>';B.prepend(sky);
+const sky=document.createElement('div');sky.id='sky';sky.innerHTML='<canvas></canvas>';B.prepend(sky);
 const scv=sky.querySelector('canvas');
-const clouds=()=>{const w=innerWidth,h=innerHeight,r=.4;scv.width=Math.ceil(w*r);scv.height=Math.ceil(h*r);const c=scv.getContext('2d');c.setTransform(r,0,0,r,0,0);let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const clouds=()=>{const w=innerWidth,h=innerHeight,r=Math.min(2,devicePixelRatio||1);scv.width=w*r;scv.height=h*r;const c=scv.getContext('2d');c.setTransform(r,0,0,r,0,0);let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
  const g=c.createRadialGradient(w*.78,h*.14,0,w*.78,h*.14,w*.5);g.addColorStop(0,'rgba(255,248,220,.55)');g.addColorStop(1,'rgba(255,248,220,0)');c.fillStyle=g;c.fillRect(0,0,w,h);
  const cloud=(x,y,s,a)=>{for(let k=0;k<26;k++){const px=x+(rnd()-.5)*s*2.4,py=y+(rnd()-.6)*s*.55,rr=s*(.25+rnd()*.42);const gg=c.createRadialGradient(px,py-rr*.2,0,px,py,rr);gg.addColorStop(0,`rgba(255,255,255,${a})`);gg.addColorStop(.6,`rgba(255,255,255,${a*.55})`);gg.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=gg;c.beginPath();c.arc(px,py,rr,0,7);c.fill()}
   for(let k=0;k<8;k++){const px=x+(rnd()-.5)*s*2,py=y+s*.18,rr=s*(.3+rnd()*.3);const gg=c.createRadialGradient(px,py,0,px,py,rr);gg.addColorStop(0,'rgba(160,190,225,.16)');gg.addColorStop(1,'rgba(160,190,225,0)');c.fillStyle=gg;c.beginPath();c.arc(px,py,rr,0,7);c.fill()}};
  const S=Math.max(w,h);[[.12,.2,.09,.75],[.85,.32,.1,.7],[.5,.08,.06,.5],[.3,.62,.13,.85],[.75,.72,.14,.85],[.05,.85,.12,.9],[.95,.92,.12,.9],[.55,.95,.15,.95]].forEach(([x,y,s,a])=>cloud(w*x,h*y,S*s,a))};
-requestAnimationFrame(()=>setTimeout(clouds,0));
+clouds();
 const sk=document.createElement('div');sk.className='skc';sk.innerHTML='<canvas></canvas>';const skv=sk.querySelector('canvas');B.appendChild(sk);
 const pills=ACH.map(([b,t])=>{const e=document.createElement('div');e.className='skp';e.innerHTML=(b?`<b>${b}</b>`:'')+t;B.appendChild(e);return e});
 const cv=document.createElement('canvas');cv.id='ifx';B.appendChild(cv);const fx=cv.getContext('2d');let P=[],fraf=0;
@@ -1102,7 +1094,7 @@ HOME_JS=r"""<style>html,body{overscroll-behavior:none}</style><script>
 const track=document.getElementById('track'),secs=[...track.children],dl=[...document.querySelectorAll('#dots a')],sn=[...document.querySelectorAll('#secnav a')],ind=document.getElementById('ind');
 function mark(i){sn.forEach((a,k)=>a.classList.toggle('on',k===i));const a=sn[i];if(a){ind.style.width=a.offsetWidth+'px';ind.style.transform=`translateX(${a.offsetLeft}px)`}}
 sn.forEach((a,k)=>a.onclick=e=>{e.preventDefault();go(k)});window.__goInfo=()=>go(secs.length-1);window.__secGo=d=>go(cur+d);addEventListener('resize',()=>mark(cur));let cur=0,lock=0,wl=0,armed=true,acc=0,la=0;
-function go(i){i=Math.max(0,Math.min(secs.length-1,i));if(i===cur)return;secs[i].classList.add('seen');secs[cur].classList.remove('on');cur=i;try{history.replaceState(null,'',i?'/manuel-aragon/'+secs[i].id:'/manuel-aragon/')}catch(e){}document.body.dataset.sec=secs[i].id;secs[i].classList.add('on');dl.forEach((d,k)=>d.classList.toggle('on',k===i));mark(i);lock=performance.now()+650}
+function go(i){i=Math.max(0,Math.min(secs.length-1,i));if(i===cur)return;secs[cur].classList.remove('on');cur=i;try{history.replaceState(null,'',i?'/manuel-aragon/'+secs[i].id:'/manuel-aragon/')}catch(e){}document.body.dataset.sec=secs[i].id;secs[i].classList.add('on');dl.forEach((d,k)=>d.classList.toggle('on',k===i));mark(i);lock=performance.now()+650}
 dl.forEach((d,k)=>{d.onclick=e=>{e.preventDefault();go(k)}});dl[0].classList.add('on');
 const inner=e=>{const sc=e.target.closest&&e.target.closest('.scr');return sc&&sc.scrollHeight>sc.clientHeight+4&&/auto|scroll/.test(getComputedStyle(sc).overflowY)?sc:null};
 addEventListener('wheel',e=>{if(document.body.classList.contains('ov')){e.preventDefault();return}if(e.target.closest&&e.target.closest('.aws')&&Math.abs(e.deltaX)>Math.abs(e.deltaY))return;const sc=inner(e);const d=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX;
@@ -1129,7 +1121,7 @@ const draw=()=>{const sw=sg[0].getBoundingClientRect().width||sg[0].offsetWidth;
  const seg=circ/N;sg.forEach((e,k)=>e.style.setProperty('--bx',(1-((N-1-k)*seg)).toFixed(2)+'px'))};
 const run=()=>requestAnimationFrame(draw);(document.fonts&&document.fonts.load?document.fonts.load('700 16px Inter').then(run,run):run());let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,200)})})();
 
-secs[0].classList.add('on','seen');document.fonts.ready.then(()=>mark(cur));mark(0);
+secs[0].classList.add('on');document.fonts.ready.then(()=>mark(cur));mark(0);
 const pid=location.pathname.replace(/\/+$/,'').split('/').pop()||location.hash.slice(1);const h=pid?secs.findIndex(x=>x.id===pid):-1;if(h>0){secs.forEach(x=>x.style.transition='none');go(h);track.offsetHeight;secs.forEach(x=>x.style.transition='')}
 </script>"""
 write(f'{ROOT}/index.html',page("Manuel R. Aragon (Manuel Robert Aragon) · Tax Specialist & Author","Official website of Manuel R. Aragon (Manuel Robert Aragon): tax specialist, author of Your Past Is a Lesson, Not a Life Sentence, and founder of Aragon Tax Return Services.",home+HOME_JS.replace('__BELTNAMES__',json.dumps(BELTN[:len(BELTN)//2]))+GLOBE_JS+INTRO_JS.replace('__ACH__',json.dumps([['#1','Global Tax Specialist'],['','Marquis Who\'s Who Inductee'],['','IAOTP Top Tax Specialist'],['','Honorary Doctorate in Finance'],['','Best of Mile High Gold'],['','Global Power Leader · London'],['','Upcoming Entrepreneur · Dubai'],['','Brainz 500 Global']]))+RACK_JS+AW3_JS+bov_js(),HOME_CSS+SHELF_CSS+LIBHOME+RACK_CSS+WALL_CSS+AW3_CSS+NEWS_CSS+BOV_CSS+WSL_CSS+GW_CSS).replace('<footer>','<footer style="display:none">').replace(NAVHTML,SECNAV))
@@ -1280,7 +1272,7 @@ PAPER_HTML=f"""<div class="desk"><div class="sheet main"><div class="lh"><h2>Sen
 <label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label>
 <label class="full">Subject<input name="_subject" required></label><label class="full">Message<textarea name="message" required rows="4"></textarea></label>
 <div class="frow full"><button class="btn" type="submit">Send message{ARR}</button><span class="msg" role="status"></span></div></form><img class="pen penm" src="/manuel-aragon/img/pen.webp" alt="" width="900" height="282" loading="lazy">
-</div><div class="sheet slip"><p class="bio"><b>Manuel Robert Aragon</b>, known as Manuel R. Aragon, is a tax specialist, author and the founder of Aragon Tax Return Services, with offices in Thornton, Colorado and Houston, Texas.</p><div class="ofs">{_offs}<div><b>Hours</b><span>Monday to Sunday, 24/7</span></div></div>
+</div><div class="sheet slip"><div class="ofs">{_offs}<div><b>Hours</b><span>Monday to Sunday, 24/7</span></div></div>
 <div class="pl"><button type="button" data-p="privacy">Privacy policy</button><button type="button" data-p="terms">Terms of use</button></div></div>
 <img class="pen" src="/manuel-aragon/img/pen.webp" alt="" width="900" height="282" loading="lazy"></div>
 <div class="polov" id="polov" hidden><div class="sheet ps"><button class="x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
@@ -1290,12 +1282,12 @@ PAPER_CSS=r"""
 #info{background:radial-gradient(ellipse 70% 60% at 50% 38%,rgba(255,190,120,.10),transparent 60%),radial-gradient(ellipse 120% 100% at 50% 45%,transparent 45%,rgba(10,3,0,.55) 100%),#2A1206 url(/manuel-aragon/img/desk.webp) center/cover no-repeat;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;align-items:flex-start;padding:84px 0 0}
 body[data-sec=info] .hint{opacity:0}
 #info .desk{position:relative;width:min(620px,calc(100vw - 24px));margin:auto;padding:12px 0 32px}
-.sheet{border:34px solid transparent;color:#2B2118;position:relative}#info.seen .sheet,.polov:not([hidden]) .sheet{border-image:url(/manuel-aragon/img/paper.webp) 70 fill / 34px stretch}#info:not(.seen){background-image:none!important}
+.sheet{border:34px solid transparent;border-image:url(/manuel-aragon/img/paper.webp) 70 fill / 34px stretch;color:#2B2118;position:relative}
 #info .sheet{padding:18px 30px 10px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35)) drop-shadow(0 24px 28px rgba(0,0,0,.45))}
 #info .main{z-index:2;transform:rotate(-.6deg)}
 #info .main::after,#info .slip::after{content:"";position:absolute;inset:-9px;pointer-events:none;background:linear-gradient(118deg,rgba(255,250,235,.22) 0%,transparent 38%,transparent 62%,rgba(70,35,5,.13) 100%);mix-blend-mode:soft-light}
 #info .slip{z-index:1;width:92%;margin:-46px auto 0;padding:56px 26px 6px;transform:rotate(1.1deg) translateX(8px)}
-#info .slip .bio{position:relative;margin:0 0 14px;font:400 17px/1.5 'EB Garamond',Georgia,serif}#info .slip .ofs{position:relative}#info .slip .pl{position:relative}
+#info .slip .ofs{position:relative}#info .slip .pl{position:relative}
 #info .lh h2{margin:0}
 .lh{text-align:center;padding:4px 0 18px;border-bottom:1px solid rgba(90,62,30,.22)}
 .lh span{font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#9A7A45}
@@ -1315,7 +1307,7 @@ body[data-sec=info] .hint{opacity:0}
 #info .main{container-type:inline-size;--pe:25px}#info .desk>.pen{display:none}
 #info .main .penm{display:block;position:absolute;left:auto;top:auto;right:3%;width:58cqw;height:auto;bottom:calc(-1*var(--pe) - 58cqw*.157);transform:rotate(-21deg);transform-origin:50% 50%;mix-blend-mode:normal!important;filter:drop-shadow(2px 3px 1.5px rgba(0,0,0,.35)) drop-shadow(6px 12px 9px rgba(0,0,0,.3));pointer-events:none;z-index:3}
 #info .pen{position:absolute;z-index:3;width:300px;height:auto;left:calc(100% - 40px);bottom:90px;transform:rotate(-62deg);transform-origin:0 50%;filter:drop-shadow(8px 14px 10px rgba(0,0,0,.5));pointer-events:none}
-.polov[hidden]{display:none!important}.polov{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:16px;background:rgba(20,8,2,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.polov{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:16px;background:rgba(20,8,2,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .polov[hidden]{display:none}
 .polov .ps{width:min(680px,100%);max-height:calc(100svh - 32px);overflow-y:auto;box-sizing:border-box;padding:10px 24px 6px;overscroll-behavior:contain}
 .polov .pc{display:none;font:400 15px/1.7 var(--sans)}.polov .pc.on{display:block}
@@ -1362,21 +1354,14 @@ _h=_h.replace('<a class="ct" href="/manuel-aragon/info/"','<a class="ct" href="/
 open(_hp,'w').write(_h)
 os.makedirs(f'{ROOT}/contact',exist_ok=True)
 open(f'{ROOT}/contact/index.html','w').write(f'<!doctype html><meta charset="utf-8"><title>Info · Manuel R. Aragon</title><meta http-equiv="refresh" content="0;url={B}/info/"><link rel="canonical" href="{B}/info/"><a href="{B}/info/">Info</a>')
-import re as _re
 _home=open(f'{ROOT}/index.html').read()
-_T={'books':('Books','Books by Manuel R. Aragon (Manuel Robert Aragon), including Your Past Is a Lesson, Not a Life Sentence and The Tax Perspective.'),'awards':('Awards','Awards and honours of Manuel R. Aragon (Manuel Robert Aragon), including #1 Global Tax Specialist 2026.'),'magazines':('Magazines','Magazine covers and features on Manuel R. Aragon (Manuel Robert Aragon), tax specialist and author.'),'info':('Contact','Contact Manuel R. Aragon (Manuel Robert Aragon). Offices in Thornton, Colorado and Houston, Texas.')}
+_T={'books':('Books','Books by Manuel R. Aragon (Manuel Robert Aragon), including Your Past Is a Lesson, Not a Life Sentence and The Tax Perspective.'),'awards':('Awards','Awards and honours of Manuel R. Aragon (Manuel Robert Aragon), including #1 Global Tax Specialist 2026.'),'magazines':('Magazines','Magazine covers and features on Manuel R. Aragon (Manuel Robert Aragon), tax specialist and author.'),'info':('Info','Contact Manuel R. Aragon (Manuel Robert Aragon). Offices in Thornton, Colorado and Houston, Texas.')}
 _t0='Manuel R. Aragon (Manuel Robert Aragon) · Tax Specialist &amp; Author';_d0='Official website of Manuel R. Aragon (Manuel Robert Aragon): tax specialist, author of Your Past Is a Lesson, Not a Life Sentence, and founder of Aragon Tax Return Services.'
 for _sec in ['books','awards','magazines','info']:
     _tt=f'{_T[_sec][0]} · Manuel R. Aragon';_dd=_T[_sec][1]
     _x=_home.replace('https://manuelraragon.com/og.jpg',f'https://manuelraragon.com/og-{_sec}.jpg').replace(f'<title>{_t0}</title>',f'<title>{e(_tt)}</title>').replace(f'content="{_t0}">',f'content="{e(_tt)}">').replace(f'content="{_d0}">',f'content="{e(_dd)}">').replace('content="https://manuelraragon.com/">',f'content="https://manuelraragon.com/{_sec}/">').replace('<link rel="canonical" href="https://manuelraragon.com/">',f'<link rel="canonical" href="https://manuelraragon.com/{_sec}/">')
-    _pre={'books':[('cabinet-m.webp','(max-width:820px) and (orientation:portrait)'),('cabinet.webp','(min-width:821px), (orientation:landscape)')],'awards':[('aw-iaotp-s.webp','')],'magazines':[('crate-back.webp',''),('crate-front.webp','')],'info':[('desk.webp',''),('paper.webp',''),('pen.webp','')]}[_sec]
+    _pre={'books':[('cabinet-m.webp','(max-width:820px) and (orientation:portrait)'),('cabinet.webp','(min-width:821px), (orientation:landscape)')],'awards':[('aw-iaotp.webp','')],'magazines':[('crate-back.webp',''),('crate-front.webp','')],'info':[('desk.webp',''),('paper.webp',''),('pen.webp','')]}[_sec]
     _x=_x.replace('</title>','</title>'+''.join(f'<link rel="preload" as="image" href="{B}/img/{f}" fetchpriority="high"'+(f' media="{m}"' if m else '')+'>' for f,m in _pre),1)
-    _a=_x.find(f'id="{_sec}"');_b=_x.find('<section',_a+10);_b=len(_x) if _b<0 else _b
-    _blk=_x[_a:_b]
-    if _sec=='awards':_blk=_re.sub(r'(<img[^>]*aw-iaotp[^>]*?) loading="lazy"',r'\1 fetchpriority="high"',_blk)
-    if _sec=='awards':_blk=_re.sub(r'(<div class="fx[^"]*\blit\b[^"]*"[^>]*>.*?</div></div></div></div>)',lambda m:m.group(1).replace(' loading="lazy"',''),_blk,flags=_re.S)
-    else:_blk=_blk.replace(' loading="lazy"','')
-    _x=_x[:_a]+_blk+_x[_b:]
     os.makedirs(f'{ROOT}/{_sec}',exist_ok=True);open(f'{ROOT}/{_sec}/index.html','w').write(_x)
 for _slug,_sec in [('library','books'),('award-room','awards'),('cover-room','magazines')]:
     os.makedirs(f'{ROOT}/{_slug}',exist_ok=True)
@@ -1461,19 +1446,19 @@ for _f in glob.glob(os.path.join(OUT,'**','*.html'),recursive=True):
         return u+'?v='+hashlib.md5(open(fp,'rb').read()).hexdigest()[:8]
     _n=re.sub(r'(?<![\w.])(/(?:img/|og|favicon|apple-touch|icon-)[\w\-/.]*\.(?:webp|png|jpg|jpeg|svg|ico))(?![?\w])',_hb,_n)
     _n=re.sub(r'https://manuelraragon\.com/(og[\w\-]*\.jpg)(?!\?)',lambda m:m.group(0)+'?v='+hashlib.md5(open(os.path.join(OUT,m.group(1)),'rb').read()).hexdigest()[:8],_n)
-    _n=re.sub(r'(<img[^>]*?src=")/img/(mag-[\w\-]+\.webp)\?v=\w+"',lambda m:m.group(1)+'/img/t/'+m.group(2)+'?v='+hashlib.md5(open(os.path.join(OUT,'img','t',m.group(2)),'rb').read()).hexdigest()[:8]+'"',_n)
-    _rel=os.path.relpath(_f,OUT).replace(os.sep,'/')
-    _first={'index.html':'me','books/index.html':'books','awards/index.html':'awards','magazines/index.html':'magazines','info/index.html':'info'}.get(_rel)
-    if _first:
-        _parts=re.split(r'(<section class="scr[^"]*" id="[^"]+")',_n)
-        _out=[_parts[0]];_cur=None
-        for _k in range(1,len(_parts),2):
-            _cur=re.search(r'id="([^"]+)"',_parts[_k]).group(1);_body=_parts[_k+1]
-            if _cur!=_first:_body=re.sub(r'<img(?![^>]*\bloading=)([^>]*)>',r'<img loading="lazy"\1>',_body)
-            if _cur==_first and _first!='me':_parts[_k]=_parts[_k].replace('class="scr','class="seen scr',1)
-            _out+= [_parts[_k],_body]
-        _n=''.join(_out)
     if _n!=_t:open(_f,'w',encoding='utf-8').write(_n)
+
+# speed (no visual change): images of the sections that are not open wait until the page has loaded, then all load in the background as before
+_PW='<script>addEventListener("load",()=>setTimeout(()=>document.querySelectorAll("img[data-lz]").forEach(i=>{i.loading="eager";i.removeAttribute("data-lz")}),300))</script>'
+for _rel,_first in {'index.html':'me','books/index.html':'books','awards/index.html':'awards','magazines/index.html':'magazines','info/index.html':'info'}.items():
+    _f=os.path.join(OUT,_rel);_n=open(_f,encoding='utf-8').read()
+    _parts=re.split(r'(<section class="scr[^"]*" id="[^"]+")',_n);_out=[_parts[0]]
+    for _k in range(1,len(_parts),2):
+        _cur=re.search(r'id="([^"]+)"',_parts[_k]).group(1);_body=_parts[_k+1]
+        if _cur!=_first:_body=re.sub(r'<img(?![^>]*\bloading=)([^>]*)>',r'<img loading="lazy" data-lz\1>',_body)
+        _out+=[_parts[_k],_body]
+    _n=''.join(_out).replace('</body>',_PW+'</body>',1)
+    open(_f,'w',encoding='utf-8').write(_n)
 
 # SEO: robots.txt and sitemap
 _today=__import__('datetime').date.today().isoformat()
