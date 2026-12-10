@@ -26,3 +26,11 @@
   X-Robots-Tag: noindex
 /community/*
   Cache-Control: no-cache
+/books/
+  Cache-Control: no-cache
+/awards/
+  Cache-Control: no-cache
+/magazines/
+  Cache-Control: no-cache
+/community/
+  Cache-Control: no-cache
