@@ -249,3 +249,50 @@ h1,h2,h3{font-family:var(--sans)!important;font-weight:800;letter-spacing:-.03em
 .hub .hh h1{font-size:clamp(34px,4.6vw,56px);line-height:1.05}
 .hub .hh>.k{font:600 13px var(--sans);letter-spacing:.02em;text-transform:none;color:var(--mut)}
 .hub .cml{max-width:none}
+/* ===== community layout v3: its own brand ===== */
+body{--acc:#0B2350;--acc2:#F2B33D;--tint:#EEF2F8}
+body[data-community="the-tax-perspective"]{--acc:#0F3D2A;--acc2:#C9A24E;--tint:#EAF2EC}
+.ch .hp{height:64px;padding:0 10px 0 10px}
+.clogo{display:flex;align-items:center;gap:11px;color:var(--ink)}
+.clogo .lm{width:40px;height:40px;flex:none;display:block}
+.clogo span{display:flex;flex-direction:column;line-height:1.15}
+.clogo b{font:800 15.5px var(--sans);letter-spacing:-.015em;color:var(--acc)}
+.clogo small{margin-top:3px;font:600 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.ch .me{gap:6px}
+.ch .hl{font:600 14px var(--sans);color:var(--mut);padding:0 12px;height:40px;display:inline-flex;align-items:center;border-radius:10px}
+.ch .hl:hover{color:var(--acc);background:var(--tint)}
+.ch .hb{height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:10px;background:var(--acc);color:#fff;font:600 14px var(--sans)}
+.cm .btn,.hub .btn{background:var(--acc)}
+.chero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:start;padding:30px 0 10px}
+.chero .k2{font:600 13px var(--sans);color:var(--mut)}
+.chero h1{margin:10px 0 0;font-size:clamp(32px,4.4vw,52px);line-height:1.05;color:var(--acc);text-wrap:balance}
+.chero .ab{margin:16px 0 0;color:var(--mut);font-size:17px;line-height:1.6;max-width:560px}
+.chero .pk{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.chero .pk li{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font:500 14px var(--sans);color:var(--ink)}
+.chero .pk svg{width:15px;height:15px;color:var(--acc2)}
+.chero .host{display:flex;align-items:center;gap:12px;margin-top:24px}
+.chero .host img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:center 18%}
+.chero .host b{display:block;font:600 14.5px var(--sans);color:var(--ink)}.chero .host small{display:block;font:500 13px var(--sans);color:var(--mut)}
+.acc{padding:26px;border-radius:18px;box-shadow:inset 0 0 0 1px var(--line),0 20px 44px -20px rgba(11,35,80,.28)}
+.acc .ai{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--acc);color:var(--acc2)}.acc .ai svg{width:20px;height:20px}
+.acc h2{margin:16px 0 0;font-size:26px}
+.acc p{margin:6px 0 0;color:var(--mut);font-size:15.5px;line-height:1.55}
+.acc form{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.acc input{height:50px;padding:0 15px;border-radius:12px;border:1.5px solid #D5DBE5;background:#fff;font:500 16px var(--sans);color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s}
+.acc input:focus{border-color:var(--acc);box-shadow:0 0 0 4px var(--tint)}
+.acc .btn{height:50px;justify-content:center;border-radius:12px;font-size:15.5px}
+.acc .hn{display:block;margin-top:10px;font:500 12.5px/1.5 var(--sans);color:var(--mut)}
+.acc .am{display:none;margin-top:12px;padding:11px 14px;border-radius:12px;font:500 14px/1.5 var(--sans)}
+.acc .am.ok{display:block;background:#E9F6EE;color:#155A33}.acc .am.er{display:block;background:#FCEDEA;color:#9A2F1C}
+.acc .gb{display:inline-flex;align-items:center;gap:7px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);width:100%;font:600 14px var(--sans);color:var(--acc)}.acc .gb svg{width:15px;height:15px}
+.cm #main{margin-top:26px}
+.cm .intro .k,.cm .k{color:var(--acc2)}
+.cm .lockc .ic{background:var(--acc)}
+.cf a{color:var(--acc);font-weight:600}
+@media(max-width:900px){.chero{grid-template-columns:1fr;gap:24px;padding-top:18px}}
+@media(max-width:640px){.ch .hl{display:none}.ch .hp{height:58px}.clogo .lm{width:36px;height:36px}.clogo b{font-size:14px}.clogo small{font-size:9.5px}.ch .hb{height:38px;padding:0 13px;font-size:13.5px}.chero .ab{font-size:15.5px}.acc{padding:20px}}
+.chero .host{display:inline-flex;background:none;box-shadow:none;padding:0;border-radius:0;margin-top:24px}
+.chero .k2{line-height:1;margin-top:-1px}
+.cm .intro .k,.cm .k{color:#8A6516}
+body[data-community="the-tax-perspective"] .cm .k{color:#7A6224}
+.acc .hn i{font-style:normal;white-space:nowrap}

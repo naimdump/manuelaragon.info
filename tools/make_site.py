@@ -103,7 +103,7 @@ BOOKS=[("Your Past Is a Lesson, Not a Life Sentence","The new book","/manuel-ara
  ("Success DNA","International bestseller · Co-author","/manuel-aragon/img/sdna.webp","https://www.amazon.com/dp/163735388X","Buy on Amazon","live","#0D0C0A",1.59),
  ("Top 50 Fearless Leaders, Vol. 5","Stories of Resilience, Strength, Perseverance & Passion","/manuel-aragon/img/t50.webp","https://a.co/d/03hqtISx","Buy on Amazon","live","#0A0A0A",0.978)]
 SHELF=[2,0,1,3]
-CMSLUG={'Your Past Is a Lesson, Not a Life Sentence':'your-past-is-a-lesson','The Tax Perspective':'the-tax-perspective','Success DNA':'success-dna','Top 50 Fearless Leaders, Vol. 5':'top-50-fearless-leaders'}
+CMSLUG={'Your Past Is a Lesson, Not a Life Sentence':'your-past-is-a-lesson','The Tax Perspective':'the-tax-perspective'}
 e=html.escape
 ARR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>'
 EXT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>'
@@ -1068,7 +1068,7 @@ addEventListener('keydown',e=>{const k=e.key;const d=['ArrowDown','PageDown',' '
 document.querySelectorAll('#secnav a').forEach((a,k)=>a.addEventListener('click',()=>{if(k===0)return;tp=1;p=1},{capture:true}));
 })()</script>'''
 BELT='<div class="belt" aria-hidden="true"><div class="bring">'+''.join(f'<span class="sg" style="--a:{k*360/72:.3f}deg;--k:{k}"></span>' for k in range(72))+'</div></div>'
-_cmb=[BOOKS[j] for j in [0,1,2,3]]
+_cmb=[BOOKS[j] for j in [0,1]]
 _cmshort={'Your Past Is a Lesson, Not a Life Sentence':'Your Past Is a Lesson','Top 50 Fearless Leaders, Vol. 5':'Top 50 Fearless Leaders'}
 CMSEC='<section class="scr cmscr" id="community"><style>'+r"""
 .cmscr .g{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center}
@@ -1093,7 +1093,7 @@ CMSEC='<section class="scr cmscr" id="community"><style>'+r"""
  .cml{border-radius:16px;padding:6px}.cmr{gap:12px;padding:10px}.cmr .cv{width:44px;height:58px}.cmr b{font-size:15px}.cmr small{font-size:10px;letter-spacing:.08em}.cmr .ar{width:32px;height:32px}
  .cmall{display:flex!important}body[data-sec=community] .hint{opacity:0}}
 .cmall{display:none;justify-content:center;margin-top:16px}.cmall a{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:var(--rad);background:var(--navy);color:#fff;font:600 14px var(--sans)}.cmall svg{width:15px;height:15px}
-"""+'</style><div class="wrap"><div class="g"><div><div class="k">Reader communities</div><h2 class="ttl">A community for every book</h2><p class="lead">Ask Manuel questions, get weekly lessons and grow with other readers. Free for every reader.</p><div class="acts"><a class="bt" href="/community/">All communities'+ARR+'</a></div></div><div><div class="cml">'+''.join(f'<a class="cmr" href="/community/{CMSLUG[b[0]]}/"><span class="cv"><img src="{b[2]}" alt="" loading="lazy"></span><span class="tx"><small>Community for this book</small><b>{e(_cmshort.get(b[0],b[0]))}</b></span><span class="ar">{ARR}</span></a>' for b in _cmb)+'</div><div class="cmall"><a href="/community/">All communities'+ARR+'</a></div></div></div></div></section>'
+"""+'</style><div class="wrap"><div class="g"><div><div class="k">Reader communities</div><h2 class="ttl">Join the reader communities</h2><p class="lead">Ask Manuel questions, get weekly lessons and grow with other readers. Free for readers of the book.</p><div class="acts"><a class="bt" href="/community/">All communities'+ARR+'</a></div></div><div><div class="cml">'+''.join(f'<a class="cmr" href="/community/{CMSLUG[b[0]]}/"><span class="cv"><img src="{b[2]}" alt="" loading="lazy"></span><span class="tx"><small>Community for this book</small><b>{e(_cmshort.get(b[0],b[0]))}</b></span><span class="ar">{ARR}</span></a>' for b in _cmb)+'</div><div class="cmall"><a href="/community/">All communities'+ARR+'</a></div></div></div></div></section>'
 home=f"""<div class="dots" id="dots"><a href="#me"></a><a href="#books"></a><a href="#awards"></a><a href="#magazines"></a><a href="#community"></a><a href="#info"></a></div>
 <div id="track"><section class="scr hero" id="me"><div class="wrap"><div class="g"><div>
 <h1><span><i>Manuel R.</i></span><span><i>Aragon</i></span></h1>
@@ -1493,6 +1493,6 @@ for _rel,_first in {'index.html':'me','books/index.html':'books','awards/index.h
 # SEO: robots.txt and sitemap
 _today=__import__('datetime').date.today().isoformat()
 open(os.path.join(OUT,'robots.txt'),'w').write("User-agent: *\nAllow: /\nDisallow: /magazine-links/\n\nSitemap: https://manuelraragon.com/sitemap.xml\n")
-_urls=['/','/books/','/awards/','/magazines/','/info/','/your-past-is-a-lesson/','/community/','/community/the-tax-perspective/','/community/your-past-is-a-lesson/','/community/success-dna/','/community/top-50-fearless-leaders/']
+_urls=['/','/books/','/awards/','/magazines/','/info/','/your-past-is-a-lesson/','/community/','/community/the-tax-perspective/','/community/your-past-is-a-lesson/']
 open(os.path.join(OUT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>https://manuelraragon.com{u}</loc><lastmod>{_today}</lastmod><priority>{"1.0" if u=="/" else "0.8"}</priority></url>\n' for u in _urls)+'</urlset>\n')
 print('seo files written')
