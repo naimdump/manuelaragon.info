@@ -1096,31 +1096,27 @@ document.querySelectorAll('#secnav a').forEach((a,k)=>a.addEventListener('click'
 })()</script>'''
 BELT='<div class="belt" aria-hidden="true"><div class="bring">'+''.join(f'<span class="sg" style="--a:{k*360/72:.3f}deg;--k:{k}"></span>' for k in range(72))+'</div></div>'
 _cmb=[BOOKS[j] for j in [0,1]]
-_cmshort={'Your Past Is a Lesson, Not a Life Sentence':'Your Past Is a Lesson','Top 50 Fearless Leaders, Vol. 5':'Top 50 Fearless Leaders'}
 CMSEC='<section class="scr cmscr" id="community"><style>'+r"""
-.cmscr .g{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center}
-.cmscr .ttl{max-width:11ch}
-.cmscr .lead{margin:18px 0 0;max-width:420px;font:400 17px/1.6 var(--sans);color:var(--mut)}
-.cmscr .acts{margin-top:28px;display:flex;gap:10px;flex-wrap:wrap}
-.cmscr .bt{display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 20px;border-radius:var(--rad);font:600 15px var(--sans);background:var(--navy);color:#fff}
-.cmscr .bt svg{width:16px;height:16px}
-.cml{background:#fff;border-radius:18px;padding:8px;box-shadow:inset 0 0 0 1px var(--line),0 18px 40px -18px rgba(11,35,80,.22)}
-.cmr{position:relative;display:flex;align-items:center;gap:16px;padding:12px 14px;border-radius:10px;text-align:left;transition:background .2s}
-.cmr+.cmr::before{content:"";position:absolute;left:14px;right:14px;top:0;height:1px;background:var(--line)}
-.cmr:hover{background:#F4F6FA}.cmr:hover::before,.cmr:hover+.cmr::before{opacity:0}
-.cmr .cv{flex:none;width:56px;height:72px;display:flex;align-items:center;justify-content:center}
-.cmr .cv img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:2px 4px 4px 2px;box-shadow:0 6px 14px rgba(11,35,80,.22)}
-.cmr .tx{flex:1;min-width:0}
-.cmr small{display:block;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#8A6516}
-.cmr b{display:block;margin-top:4px;font:700 16.5px/1.3 var(--sans);letter-spacing:-.01em;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cmr .ar{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--navy);box-shadow:inset 0 0 0 1px var(--line);transition:background .2s,color .2s}
-.cmr .ar svg{width:16px;height:16px}
-.cmr:hover .ar{background:var(--navy);color:#fff;box-shadow:none}
-@media(max-width:820px){.cmscr{align-items:flex-start;overflow-y:auto;padding:84px 0 40px}.cmscr .wrap{margin:auto}.cmscr .g{grid-template-columns:1fr;gap:22px}.cmscr .ttl{max-width:none;font-size:32px;text-wrap:balance}.cmscr .lead{font-size:15px;margin-top:10px}.cmscr .acts{display:none}
- .cml{border-radius:16px;padding:6px}.cmr{gap:12px;padding:10px}.cmr .cv{width:44px;height:58px}.cmr b{font-size:15px}.cmr small{font-size:10px;letter-spacing:.08em}.cmr .ar{width:32px;height:32px}
- .cmall{display:flex!important}body[data-sec=community] .hint{opacity:0}}
-.cmall{display:none;justify-content:center;margin-top:16px}.cmall a{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:var(--rad);background:var(--navy);color:#fff;font:600 14px var(--sans)}.cmall svg{width:15px;height:15px}
-"""+'</style><div class="wrap"><div class="g"><div><div class="k">Reader communities</div><h2 class="ttl">Join the reader communities</h2><p class="lead">Ask Manuel questions, get weekly lessons and grow with other readers. Free for readers of the book.</p></div><div><div class="cml">'+''.join(f'<a class="cmr" href="/community/{CMSLUG[b[0]]}/"><span class="cv"><img src="{b[2]}" alt="" loading="lazy"></span><span class="tx"><small>Community for this book</small><b>{e(_cmshort.get(b[0],b[0]))}</b></span><span class="ar">{ARR}</span></a>' for b in _cmb)+'</div></div></div></div></section>'
+.cmscr .wrap{display:flex;flex-direction:column;align-items:center}
+.cm3h{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:var(--rad);background:#fff;box-shadow:0 8px 24px rgba(11,35,80,.14),inset 0 0 0 1px var(--line);font:600 13px var(--sans);color:var(--navy)}
+.cm3h svg{width:18px;height:18px;color:var(--gold)}
+.cm3{display:flex;justify-content:center;gap:clamp(40px,10vw,150px);margin-top:clamp(26px,5svh,56px)}
+.cm3 a{display:flex;flex-direction:column;align-items:center;--bw:clamp(120px,min(17vw,26svh),210px)}
+.cm3 .stg{position:relative;perspective:1200px;perspective-origin:50% 40%;padding-bottom:calc(var(--bw)*.22)}
+.cm3 .b3{animation:cmsw 7s ease-in-out infinite;transition:none}
+.cm3 a:nth-child(2) .b3{animation-delay:-3.5s}
+.cm3 a:hover .b3{animation-play-state:paused}
+@keyframes cmsw{0%,100%{transform:rotateY(-24deg) translateY(0)}50%{transform:rotateY(24deg) translateY(-10px)}}
+.cm3 .pd{position:absolute;left:50%;bottom:0;width:calc(var(--bw)*1.5);height:calc(var(--bw)*.34);transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(11,35,80,.28),rgba(11,35,80,.08) 60%,transparent);z-index:-1}
+.cm3 .pd::after{content:"";position:absolute;inset:18% 14%;border-radius:50%;background:radial-gradient(closest-side,rgba(242,179,61,.55),transparent);filter:blur(6px)}
+.cm3 .lb3{margin-top:clamp(12px,2svh,20px);display:flex;flex-direction:column;align-items:center;text-align:center}
+.cm3 .lb3 b{font:700 17px/1.25 var(--sans);color:var(--navy)}
+.cm3 .lb3 span{display:inline-flex;align-items:center;gap:7px;margin-top:10px;padding:9px 16px;border-radius:var(--rad);background:var(--navy);color:#fff;font:600 14px var(--sans);transition:transform .2s}
+.cm3 .lb3 span svg{width:15px;height:15px}
+.cm3 a:hover .lb3 span{transform:translateY(-2px)}
+@media(max-width:820px){.cm3{gap:22px}.cm3 a{--bw:clamp(104px,min(33vw,22svh),150px)}.cm3 .lb3 b{font-size:14.5px}.cm3 .lb3 span{padding:8px 11px;font-size:12.5px;gap:5px;white-space:nowrap}.cm3 .lb3 span svg{width:13px;height:13px}}
+@media(prefers-reduced-motion:reduce){.cm3 .b3{animation:none;transform:rotateY(18deg)}}
+"""+'</style><div class="wrap"><span class="cm3h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>Pick a book to join its community</span><div class="cm3">'+''.join(f'<a href="/community/{CMSLUG[b[0]]}/"><div class="stg">{b3(b)}<i class="pd"></i></div><div class="lb3"><b>{e({"Your Past Is a Lesson, Not a Life Sentence":"Your Past Is a Lesson"}.get(b[0],b[0]))}</b><span>Join the community{ARR}</span></div></a>' for b in _cmb)+'</div></div></section>'
 home=f"""<div class="dots" id="dots"><a href="#me"></a><a href="#books"></a><a href="#awards"></a><a href="#magazines"></a><a href="#community"></a><a href="#info"></a></div>
 <div id="track"><section class="scr hero" id="me"><div class="wrap"><div class="g"><div>
 <h1><span><i>Manuel R.</i></span><span><i>Aragon</i></span></h1>
