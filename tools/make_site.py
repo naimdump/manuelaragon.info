@@ -497,7 +497,7 @@ document.querySelectorAll('.crw').forEach(W=>{const cap=W.parentElement.querySel
  const ORD=['Business & Leadership','Finance & Wealth','Lifestyle & Culture','News & World','Hollywood & Entertainment'];const cats=[...ORD.filter(c=>M.some(m=>m.c===c)),...new Set(M.map(m=>m.c).filter(c=>!ORD.includes(c)))];
  const key=t=>t.replace(/^the\s+/i,'').toLowerCase(),inCat=c=>M.map((m,i)=>[m,i]).filter(x=>x[0].c===c).sort((x,y)=>key(x[0].t).localeCompare(key(y[0].t)));
  const SI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
- GV.innerHTML='<div class="mgvh"><div class="in"><div class="mgvt"><div class="tt"><b>Magazines</b><span>'+M.length+' covers · '+cats.length+' categories</span></div><label class="mgs">'+SI+'<input type="search" placeholder="Search magazines" aria-label="Search magazines" autocomplete="off"></label><button class="mgx" type="button" aria-label="Close">'+MV.querySelector('.x').innerHTML+'</button></div><div class="mgvc"><button type="button" class="on" data-c="">All <i>'+M.length+'</i></button>'+cats.map(c=>'<button type="button" data-c="'+c+'">'+c+' <i>'+inCat(c).length+'</i></button>').join('')+'</div></div></div><div class="mgvb">'+cats.map(c=>'<section data-c="'+c+'"><div class="mgsh"><h4>'+c+'</h4><span>'+inCat(c).length+' magazines</span></div><div class="mgg">'+inCat(c).map(([m,i])=>'<button type="button" class="mgc" data-i="'+i+'" data-q="'+(m.t+' '+m.s+' '+c).toLowerCase().replace(/"/g,'')+'"><span class="mgi"><img loading="lazy" decoding="async" src="'+m.img+'" alt="'+m.t.replace(/"/g,'&quot;')+' cover"></span><b>'+m.t+'</b><small>'+m.s+'</small></button>').join('')+'</div></section>').join('')+'<p class="mge">No magazines match your search.</p></div>';
+ GV.innerHTML='<div class="mgvh"><div class="in"><div class="mgvt"><div class="tt"><b>Magazines</b><span>'+M.length+' covers · '+cats.length+' categories</span></div><label class="mgs">'+SI+'<input type="search" placeholder="Search magazines" aria-label="Search magazines" autocomplete="off"></label><button class="mgx" type="button" aria-label="Close">'+MV.querySelector('.x').innerHTML+'</button></div><div class="mgvc"><button type="button" class="on" data-c="">All <i>'+M.length+'</i></button>'+cats.map(c=>'<button type="button" data-c="'+c+'">'+c+' <i>'+inCat(c).length+'</i></button>').join('')+'</div></div></div><div class="mgvb">'+cats.map(c=>'<section data-c="'+c+'"><div class="mgsh"><h4>'+c+'</h4><span>'+inCat(c).length+' magazines</span></div><div class="mgg">'+inCat(c).map(([m,i])=>'<button type="button" class="mgc" data-i="'+i+'" data-q="'+(m.t+' '+m.s+' '+c).toLowerCase().replace(/"/g,'')+'"><span class="mgi"><img loading="lazy" decoding="async" src="'+m.img.replace('/img/mag-','/img/t/mag-')+'" alt="'+m.t.replace(/"/g,'&quot;')+' cover"></span><b>'+m.t+'</b><small>'+m.s+'</small></button>').join('')+'</div></section>').join('')+'<p class="mge">No magazines match your search.</p></div>';
  document.body.appendChild(GV);
  ['wheel','touchstart','touchmove','touchend'].forEach(t=>GV.addEventListener(t,e=>e.stopPropagation(),{passive:true}));
  GV.querySelectorAll('.mgg').forEach(g=>[...g.children].forEach((c,k)=>c.style.setProperty('--d',Math.min(k,12)*30+'ms')));
@@ -831,7 +831,7 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 header{position:fixed;left:0;right:0;background:transparent;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
 #track{position:relative;height:100vh;height:100svh;touch-action:none}
 .scr{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .2s ease,visibility 0s .2s;display:flex;align-items:center;padding:84px 0 56px;overflow:hidden}
-.scr.on{opacity:1;visibility:visible;transition:opacity .45s ease .12s,visibility 0s}
+.scr.on{opacity:1;visibility:visible;transition:opacity .45s ease .12s,visibility 0s}.scr:not(.on):not(.seen){content-visibility:hidden}
 .scr>.wrap{width:100%}
 .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:center}
 .ttl{margin:14px 0 0;font:800 clamp(34px,4.4vw,58px)/1.04 var(--sans);letter-spacing:-.035em;color:var(--navy);max-width:13ch}
@@ -1096,7 +1096,7 @@ HOME_JS=r"""<style>html,body{overscroll-behavior:none}</style><script>
 const track=document.getElementById('track'),secs=[...track.children],dl=[...document.querySelectorAll('#dots a')],sn=[...document.querySelectorAll('#secnav a')],ind=document.getElementById('ind');
 function mark(i){sn.forEach((a,k)=>a.classList.toggle('on',k===i));const a=sn[i];if(a){ind.style.width=a.offsetWidth+'px';ind.style.transform=`translateX(${a.offsetLeft}px)`}}
 sn.forEach((a,k)=>a.onclick=e=>{e.preventDefault();go(k)});window.__goInfo=()=>go(secs.length-1);window.__secGo=d=>go(cur+d);addEventListener('resize',()=>mark(cur));let cur=0,lock=0,wl=0,armed=true,acc=0,la=0;
-function go(i){i=Math.max(0,Math.min(secs.length-1,i));if(i===cur)return;secs[cur].classList.remove('on');cur=i;try{history.replaceState(null,'',i?'/manuel-aragon/'+secs[i].id:'/manuel-aragon/')}catch(e){}document.body.dataset.sec=secs[i].id;secs[i].classList.add('on');dl.forEach((d,k)=>d.classList.toggle('on',k===i));mark(i);lock=performance.now()+650}
+function go(i){i=Math.max(0,Math.min(secs.length-1,i));if(i===cur)return;secs[i].classList.add('seen');secs[cur].classList.remove('on');cur=i;try{history.replaceState(null,'',i?'/manuel-aragon/'+secs[i].id:'/manuel-aragon/')}catch(e){}document.body.dataset.sec=secs[i].id;secs[i].classList.add('on');dl.forEach((d,k)=>d.classList.toggle('on',k===i));mark(i);lock=performance.now()+650}
 dl.forEach((d,k)=>{d.onclick=e=>{e.preventDefault();go(k)}});dl[0].classList.add('on');
 const inner=e=>{const sc=e.target.closest&&e.target.closest('.scr');return sc&&sc.scrollHeight>sc.clientHeight+4&&/auto|scroll/.test(getComputedStyle(sc).overflowY)?sc:null};
 addEventListener('wheel',e=>{if(document.body.classList.contains('ov')){e.preventDefault();return}if(e.target.closest&&e.target.closest('.aws')&&Math.abs(e.deltaX)>Math.abs(e.deltaY))return;const sc=inner(e);const d=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX;
@@ -1123,7 +1123,7 @@ const draw=()=>{const sw=sg[0].getBoundingClientRect().width||sg[0].offsetWidth;
  const seg=circ/N;sg.forEach((e,k)=>e.style.setProperty('--bx',(1-((N-1-k)*seg)).toFixed(2)+'px'))};
 const run=()=>requestAnimationFrame(draw);(document.fonts&&document.fonts.load?document.fonts.load('700 16px Inter').then(run,run):run());let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,200)})})();
 
-secs[0].classList.add('on');document.fonts.ready.then(()=>mark(cur));mark(0);
+secs[0].classList.add('on','seen');document.fonts.ready.then(()=>mark(cur));mark(0);
 const pid=location.pathname.replace(/\/+$/,'').split('/').pop()||location.hash.slice(1);const h=pid?secs.findIndex(x=>x.id===pid):-1;if(h>0){secs.forEach(x=>x.style.transition='none');go(h);track.offsetHeight;secs.forEach(x=>x.style.transition='')}
 </script>"""
 write(f'{ROOT}/index.html',page("Manuel R. Aragon (Manuel Robert Aragon) · Tax Specialist & Author","Official website of Manuel R. Aragon (Manuel Robert Aragon): tax specialist, author of Your Past Is a Lesson, Not a Life Sentence, and founder of Aragon Tax Return Services.",home+HOME_JS.replace('__BELTNAMES__',json.dumps(BELTN[:len(BELTN)//2]))+GLOBE_JS+INTRO_JS.replace('__ACH__',json.dumps([['#1','Global Tax Specialist'],['','Marquis Who\'s Who Inductee'],['','IAOTP Top Tax Specialist'],['','Honorary Doctorate in Finance'],['','Best of Mile High Gold'],['','Global Power Leader · London'],['','Upcoming Entrepreneur · Dubai'],['','Brainz 500 Global']]))+RACK_JS+AW3_JS+bov_js(),HOME_CSS+SHELF_CSS+LIBHOME+RACK_CSS+WALL_CSS+AW3_CSS+NEWS_CSS+BOV_CSS+WSL_CSS+GW_CSS).replace('<footer>','<footer style="display:none">').replace(NAVHTML,SECNAV))
@@ -1284,7 +1284,7 @@ PAPER_CSS=r"""
 #info{background:radial-gradient(ellipse 70% 60% at 50% 38%,rgba(255,190,120,.10),transparent 60%),radial-gradient(ellipse 120% 100% at 50% 45%,transparent 45%,rgba(10,3,0,.55) 100%),#2A1206 url(/manuel-aragon/img/desk.webp) center/cover no-repeat;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;align-items:flex-start;padding:84px 0 0}
 body[data-sec=info] .hint{opacity:0}
 #info .desk{position:relative;width:min(620px,calc(100vw - 24px));margin:auto;padding:12px 0 32px}
-.sheet{border:34px solid transparent;border-image:url(/manuel-aragon/img/paper.webp) 70 fill / 34px stretch;color:#2B2118;position:relative}
+.sheet{border:34px solid transparent;color:#2B2118;position:relative}#info.seen .sheet,.polov:not([hidden]) .sheet{border-image:url(/manuel-aragon/img/paper.webp) 70 fill / 34px stretch}#info:not(.seen){background-image:none!important}
 #info .sheet{padding:18px 30px 10px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35)) drop-shadow(0 24px 28px rgba(0,0,0,.45))}
 #info .main{z-index:2;transform:rotate(-.6deg)}
 #info .main::after,#info .slip::after{content:"";position:absolute;inset:-9px;pointer-events:none;background:linear-gradient(118deg,rgba(255,250,235,.22) 0%,transparent 38%,transparent 62%,rgba(70,35,5,.13) 100%);mix-blend-mode:soft-light}
@@ -1309,7 +1309,7 @@ body[data-sec=info] .hint{opacity:0}
 #info .main{container-type:inline-size;--pe:25px}#info .desk>.pen{display:none}
 #info .main .penm{display:block;position:absolute;left:auto;top:auto;right:3%;width:58cqw;height:auto;bottom:calc(-1*var(--pe) - 58cqw*.157);transform:rotate(-21deg);transform-origin:50% 50%;mix-blend-mode:normal!important;filter:drop-shadow(2px 3px 1.5px rgba(0,0,0,.35)) drop-shadow(6px 12px 9px rgba(0,0,0,.3));pointer-events:none;z-index:3}
 #info .pen{position:absolute;z-index:3;width:300px;height:auto;left:calc(100% - 40px);bottom:90px;transform:rotate(-62deg);transform-origin:0 50%;filter:drop-shadow(8px 14px 10px rgba(0,0,0,.5));pointer-events:none}
-.polov{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:16px;background:rgba(20,8,2,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.polov[hidden]{display:none!important}.polov{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:16px;background:rgba(20,8,2,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .polov[hidden]{display:none}
 .polov .ps{width:min(680px,100%);max-height:calc(100svh - 32px);overflow-y:auto;box-sizing:border-box;padding:10px 24px 6px;overscroll-behavior:contain}
 .polov .pc{display:none;font:400 15px/1.7 var(--sans)}.polov .pc.on{display:block}
@@ -1363,11 +1363,11 @@ _t0='Manuel R. Aragon (Manuel Robert Aragon) · Tax Specialist &amp; Author';_d0
 for _sec in ['books','awards','magazines','info']:
     _tt=f'{_T[_sec][0]} · Manuel R. Aragon';_dd=_T[_sec][1]
     _x=_home.replace('https://manuelraragon.com/og.jpg',f'https://manuelraragon.com/og-{_sec}.jpg').replace(f'<title>{_t0}</title>',f'<title>{e(_tt)}</title>').replace(f'content="{_t0}">',f'content="{e(_tt)}">').replace(f'content="{_d0}">',f'content="{e(_dd)}">').replace('content="https://manuelraragon.com/">',f'content="https://manuelraragon.com/{_sec}/">').replace('<link rel="canonical" href="https://manuelraragon.com/">',f'<link rel="canonical" href="https://manuelraragon.com/{_sec}/">')
-    _pre={'books':[('cabinet-m.webp','(max-width:820px) and (orientation:portrait)'),('cabinet.webp','(min-width:821px), (orientation:landscape)')],'awards':[('aw-leading.webp','')],'magazines':[('crate-back.webp',''),('crate-front.webp','')],'info':[('desk.webp',''),('paper.webp',''),('pen.webp','')]}[_sec]
+    _pre={'books':[('cabinet-m.webp','(max-width:820px) and (orientation:portrait)'),('cabinet.webp','(min-width:821px), (orientation:landscape)')],'awards':[('aw-iaotp.webp','')],'magazines':[('crate-back.webp',''),('crate-front.webp','')],'info':[('desk.webp',''),('paper.webp',''),('pen.webp','')]}[_sec]
     _x=_x.replace('</title>','</title>'+''.join(f'<link rel="preload" as="image" href="{B}/img/{f}" fetchpriority="high"'+(f' media="{m}"' if m else '')+'>' for f,m in _pre),1)
     _a=_x.find(f'id="{_sec}"');_b=_x.find('<section',_a+10);_b=len(_x) if _b<0 else _b
     _blk=_x[_a:_b]
-    if _sec=='awards':_blk=_re.sub(r'(<img[^>]*aw-leading[^>]*?) loading="lazy"',r'\1 fetchpriority="high"',_blk)
+    if _sec=='awards':_blk=_re.sub(r'(<img[^>]*aw-iaotp[^>]*?) loading="lazy"',r'\1 fetchpriority="high"',_blk)
     else:_blk=_blk.replace(' loading="lazy"','')
     _x=_x[:_a]+_blk+_x[_b:]
     os.makedirs(f'{ROOT}/{_sec}',exist_ok=True);open(f'{ROOT}/{_sec}/index.html','w').write(_x)
@@ -1454,6 +1454,18 @@ for _f in glob.glob(os.path.join(OUT,'**','*.html'),recursive=True):
         return u+'?v='+hashlib.md5(open(fp,'rb').read()).hexdigest()[:8]
     _n=re.sub(r'(?<![\w.])(/(?:img/|og|favicon|apple-touch|icon-)[\w\-/.]*\.(?:webp|png|jpg|jpeg|svg|ico))(?![?\w])',_hb,_n)
     _n=re.sub(r'https://manuelraragon\.com/(og[\w\-]*\.jpg)(?!\?)',lambda m:m.group(0)+'?v='+hashlib.md5(open(os.path.join(OUT,m.group(1)),'rb').read()).hexdigest()[:8],_n)
+    _n=re.sub(r'(<img[^>]*?src=")/img/(mag-[\w\-]+\.webp)\?v=\w+"',lambda m:m.group(1)+'/img/t/'+m.group(2)+'?v='+hashlib.md5(open(os.path.join(OUT,'img','t',m.group(2)),'rb').read()).hexdigest()[:8]+'"',_n)
+    _rel=os.path.relpath(_f,OUT).replace(os.sep,'/')
+    _first={'index.html':'me','books/index.html':'books','awards/index.html':'awards','magazines/index.html':'magazines','info/index.html':'info'}.get(_rel)
+    if _first:
+        _parts=re.split(r'(<section class="scr[^"]*" id="[^"]+")',_n)
+        _out=[_parts[0]];_cur=None
+        for _k in range(1,len(_parts),2):
+            _cur=re.search(r'id="([^"]+)"',_parts[_k]).group(1);_body=_parts[_k+1]
+            if _cur!=_first:_body=re.sub(r'<img(?![^>]*\bloading=)([^>]*)>',r'<img loading="lazy"\1>',_body)
+            if _cur==_first and _first!='me':_parts[_k]=_parts[_k].replace('class="scr','class="seen scr',1)
+            _out+= [_parts[_k],_body]
+        _n=''.join(_out)
     if _n!=_t:open(_f,'w',encoding='utf-8').write(_n)
 
 # SEO: robots.txt and sitemap
