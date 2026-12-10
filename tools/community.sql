@@ -89,6 +89,13 @@ drop policy if exists l_sel on cm_likes; create policy l_sel on cm_likes for sel
 drop policy if exists l_ins on cm_likes; create policy l_ins on cm_likes for insert to authenticated with check (user_id = auth.uid() and cm_is_member(cm_post_community(post_id)));
 drop policy if exists l_del on cm_likes; create policy l_del on cm_likes for delete to authenticated using (user_id = auth.uid());
 
+-- Public preview: anyone can read Manuel's tips and updates (member posts stay private).
+create or replace function cm_is_admin_user(u uuid) returns boolean language sql stable security definer set search_path = public as
+$$ select exists (select 1 from cm_admins where user_id = u) $$;
+grant execute on function cm_is_admin_user(uuid) to anon, authenticated;
+drop policy if exists po_pub on cm_posts; create policy po_pub on cm_posts for select to anon, authenticated using (kind in ('tip','update') and cm_is_admin_user(author));
+drop policy if exists p_pub on cm_profiles; create policy p_pub on cm_profiles for select to anon using (cm_is_admin_user(id));
+
 -- After Manuel signs in once on the site, make him the admin (replace the email):
 -- insert into cm_profiles (id, name) select id, 'Manuel R. Aragon' from auth.users where email = 'MANUEL_EMAIL' on conflict (id) do update set name = excluded.name;
 -- insert into cm_admins (user_id) select id from auth.users where email = 'MANUEL_EMAIL' on conflict do nothing;

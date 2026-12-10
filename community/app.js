@@ -51,6 +51,7 @@ function supaDB(){
    const rows=ok(await q.order('created_at',{ascending:false}).limit(20));const id=await uid(),ad=await this.admins();
    let mine=new Set();if(rows.length&&id)mine=new Set(ok(await sb.from('cm_likes').select('post_id').eq('user_id',id).in('post_id',rows.map(r=>r.id))).map(r=>r.post_id));
    return rows.map(r=>({id:r.id,kind:r.kind,body:r.body,pinned:r.pinned,answered:r.answered,at:r.created_at,author:r.author,name:r.cm_profiles?.name||'Member',admin:ad.has(r.author),likes:r.cm_likes?.[0]?.count||0,comments:r.cm_comments?.[0]?.count||0,liked:mine.has(r.id),mine:r.author===id}))},
+  async publicPosts(c){const r=await sb.from('cm_posts').select('id,kind,body,pinned,created_at,author,cm_profiles(name)').eq('community',c).in('kind',['tip','update']).order('pinned',{ascending:false}).order('created_at',{ascending:false}).limit(3);return (r.data||[]).map(r=>({id:r.id,kind:r.kind,body:r.body,pinned:r.pinned,at:r.created_at,name:r.cm_profiles?.name||'Manuel R. Aragon',admin:true}))},
   async addPost(c,kind,body,pinned){ok(await sb.from('cm_posts').insert({community:c,kind,body,pinned:!!pinned}))},
   async delPost(id){ok(await sb.from('cm_posts').delete().eq('id',id))},
   async pin(id,v){ok(await sb.from('cm_posts').update({pinned:v}).eq('id',id))},
@@ -84,6 +85,7 @@ function demoDB(){
   async isMember(c){return !!S.members[c]},async join(c){S.members[c]=1;save()},async leave(c){delete S.members[c];save()},
   async posts(c,kind,before){let r=S.posts.filter(p=>p.c===c&&(!kind||p.kind===kind));if(before)return w([]);r.sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||b.at-a.at);
    return w(r.map(p=>({id:p.id,kind:p.kind,body:p.body,pinned:!!p.pinned,answered:!!p.answered,at:p.at,name:p.name,admin:!!p.admin,likes:p.likes+(p.liked?1:0),comments:p.cm.length,liked:!!p.liked,mine:!!p.mine})))},
+  async publicPosts(c){return w(S.posts.filter(p=>p.c===c&&p.admin&&(p.kind==='tip'||p.kind==='update')).sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||b.at-a.at).slice(0,3).map(p=>({id:p.id,kind:p.kind,body:p.body,pinned:!!p.pinned,at:p.at,name:p.name,admin:true})))},
   async addPost(c,kind,body){S.posts.push({id:++nid+Date.now()%1e5,c,kind,body,at:Date.now(),name:S.profile?.name||'You',likes:0,cm:[],mine:true});save()},
   async delPost(id){S.posts=S.posts.filter(p=>p.id!==id);save()},async pin(){},
   async comments(pid){const p=S.posts.find(p=>p.id===pid);return w((p?.cm||[]).map(c=>({...c,admin:!!c.admin,mine:!!c.mine})))},
@@ -178,10 +180,19 @@ async function community(slug){
   const mb=art.querySelector('.x2');if(mb){const m=mb.nextElementSibling;mb.onclick=e=>{e.stopPropagation();document.querySelectorAll('.post .menu.on').forEach(x=>x!==m&&x.classList.remove('on'));m.classList.toggle('on')};
    m.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{m.classList.remove('on');if(b.dataset.a==='del'){if(!confirm('Delete this post?'))return;try{await DB.delPost(p.id);art.remove();toast('Deleted.')}catch(e){toast('Could not delete.')}}else{try{await DB.pin(p.id,!p.pinned);load()}catch(e){toast('Could not pin.')}}})}}
  const grow=t=>{const f=()=>{t.style.height='auto';t.style.height=Math.min(t.scrollHeight,260)+'px'};t.addEventListener('input',f);f()};
- async function load(){
+ async function load(){if(!$('#main'))return;
   const M=$('#main');
-  if(!mem){M.innerHTML=`<div class="card lock"><h2>Join the conversation</h2><p>Free for readers. Ask Manuel questions, get weekly lessons and learn from people on the same road.</p><button class="btn gold" id="jn2" style="margin-top:20px">Join free</button>${u?'':'<p style="font-size:14px;margin-top:14px">Already joined? <a href="#" id="si" style="color:var(--navy);font-weight:600">Sign in</a></p>'}</div><div class="ghost" aria-hidden="true"><div class="card post" style="height:150px"></div><div class="card post" style="height:120px;margin-top:12px"></div></div>`;
-   $('#jn2').onclick=startJoin;const si=$('#si');if(si)si.onclick=e=>{e.preventDefault();sh.signin()};return}
+  if(!mem){
+   const tiles=[['q','Ask Manuel','Post your question. Manuel answers in the community.'],['tip','Weekly lessons','A short lesson and action step from Manuel every week.'],['people','Reader posts','Share wins and setbacks with people on the same road.']];
+   M.innerHTML=`<div class="card intro"><div class="k">Inside the community</div><div class="tiles">${tiles.map(([i,h,t])=>`<div class="tl"><span>${ic(i)}</span><b>${h}</b><p>${t}</p></div>`).join('')}</div></div>
+   <div class="sec"><h2>From Manuel</h2><span class="mut">Open to everyone</span></div><div class="list" id="pub"><div class="sk"></div></div>
+   <div class="sec"><h2>Member posts</h2><span class="mut">Members only</span></div>
+   <div class="lockwrap"><div class="ghost" aria-hidden="true">${[['Reader','Day 30 of my new habit. One task every single day.'],['Reader','How do I say no without feeling guilty?']].map(([n,t])=>`<div class="card post"><div class="hd"><div class="av">R</div><div class="who"><b>${n}</b><small>today</small></div></div><p class="bd">${t}</p></div>`).join('')}</div>
+   <div class="card lockc"><div class="ic">${ic('lock')}</div><h3>Join free to read and post</h3><p>Name and email. No password.</p><button class="btn gold" id="jn2">Join free</button>${u?'':'<button class="lnk2" id="si">Already joined? Sign in</button>'}</div></div>`;
+   $('#jn2').onclick=startJoin;const si=$('#si');if(si)si.onclick=()=>sh.signin();
+   const pub=await DB.publicPosts(slug).catch(()=>[]);const P=$('#pub');if(!P)return;
+   P.innerHTML=pub.length?pub.map(p=>`<article class="card post${p.kind==='tip'?' tipc':''}${p.pinned?' pinc':''}"><div class="hd"><div class="av adm">MA</div><div class="who"><b>${esc(p.name)} <span class="tag au">Author</span>${p.kind==='tip'?`<span class="tag tip">${ic('tip')}Tip</span>`:''}</b><small>${ago(p.at)}</small></div></div><p class="bd">${esc(p.body)}</p></article>`).join(''):`<div class="card empty"><h3>First lesson coming soon</h3><p>Join now and you’ll see it the day it’s posted.</p></div>`;
+   return}
   M.innerHTML=composer()+'<div class="list" id="ls"><div class="sk"></div><div class="sk"></div></div><div class="more" id="mo"></div>';
   const tx=$('#tx');if(tx){grow(tx);const ps=$('#ps');tx.addEventListener('input',()=>ps.disabled=!tx.value.trim());
    let kind=adm?'post':'post',pin=false;
