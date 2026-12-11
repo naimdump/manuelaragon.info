@@ -1,7 +1,7 @@
 (()=>{
 const CFG=window.CM_CONFIG||{};
 const BOOKS={
- 'the-tax-perspective':{name:'The Tax Perspective',short:'Tax Perspective',cover:'/img/ttp.webp',amazon:'',
+ 'the-tax-perspective':{name:'The Tax Perspective',short:'Tax Perspective',cover:'/img/ttp.webp',amazon:'https://www.amazon.com/dp/B0HVKPRMJW',
   about:'For readers of The Tax Perspective. Ask tax questions, get Manuel’s weekly tips and learn from other families and small business owners.',
   perks:['Ask Manuel your tax questions','Weekly tax tips and new rules','Talk with other readers'],
   rules:['Be kind and respectful','No personal tax IDs or account numbers','General guidance, not personal tax advice']},

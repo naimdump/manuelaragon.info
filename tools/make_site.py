@@ -99,7 +99,7 @@ PRESS=[("Under30CEO","January 2025","What taxpayers should know about the evolvi
  ("Benzinga","November 2024","Aragon Tax Return Services redefines the industry with transparent, personalized support","https://benzinga.com/partner/general/24/11/42194232/aragon-tax-return-services-redefines-the-industry-with-transparent-personalized-support"),
  ("Also featured in","Syndicated coverage","USA Today · MSN · Investing.com","")]
 BOOKS=[("Your Past Is a Lesson, Not a Life Sentence","The new book","/manuel-aragon/img/ypl.webp","/your-past-is-a-lesson/","Get the book","live","#0B2350"),
- ("The Tax Perspective","Coming soon","/manuel-aragon/img/ttp.webp","","","soon","#0C3323"),
+ ("The Tax Perspective","Now on Kindle","/manuel-aragon/img/ttp.webp","https://www.amazon.com/dp/B0HVKPRMJW","Buy on Amazon","live","#0C3323"),
  ("Success DNA","International bestseller · Co-author","/manuel-aragon/img/sdna.webp","https://www.amazon.com/dp/163735388X","Buy on Amazon","live","#0D0C0A",1.59),
  ("Top 50 Fearless Leaders, Vol. 5","Stories of Resilience, Strength, Perseverance & Passion","/manuel-aragon/img/t50.webp","https://a.co/d/03hqtISx","Buy on Amazon","live","#0A0A0A",0.978)]
 SHELF=[2,0,1,3]
