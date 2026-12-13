@@ -563,3 +563,24 @@ body[data-community="the-tax-perspective"] .mx-k{color:#8A6E2A}
 .mx-date{justify-items:start}
 @media(min-width:641px){.mx-tgs{flex-wrap:nowrap}}
 @media(max-width:640px){.mx-tgs{width:auto;flex-basis:calc(100% - 51px)}body.mx-on footer{padding-bottom:90px}}
+/* cleaner home */
+.mx-pv{padding:8px 12px;font-size:12.5px;background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--mut)}.mx-pv b{color:var(--ink)}
+.mx-hi h1{font:800 clamp(30px,3.4vw,40px)/1.1 var(--sans);letter-spacing:-.03em;color:var(--acc);margin:4px 0 0}
+.mx-hi p{margin:6px 0 0;font:400 16px var(--sans);color:var(--mut)}
+.mx-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mx-tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:18px;border:0;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);text-align:left;cursor:pointer;min-width:0;transition:box-shadow .15s,transform .15s}
+.mx-tile:hover{box-shadow:inset 0 0 0 1.5px var(--acc),0 10px 24px rgba(11,35,80,.07);transform:translateY(-2px)}
+.mx-ti{width:42px;height:42px;border-radius:12px;background:var(--tint);color:var(--acc);display:grid;place-items:center;margin-bottom:10px}.mx-ti svg{width:21px;height:21px}
+.mx-tile:first-child .mx-ti{background:var(--acc);color:#fff}
+.mx-tile b{font:700 15.5px/1.3 var(--sans);color:var(--ink)}
+.mx-tile small{font:400 13px/1.4 var(--sans);color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mx-wkh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mx-wk2 h3{margin-top:8px}
+.mx-hl .mx-cm,.mx-hl .mx-rf{display:none}
+.mx-hl .mx-post{padding-bottom:6px}
+.mx-au1{font:700 10.5px var(--sans);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:var(--acc2);margin-left:4px}
+body[data-community="the-tax-perspective"] .mx-au1{color:#8A6E2A}
+.mx-c b .mx-au1{margin-left:0}
+@media(max-width:980px){.mx-tiles{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.mx-tile{padding:15px}.mx-ti{width:38px;height:38px;margin-bottom:6px}.mx-hi h1{font-size:30px}}
+body[data-community="your-past-is-a-lesson"] .mx-k,body[data-community="your-past-is-a-lesson"] .mx-au1{color:#A86F06}

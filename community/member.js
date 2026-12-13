@@ -110,7 +110,7 @@ function boot(){
  const hb=document.querySelector('.ch .hb');if(hb)hb.remove();
  const me=document.querySelector('#me');if(me){me.innerHTML=`<button class="mx-meb" id="mxm" aria-label="Your account">${av(S.name||'You','sm',1)}</button>`;me.querySelector('#mxm').onclick=menu}
  const app=document.querySelector('#app');app.className='wrap mx';
- app.innerHTML=`<div class="mx-pv">${ic('spark')}<span><b>Preview.</b> Sample members and posts, saved only in this browser.</span></div>
+ app.innerHTML=`<div class="mx-pv">${ic('spark')}<span><b>Preview</b> · sample data, saved in this browser only</span></div>
  <div class="mx-grid"><aside class="mx-side"><nav class="mx-nav" id="mxnav">${VIEWS.map(([k,t,i])=>`<button data-v="${k}">${ic(i)}<span>${esc(t)}</span></button>`).join('')}</nav>
  <div class="mx-bk"><img src="${slug==='the-tax-perspective'?'/img/ttp.webp':'/img/ypl.webp'}" alt=""><div><b>${esc(C.name)}</b><small>${progress()}% read</small><i><em style="width:${progress()}%"></em></i></div></div></aside>
  <section class="mx-main" id="mxv"></section></div>
@@ -137,10 +137,10 @@ function menu(e){e.stopPropagation();let m=document.querySelector('.mx-menu');if
 const KIND={post:['Post',''],question:['Question','q'],tip:['Tip','tip'],update:['Update','up'],win:['Win','win']};
 function postHTML(p){
  const mine=p.by===S.name&&p.mine,ansd=p.k==='question'&&p.c.some(c=>c.ans);
- const tags=[p.by===M?'<span class="mx-tg au">Author</span>':'',p.pin?`<span class="mx-tg">${ic('pin')}Pinned</span>`:'',p.k!=='post'?`<span class="mx-tg ${KIND[p.k][1]}">${KIND[p.k][0]}</span>`:'',p.k==='question'?(ansd?`<span class="mx-tg ok">${ic('check')}Answered</span>`:'<span class="mx-tg wt">Waiting for Manuel</span>'):''].join('');
- return`<article class="mx-post${p.by===M?' mx-au':''}" data-id="${p.id}"><div class="mx-ph">${av(p.by,'',p.mine)}<div><b>${esc(p.by)}</b><small>${ago(p.at)}</small></div><div class="mx-tgs">${tags}</div></div>
+ const tags=[p.k!=='post'?`<span class="mx-tg ${KIND[p.k][1]}">${KIND[p.k][0]}</span>`:'',p.k==='question'?(ansd?`<span class="mx-tg ok">${ic('check')}Answered</span>`:'<span class="mx-tg wt">Waiting</span>'):''].join('');
+ return`<article class="mx-post${p.by===M?' mx-au':''}" data-id="${p.id}"><div class="mx-ph">${av(p.by,'',p.mine)}<div><b>${esc(p.by)}${p.by===M?' <em class="mx-au1">Author</em>':''}</b><small>${ago(p.at)}${p.pin?' · Pinned':''}</small></div><div class="mx-tgs">${tags}</div></div>
  <p class="mx-pb">${esc(p.b)}</p>
- ${p.c.length?`<div class="mx-cm">${p.c.map(c=>`<div class="mx-c${c.ans?' ans':''}">${av(c.by,'sm',c.mine)}<div><b>${esc(c.by)}${c.ans?' <span class="mx-tg au">Answer</span>':''}<small>${ago(c.at)}</small></b><p>${esc(c.b)}</p></div></div>`).join('')}</div>`:''}
+ ${p.c.length?`<div class="mx-cm">${p.c.map(c=>`<div class="mx-c${c.ans?' ans':''}">${av(c.by,'sm',c.mine)}<div><b>${esc(c.by)}${c.ans?' <em class="mx-au1">Answer</em>':''}<small>${ago(c.at)}</small></b><p>${esc(c.b)}</p></div></div>`).join('')}</div>`:''}
  <div class="mx-pa"><button class="lk${p.liked?' on':''}">${ic('heart')}<span>${p.l+(p.liked?1:0)||''}</span></button><button class="rp">${ic('chat')}<span>Reply</span></button>${mine?'<button class="dl">Delete</button>':''}</div>
  <form class="mx-rf" hidden><input maxlength="1000" placeholder="Write a reply…"><button aria-label="Send">${ic('send')}</button></form></article>`}
 function wire(root,rerender){root.querySelectorAll('.mx-post').forEach(a=>{const p=S.posts.find(x=>x.id==a.dataset.id);
@@ -156,17 +156,16 @@ const sorted=f=>S.posts.filter(f).sort((a,b)=>(b.pin-a.pin)||b.at-a.at);
 
 /* ---------------- views ---------------- */
 function home(el){
- const first=(S.name||'').split(' ')[0],ev=C.events[0],wk=weekIdx(),L=C.learn[wk];
- const latest=sorted(p=>!p.pin).slice(0,3),man=sorted(p=>p.by===M&&!p.pin)[0];
- const done=Object.keys(S.done).length,qs=S.posts.filter(p=>p.mine&&p.k==='question').length;
- el.innerHTML=`<div class="mx-hero"><div><span class="mx-k">${esc(C.name)} community</span><h1>Welcome${first?', '+esc(first):''}.</h1><p>${esc(C.welcome)}</p></div>
- <div class="mx-stats"><div><b>${progress()}%</b><small>Book read</small></div><div><b>${done}/${C.learn.length}</b><small>${esc(C.learnShort)} done</small></div><div><b>${qs}</b><small>Questions asked</small></div></div></div>
- <div class="mx-two"><div class="mx-card mx-wk"><span class="mx-k">${ic('tip')}This week’s ${C.unit}</span><h3>${esc(L[0])}</h3><p>${esc(L[1])}</p><div class="mx-act"><b>Do this:</b> ${esc(L[2])}</div><button class="mx-b2" data-go="learn">See all ${esc(C.learnName.toLowerCase())} ${ic('arrow')}</button></div>
- <div class="mx-card mx-ev"><span class="mx-k">${ic('video')}Next live session</span>${dateBox(ev[2])}<h3>${esc(ev[0])}</h3><p>${esc(ev[1])}</p><button class="mx-b2" data-go="events">${S.rsvp[0]?'You’re going':'Save my seat'} ${ic('arrow')}</button></div></div>
- <div class="mx-card mx-ask"><div>${av(M)}<div><b>Ask Manuel</b><small>He answers readers’ questions every week.</small></div></div><button class="mx-b1" data-go="ask">Ask a question ${ic('arrow')}</button></div>
- ${man?`<h2 class="mx-h2">From Manuel</h2><div class="mx-list" id="hm">${postHTML(man)}</div>`:''}
- <div class="mx-hr"><h2 class="mx-h2">Latest in the community</h2><button class="mx-lnk" data-go="feed">See all ${ic('arrow')}</button></div><div class="mx-list" id="hl">${latest.map(postHTML).join('')}</div>
- <div class="mx-ql"><button data-go="events">${ic('video')}Live sessions</button><button data-go="members">${ic('people')}Members</button></div>`;
+ const first=(S.name||'').split(' ')[0],ev=C.events[0],wk=weekIdx(),T=C.learn[wk],dn=S.done[wk];
+ const latest=sorted(p=>!p.pin).slice(0,3);
+ const d=new Date(NOW+ev[2]*D);const ds=d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+ const tile=(go,i,t,s)=>`<button class="mx-tile" data-go="${go}"><span class="mx-ti">${ic(i)}</span><b>${t}</b><small>${s}</small></button>`;
+ el.innerHTML=`<div class="mx-hi"><h1>Hi${first?', '+esc(first):''}</h1><p>What would you like to do today?</p></div>
+ <div class="mx-tiles">${tile('ask','q','Ask Manuel','Get an answer from the author')}${tile('learn','tip','This week’s '+C.unit,esc(T[0]))}${tile('book','book','Keep reading',progress()+'% of the book read')}${tile('events','video','Live session',ds+' · 6 PM MT')}</div>
+ <div class="mx-card mx-wk2"><div class="mx-wkh"><span class="mx-k">Week ${wk+1} · Chapter ${T[3]}</span>${dn?`<span class="mx-tg ok">${ic('check')}Done</span>`:''}</div><h3>${esc(T[0])}</h3><p>${esc(T[1])}</p><div class="mx-act"><b>Do this:</b> ${esc(T[2])}</div><button class="mx-b${dn?'2':'1'} sm" id="hwd">${dn?ic('check')+'Done':'Mark as done'}</button></div>
+ <div class="mx-hr"><h2 class="mx-h2">Latest in the community</h2><button class="mx-lnk" data-go="feed">See all ${ic('arrow')}</button></div><div class="mx-list mx-hl">${latest.map(postHTML).join('')}</div>
+ <div class="mx-ql"><button data-go="members">${ic('people')}Members</button><button data-go="feed">${ic('feed')}Community</button></div>`;
+ el.querySelector('#hwd').onclick=()=>{if(S.done[wk])delete S.done[wk];else{S.done[wk]=Date.now();toast('Nice work!')}save();go('home',true)};
  el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));wire(el,()=>go('home',true))}
 function weekIdx(){return Math.min(C.learn.length-1,Math.floor((Date.now()-S.joined)/(7*D)))}
 function dateBox(dd){const d=new Date(NOW+dd*D);d.setHours(18,0,0,0);return`<div class="mx-date"><b>${d.toLocaleDateString('en-US',{day:'numeric'})}</b><span>${d.toLocaleDateString('en-US',{month:'short'})}</span><small>${d.toLocaleDateString('en-US',{weekday:'short'})} · 6 PM MT</small></div>`}
