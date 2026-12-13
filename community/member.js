@@ -103,7 +103,7 @@ function seed(email,name){
 window.CMX={active:()=>!!(S&&S.email),enter(email){S=seed(email,'');save();boot()},boot};
 
 /* ---------------- shell ---------------- */
-const VIEWS=[['home','Home','home'],['ask','Ask Manuel','q'],['learn',C.learnName,'tip'],['book','The book','book'],['members','Members','people']];
+const VIEWS=[['ask','Ask Manuel','q'],['learn',C.learnName,'tip'],['book','The book','book'],['members','Members','people']];
 let view='home';
 function boot(){
  if(!S)return;document.body.classList.remove('lp');document.body.classList.add('mx-on');
@@ -113,13 +113,13 @@ function boot(){
  app.innerHTML=` <div class="mx-grid"><aside class="mx-side"><nav class="mx-nav" id="mxnav">${VIEWS.map(([k,t,i])=>`<button data-v="${k}">${ic(i)}<span>${esc(t)}</span></button>`).join('')}</nav>
  <div class="mx-bk"><img src="${slug==='the-tax-perspective'?'/img/ttp.webp':'/img/ypl.webp'}" alt=""><div><b>${esc(C.name)}</b><small>${progress()}% read</small><i><em style="width:${progress()}%"></em></i></div></div><p class="mx-note"><b>Preview</b> · sample data, saved in this browser only</p></aside>
  <section class="mx-main" id="mxv"></section></div>
- <nav class="mx-tab" id="mxtab">${VIEWS.filter(v=>['home','ask','learn','book','members'].includes(v[0])).map(([k,t,i])=>`<button data-v="${k}">${ic(i)}<span>${esc(k==='learn'?C.learnShort:k==='book'?'Book':k==='ask'?'Ask':k==='members'?'Members':t)}</span></button>`).join('')}</nav>`;
+ <nav class="mx-tab" id="mxtab">${VIEWS.filter(v=>['ask','learn','book','members'].includes(v[0])).map(([k,t,i])=>`<button data-v="${k}">${ic(i)}<span>${esc(k==='learn'?C.learnShort:k==='book'?'Book':k==='ask'?'Ask':k==='members'?'Members':t)}</span></button>`).join('')}</nav>`;
  document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
  if(!S.name)askName();
- const h=(location.hash||'').slice(1);go(VIEWS.some(v=>v[0]===h)?h:'home',true);
+ const h=(location.hash||'').slice(1);go(VIEWS.some(v=>v[0]===h)?h:'ask',true);
 }
-function go(v,first){if(v==='feed')v='home';view=v;document.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
- if(!first)history.replaceState(null,'','#'+v);const el=document.querySelector('#mxv');el.innerHTML='';({home,feed,ask,learn,book,events,members})[v](el);
+function go(v,first){if(v==='feed'||v==='home'||!VIEWS.some(x=>x[0]===v))v='ask';view=v;document.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+ if(!first)history.replaceState(null,'','#'+v);const el=document.querySelector('#mxv');el.innerHTML='';({ask,learn,book,members})[v](el);
  if(!first)window.scrollTo({top:0,behavior:'smooth'});side()}
 function side(){const b=document.querySelector('.mx-bk small'),i=document.querySelector('.mx-bk em');if(b){b.textContent=progress()+'% read';i.style.width=progress()+'%'}}
 const progress=()=>Math.round(Object.keys(S.read).length/C.chapters.length*100);
