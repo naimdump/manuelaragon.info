@@ -230,7 +230,7 @@ function drawer(e){e&&e.stopPropagation();const T=slug==='the-tax-perspective';
  el.innerHTML=`<div class="mx-drp" role="dialog" aria-modal="true" aria-label="More"><div class="mx-drh"><b>More</b><button class="mx-x" aria-label="Close">${ic('x')}</button></div>
  <div class="mx-dme">${av(S.name||'You','lg',1)}<div><b>${esc(S.name||'You')}</b><small>${esc(S.email)}</small></div><button class="mx-b2 sm" data-a="name">Edit</button></div>
  <div class="mx-dg">${it('members','people','Members',(C.members.length+2)+' readers')}${T?it('calendar','cal','Tax calendar','Key dates for the year'):it('journalv','pen','My journal','Check Yourself answers')}${it('rules','check','Community rules','')}</div>
- <div class="mx-dg"><a class="mx-di" href="${AMZ}" target="_blank" rel="noopener"><span class="mx-dic">${ic('book')}</span><span><b>Get the book</b><small>On Amazon</small></span></a><a class="mx-di" href="/"><span class="mx-dic">${ic('home')}</span><span><b>Manuel R. Aragon</b><small>Main site</small></span></a></div>
+ <div class="mx-dg"><a class="mx-di" href="${AMZ}" target="_blank" rel="noopener"><span class="mx-dic">${ic('book')}</span><span><b>Get the book</b><small>On Amazon</small></span></a><a class="mx-di" href="https://manuelraragon.com/"><span class="mx-dic">${ic('home')}</span><span><b>Manuel R. Aragon</b><small>Main site</small></span></a></div>
  <div class="mx-dg"><button class="mx-di" data-a="out"><span class="mx-dic">${ic('out')}</span><span><b>Leave</b></span></button></div></div>`;
  document.body.append(el);document.body.style.overflow='hidden';requestAnimationFrame(()=>el.classList.add('on'));
  const close=()=>{el.classList.remove('on');document.body.style.overflow='';setTimeout(()=>el.remove(),250)};
