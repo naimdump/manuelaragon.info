@@ -169,7 +169,7 @@ async function landing(slug){
  <section class="x-fm" id="fm" hidden><h2>From Manuel</h2><div class="list" id="pub"></div></section>`;
  const f=$('#af'),i=$('#aid'),m=$('#am');f.onsubmit=e=>{e.preventDefault();const v=i.value.trim();const ok=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)||/^(\d{3}|D\d{2})-\d{7}-\d{7}$/i.test(v);
   if(!ok){m.className='x-am x-er';m.textContent='Enter the email you bought with, or an order ID like 112-1234567-1234567.';i.focus();return}
-  m.className='x-am x-ok';m.innerHTML='<b>Thanks!</b> Access opens soon. Come back and enter the same order ID or email to get in.'};
+  m.className='x-am x-ok';m.innerHTML='<b>You’re in!</b> Opening the community…';if(window.CMX)setTimeout(()=>{window.scrollTo(0,0);CMX.enter(v)},450)};
  const pub=await DB.publicPosts(slug).catch(()=>[]);if(pub.length){$('#fm').hidden=false;$('#pub').innerHTML=pub.map(p=>`<article class="card post${p.kind==='tip'?' tipc':''}"><div class="hd"><div class="av adm">MA</div><div class="who"><b>${esc(p.name)} <span class="tag au">Author</span></b><small>${ago(p.at)}</small></div></div><p class="bd">${esc(p.body)}</p></article>`).join('')}
 }
 
@@ -249,5 +249,5 @@ async function community(slug){
 }
 
 const slug=document.body.dataset.community;
-if(slug&&BOOKS[slug]){if(SIGNUP)community(slug);else landing(slug)}else hub();
+if(slug&&BOOKS[slug]){if(window.CMX&&CMX.active())CMX.boot();else if(SIGNUP)community(slug);else landing(slug)}else hub();
 })();
