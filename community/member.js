@@ -103,7 +103,7 @@ function seed(email,name){
 window.CMX={active:()=>!!(S&&S.email),enter(email){S=seed(email,'');save();boot()},boot};
 
 /* ---------------- shell ---------------- */
-const VIEWS=[['home','Home','home'],['feed','Community','feed'],['ask','Ask Manuel','q'],['learn',C.learnName,'tip'],['book','The book','book'],['members','Members','people']];
+const VIEWS=[['home','Home','home'],['ask','Ask Manuel','q'],['learn',C.learnName,'tip'],['book','The book','book'],['members','Members','people']];
 let view='home';
 function boot(){
  if(!S)return;document.body.classList.remove('lp');document.body.classList.add('mx-on');
@@ -114,12 +114,12 @@ function boot(){
  <div class="mx-grid"><aside class="mx-side"><nav class="mx-nav" id="mxnav">${VIEWS.map(([k,t,i])=>`<button data-v="${k}">${ic(i)}<span>${esc(t)}</span></button>`).join('')}</nav>
  <div class="mx-bk"><img src="${slug==='the-tax-perspective'?'/img/ttp.webp':'/img/ypl.webp'}" alt=""><div><b>${esc(C.name)}</b><small>${progress()}% read</small><i><em style="width:${progress()}%"></em></i></div></div></aside>
  <section class="mx-main" id="mxv"></section></div>
- <nav class="mx-tab" id="mxtab">${VIEWS.filter(v=>['home','feed','ask','learn','book'].includes(v[0])).map(([k,t,i])=>`<button data-v="${k}">${ic(i)}<span>${esc(k==='learn'?C.learnShort:k==='book'?'Book':k==='ask'?'Ask':t)}</span></button>`).join('')}</nav>`;
+ <nav class="mx-tab" id="mxtab">${VIEWS.filter(v=>['home','ask','learn','book','members'].includes(v[0])).map(([k,t,i])=>`<button data-v="${k}">${ic(i)}<span>${esc(k==='learn'?C.learnShort:k==='book'?'Book':k==='ask'?'Ask':k==='members'?'Members':t)}</span></button>`).join('')}</nav>`;
  document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
  if(!S.name)askName();
  const h=(location.hash||'').slice(1);go(VIEWS.some(v=>v[0]===h)?h:'home',true);
 }
-function go(v,first){view=v;document.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+function go(v,first){if(v==='feed')v='home';view=v;document.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
  if(!first)history.replaceState(null,'','#'+v);const el=document.querySelector('#mxv');el.innerHTML='';({home,feed,ask,learn,book,events,members})[v](el);
  if(!first)window.scrollTo({top:0,behavior:'smooth'});side()}
 function side(){const b=document.querySelector('.mx-bk small'),i=document.querySelector('.mx-bk em');if(b){b.textContent=progress()+'% read';i.style.width=progress()+'%'}}
@@ -155,27 +155,17 @@ function wireComposer(root,after){const f=root.querySelector('.mx-cmp');if(!f)re
 const sorted=f=>S.posts.filter(f).sort((a,b)=>(b.pin-a.pin)||b.at-a.at);
 
 /* ---------------- views ---------------- */
-function home(el){
- const first=(S.name||'').split(' ')[0],wk=weekIdx(),T=C.learn[wk],dn=S.done[wk];
- const latest=sorted(p=>!p.pin).slice(0,3);
- const tile=(go,i,t,s)=>`<button class="mx-tile" data-go="${go}"><span class="mx-ti">${ic(i)}</span><b>${t}</b><small>${s}</small></button>`;
- el.innerHTML=`<div class="mx-hi"><h1>Hi${first?', '+esc(first):''}</h1><p>What would you like to do today?</p></div>
- <div class="mx-tiles">${tile('ask','q','Ask Manuel','Get an answer from the author')}${tile('learn','tip','This week’s '+C.unit,esc(T[0]))}${tile('book','book','Keep reading',progress()+'% of the book read')}</div>
- <div class="mx-card mx-wk2"><div class="mx-wkh"><span class="mx-k">Week ${wk+1} · Chapter ${T[3]}</span>${dn?`<span class="mx-tg ok">${ic('check')}Done</span>`:''}</div><h3>${esc(T[0])}</h3><p>${esc(T[1])}</p><div class="mx-act"><b>Do this:</b> ${esc(T[2])}</div><button class="mx-b${dn?'2':'1'} sm" id="hwd">${dn?ic('check')+'Done':'Mark as done'}</button></div>
- <div class="mx-hr"><h2 class="mx-h2">Latest in the community</h2><button class="mx-lnk" data-go="feed">See all ${ic('arrow')}</button></div><div class="mx-list mx-hl">${latest.map(postHTML).join('')}</div>
- <div class="mx-ql"><button data-go="members">${ic('people')}Members</button><button data-go="feed">${ic('feed')}Community</button></div>`;
- el.querySelector('#hwd').onclick=()=>{if(S.done[wk])delete S.done[wk];else{S.done[wk]=Date.now();toast('Nice work!')}save();go('home',true)};
- el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));wire(el,()=>go('home',true))}
-function weekIdx(){return Math.min(C.learn.length-1,Math.floor((Date.now()-S.joined)/(7*D)))}
-function dateBox(dd){const d=new Date(NOW+dd*D);d.setHours(18,0,0,0);return`<div class="mx-date"><b>${d.toLocaleDateString('en-US',{day:'numeric'})}</b><span>${d.toLocaleDateString('en-US',{month:'short'})}</span><small>${d.toLocaleDateString('en-US',{weekday:'short'})} · 6 PM MT</small></div>`}
 let filt='all';
+function weekIdx(){return Math.min(C.learn.length-1,Math.floor((Date.now()-S.joined)/(7*D)))}
+function home(el){feed(el)}
 function feed(el){
- const F=[['all','All'],['question','Questions'],['tip','Tips'],['win','Wins'],['post','Posts']];
- el.innerHTML=`<div class="mx-vh"><h1>Community</h1><p>Share progress, ask questions and cheer each other on.</p></div>
- ${composer([['post','Share'],['win','Share a win'],['question','Ask Manuel']],'Share something with other readers…')}
+ const first=(S.name||'').split(' ')[0];
+ const F=[['all','All'],['question','Questions'],['win','Wins']];
+ el.innerHTML=`<div class="mx-hi"><h1>Hi${first?', '+esc(first):''}</h1><p>Share progress, ask questions and cheer each other on.</p></div>
+ ${composer([['post','Post'],['win','Win'],['question','Question']],'Share something with other readers…')}
  <div class="mx-chips">${F.map(([k,t])=>`<button class="mx-ch${filt===k?' on':''}" data-f="${k}">${t}</button>`).join('')}</div>
- <div class="mx-list">${sorted(p=>filt==='all'||p.k===filt||(filt==='tip'&&p.k==='update')).map(postHTML).join('')||'<div class="mx-empty">Nothing here yet.</div>'}</div>`;
- el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filt=b.dataset.f;go('feed',true)});wireComposer(el,()=>go('feed',true));wire(el,()=>go('feed',true))}
+ <div class="mx-list">${sorted(p=>filt==='all'||p.k===filt).map(postHTML).join('')||'<div class="mx-empty">Nothing here yet.</div>'}</div>`;
+ el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filt=b.dataset.f;go('home',true)});wireComposer(el,()=>go('home',true));wire(el,()=>go('home',true))}
 function ask(el){
  const qs=sorted(p=>p.k==='question'),mine=qs.filter(p=>p.mine);
  el.innerHTML=`<div class="mx-vh"><h1>Ask Manuel</h1><p>Ask what you’re stuck on. Manuel answers readers’ questions every week, and answers show up for everyone.</p></div>
