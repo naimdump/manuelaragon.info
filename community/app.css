@@ -673,3 +673,20 @@ body[data-community="your-past-is-a-lesson"] .mx-k,body[data-community="your-pas
 @media(max-width:860px){.x-s{grid-template-columns:1fr;gap:28px;min-height:0;padding:24px 0 48px}.x-cv2{order:-1}.x-cv2 img{width:190px}.x-f{flex-direction:column}.x-f .x-b1{width:100%}}
 .x-s .x-cta{margin-top:28px}
 .x-s{min-height:0;padding:56px 0 72px}
+/* centered community hero */
+.x-s{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0;padding:28px 0 64px;position:relative}
+.x-s:before{content:"";position:absolute;left:50%;top:0;width:720px;max-width:100vw;height:520px;transform:translateX(-50%);background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--acc2) 30%,transparent),transparent 62%);pointer-events:none;z-index:-1}
+.x-st2{display:flex;flex-direction:column;align-items:center}
+.x-st2>p{margin-left:auto;margin-right:auto;max-width:560px}
+.x-s .x-cta{justify-content:center}
+.x-3w{position:relative;height:400px;width:100%;display:grid;place-items:center;perspective:1600px}
+.x-3b{position:relative;width:220px;height:330px;transform-style:preserve-3d;animation:x3spin 9s ease-in-out infinite}
+.x-3b>i{position:absolute;display:block;backface-visibility:hidden}
+.x-3b .f{inset:0;background:var(--cv) center/cover;border-radius:2px 6px 6px 2px;transform:translateZ(16px);box-shadow:inset 5px 0 8px rgba(0,0,0,.3)}
+.x-3b .s{width:32px;height:330px;left:-16px;transform:rotateY(-90deg);background:var(--acc)}
+.x-3b .p{width:30px;height:320px;top:5px;right:-15px;transform:rotateY(90deg);background:repeating-linear-gradient(90deg,#f3efe6 0 2px,#d9d3c6 2px 3px)}
+.x-3b .k{inset:0;transform:rotateY(180deg) translateZ(16px);background:var(--acc);border-radius:6px 2px 2px 6px}
+.x-3sh{position:absolute;bottom:22px;left:50%;width:240px;height:30px;margin-left:-120px;border-radius:50%;background:radial-gradient(rgba(10,25,40,.3),transparent 70%)}
+@keyframes x3spin{0%{transform:rotateY(-32deg) rotateX(4deg)}50%{transform:rotateY(24deg) rotateX(-2deg) translateY(-8px)}100%{transform:rotateY(-32deg) rotateX(4deg)}}
+@media(prefers-reduced-motion:reduce){.x-3b{animation:none;transform:rotateY(-22deg)}}
+@media(max-width:860px){.x-3w{height:320px}.x-3b{width:180px;height:270px}.x-3b .s{height:270px}.x-3b .p{height:260px}.x-s .x-cta{flex-direction:column;width:100%;max-width:340px}.x-s .x-cta a{justify-content:center}}
