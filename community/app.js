@@ -142,7 +142,7 @@ async function hub(){
  root.innerHTML=`${DB.demo?'<div class="pv">Preview with sample posts. Sign-in goes live once the database is connected.</div>':''}
  <section class="hh"><div class="k">Reader communities</div><h1>Join the reader communities</h1><p>Manuel’s books each have their own space to ask questions, get weekly lessons and grow with other readers.</p>
  <div class="host"><img src="/your-past-is-a-lesson/manuel.jpg" alt=""><div><b>Hosted by Manuel R. Aragon</b><small>${SIGNUP?'Free to join · Sign in with your email':'Free for readers · Access with your purchase ID or email'}</small></div></div></section>
- <div class="cml">${ORD.map(s=>{const b=BOOKS[s];return`<a class="cmr" href="/community/${s}/"><span class="cv"><img src="${b.cover}" alt=""></span><span class="tx"><small>Community for this book</small><b>${esc(b.name)}</b><em>${esc(b.about)}</em><span class="ct2" data-c="${s}"></span></span><span class="ar">${ic('arrow')}</span></a>`}).join('')}</div>`;
+ <div class="cml">${ORD.map(s=>{const b=BOOKS[s];return`<a class="cmr" href="${({'the-tax-perspective':'https://thetaxperspective.com/community','your-past-is-a-lesson':'https://yourpastisalesson.com/community'})[s]}"><span class="cv"><img src="${b.cover}" alt=""></span><span class="tx"><small>Community for this book</small><b>${esc(b.name)}</b><em>${esc(b.about)}</em><span class="ct2" data-c="${s}"></span></span><span class="ar">${ic('arrow')}</span></a>`}).join('')}</div>`;
  const c=await DB.counts().catch(()=>({}));document.querySelectorAll('[data-c]').forEach(e=>{const n=c[e.dataset.c]||0;e.textContent=n?plural(n,'member'):(SIGNUP?'Be one of the first members':'Access opens soon')});
  headerMe();
 }

@@ -34,6 +34,14 @@ export async function onRequest({ request, next, env }) {
     return Response.redirect(u.toString(), 301);
   }
 
+  // On the main site, a book's community and landing page now live on the book's own domain
+  if (host === MAIN) {
+    for (const [dom, sl] of Object.entries(COMMUNITY)) {
+      if (u.pathname.startsWith('/community/' + sl)) return Response.redirect('https://' + dom + '/community', 301);
+      if (u.pathname.startsWith('/site/' + sl)) return Response.redirect('https://' + dom + '/', 301);
+    }
+  }
+
   if (host !== MAIN && !host.endsWith('.pages.dev') && host !== 'localhost') {
     u.protocol = 'https:'; u.hostname = MAIN; u.port = '';
     return Response.redirect(u.toString(), 301);
