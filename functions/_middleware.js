@@ -17,16 +17,16 @@ export async function onRequest({ request, next, env }) {
   const slug = COMMUNITY[host];
   if (slug) {
     const p = u.pathname;
-    const home = '/community/' + slug + '/';
-    // Home of the community domain shows the community page
-    if (p === '/' || p === '/index.html') {
-      return env.ASSETS.fetch(new Request(new URL(home, u), request));
-    }
-    // Old long address on this domain -> clean home
-    if (p === home || p === home + 'index.html' || p === '/community/' + slug) {
-      return Response.redirect('https://' + host + '/', 301);
-    }
-    // Files the page needs (scripts, styles, images, fonts) load normally
+    const cm = '/community/' + slug + '/';
+    const serve = path => env.ASSETS.fetch(new Request(new URL(path, u), request));
+    // Book landing page at the root of the book's own domain
+    if (p === '/' || p === '/index.html') return serve('/site/' + slug + '/');
+    // The book's reader community at /community
+    if (p === '/community' || p === '/community/') return serve(cm);
+    // Long addresses -> clean ones
+    if (p === cm || p === cm + 'index.html' || p === '/community/' + slug) return Response.redirect('https://' + host + '/community', 301);
+    if (p.startsWith('/site/' + slug)) return Response.redirect('https://' + host + '/', 301);
+    // Files the pages need (scripts, styles, images, fonts) load normally
     const last = p.split('/').pop();
     if (last.includes('.') || p.startsWith('/api/')) return next();
     // Any other page belongs to the main site
