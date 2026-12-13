@@ -103,23 +103,27 @@ function seed(email,name){
 window.CMX={active:()=>!!(S&&S.email),enter(email){S=seed(email,'');save();boot()},boot};
 
 /* ---------------- shell ---------------- */
-const VIEWS=[['ask','Ask Manuel','q'],['learn',C.learnName,'tip'],['book','The book','book'],['members','Members','people']];
+const VIEWS=[['ask','Ask Manuel','q'],['learn',C.learnName,'tip'],['book','Quiz','trophy']];
+const EXTRA=['members','calendar','journalv','rules'];
+const AMZ=slug==='the-tax-perspective'?'https://www.amazon.com/dp/B0HVKPRMJW':'https://www.amazon.com/dp/B0HTQSGSSM';
+const RULES=slug==='the-tax-perspective'?['Be kind and respectful','No personal tax IDs or account numbers','General guidance, not personal tax advice']:['Be kind. Everyone here is building.','No judging anyone\u2019s past','Keep private details private'];
 let view='home';
 function boot(){
  if(!S)return;document.body.classList.remove('lp');document.body.classList.add('mx-on');
  const hb=document.querySelector('.ch .hb');if(hb)hb.remove();
- const me=document.querySelector('#me');if(me){me.innerHTML=`<button class="mx-meb" id="mxm" aria-label="Your account">${av(S.name||'You','sm',1)}</button>`;me.querySelector('#mxm').onclick=menu}
+ const me=document.querySelector('#me');if(me){me.innerHTML=`<button class="mx-meb" id="mxm" aria-label="Your account">${av(S.name||'You','sm',1)}</button>`;me.querySelector('#mxm').onclick=drawer}
  const app=document.querySelector('#app');app.className='wrap mx';
- app.innerHTML=` <div class="mx-grid"><aside class="mx-side"><nav class="mx-nav" id="mxnav">${VIEWS.map(([k,t,i])=>`<button data-v="${k}">${ic(i)}<span>${esc(t)}</span></button>`).join('')}</nav>
+ app.innerHTML=` <div class="mx-grid"><aside class="mx-side"><nav class="mx-nav" id="mxnav">${VIEWS.map(([k,t,i])=>`<button data-v="${k}">${ic(i)}<span>${esc(t)}</span></button>`).join('')}<button class="mx-more">${ic('more')}<span>More</span></button></nav>
  <div class="mx-bk"><img src="${slug==='the-tax-perspective'?'/img/ttp.webp':'/img/ypl.webp'}" alt=""><div><b>${esc(C.name)}</b><small>${progress()}% read</small><i><em style="width:${progress()}%"></em></i></div></div><p class="mx-note"><b>Preview</b> · sample data, saved in this browser only</p></aside>
  <section class="mx-main" id="mxv"></section></div>
- <nav class="mx-tab" id="mxtab">${VIEWS.filter(v=>['ask','learn','book','members'].includes(v[0])).map(([k,t,i])=>`<button data-v="${k}">${ic(i)}<span>${esc(k==='learn'?C.learnShort:k==='book'?'Book':k==='ask'?'Ask':k==='members'?'Members':t)}</span></button>`).join('')}</nav>`;
+ <nav class="mx-tab" id="mxtab">${VIEWS.map(([k,t,i])=>`<button data-v="${k}">${ic(i)}<span>${esc(k==='learn'?C.learnShort:k==='ask'?'Ask':t)}</span></button>`).join('')}<button class="mx-more">${ic('more')}<span>More</span></button></nav>`;
+ document.querySelectorAll('.mx-more').forEach(b=>b.onclick=drawer);
  document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
  if(!S.name)askName();
- const h=(location.hash||'').slice(1);go(VIEWS.some(v=>v[0]===h)?h:'ask',true);
+ const h=(location.hash||'').slice(1);go(h||'ask',true);
 }
-function go(v,first){if(v==='feed'||v==='home'||!VIEWS.some(x=>x[0]===v))v='ask';view=v;document.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
- if(!first)history.replaceState(null,'','#'+v);const el=document.querySelector('#mxv');el.innerHTML='';({ask,learn,book,members})[v](el);
+function go(v,first){if(!VIEWS.some(x=>x[0]===v)&&!EXTRA.includes(v))v='ask';view=v;document.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+ if(!first)history.replaceState(null,'','#'+v);const el=document.querySelector('#mxv');el.innerHTML='';({ask,learn,book,members,calendar,journalv,rules})[v](el);document.querySelectorAll('.mx-more').forEach(b=>b.classList.toggle('on',EXTRA.includes(v)));
  if(!first)window.scrollTo({top:0,behavior:'smooth'});side()}
 function side(){const b=document.querySelector('.mx-bk small'),i=document.querySelector('.mx-bk em');if(b){b.textContent=progress()+'% read';i.style.width=progress()+'%'}}
 const progress=()=>Math.round(Object.keys(S.read).length/C.chapters.length*100);
@@ -185,10 +189,10 @@ function book(el){
  el.innerHTML=`<div class="mx-card mx-qz"><div class="mx-qzt"><span class="mx-ti">${ic('trophy')}</span><div><b>Quiz yourself</b><small>Pick how far you’ve read. The quiz only covers those chapters.</small></div></div>
  <div class="mx-qzr"><label class="mx-sel"><span>I’ve read up to</span><select id="upto"><option value="0"${upto?'':' selected'}>Choose a chapter</option>${opts}</select></label><button class="mx-b1" id="qgo"${upto?'':' disabled'}>Start quiz ${ic('arrow')}</button></div>
  ${S.quiz.all?`<small class="mx-mut">Last score: ${S.quiz.all}</small>`:''}</div>
- <h2 class="mx-h2">Chapter by chapter</h2>
+ <h2 class="mx-h2">Quiz by chapter</h2>
  <div class="mx-chs">${C.chapters.map(ch=>{const n=ch[0],r=n<=upto,sc=S.quiz['c'+n];return`<div class="mx-chp${r?' rd':''}"><div class="mx-chn">${r?ic('check'):n}</div><div class="mx-chb"><span class="mx-k">Chapter ${n}</span><b>${esc(ch[1])}</b>${T?`<small>${esc(ch[2])}</small>`:''}
- <div class="mx-cha">${qn(n)?`<button class="mx-qb${sc?' ok':''}" data-q="${n}">${ic(sc?'check':'trophy')}${sc?'Quiz '+sc+' · Retake':'Take quiz'}</button>`:''}${T?'':`<button class="mx-jr" data-j="${n}">${ic('pen')}Check Yourself</button>`}</div></div></div>`}).join('')}</div>
- ${T?`<h2 class="mx-h2">${ic('cal')}${esc(C.extra.title)}</h2><div class="mx-card mx-cal">${C.extra.rows.map(([d,t])=>`<div><b>${d}</b><span>${esc(t)}</span></div>`).join('')}<small class="mx-mut">${esc(C.extra.note)}</small></div>`:''}`;
+ <div class="mx-cha">${qn(n)?`<button class="mx-qb${sc?' ok':''}" data-q="${n}">${ic(sc?'check':'trophy')}${sc?'Quiz '+sc+' · Retake':'Take quiz'}</button>`:''}</div></div></div>`}).join('')}</div>
+ `;
  const sel=el.querySelector('#upto');sel.onchange=()=>{const v=+sel.value;S.upto=v;S.read={};for(let i=1;i<=v;i++)S.read[i]=Date.now();save();go('book',true)};
  el.querySelector('#qgo').onclick=()=>{const pool=shuffle(Q.filter(q=>q[0]<=S.upto)).slice(0,10);quiz(pool,`Chapters 1–${S.upto}`,'all')};
  el.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const n=+b.dataset.q;quiz(Q.filter(q=>q[0]===n),`Chapter ${n}`,'c'+n)});
@@ -209,7 +213,7 @@ function quiz(qs,label,key){if(!qs.length)return;let i=0,score=0;
   show()})}
 function journal(n){const ch=C.chapters.find(c=>c[0]===n);
  modal(`<span class="mx-k">Chapter ${n} · Check Yourself</span><h2>${esc(ch[1])}</h2><p class="mx-mut">${ic('lock')} Private. Only you can see your answers.</p><form class="mx-jf">${ch[2].map((q,i)=>`<label>${esc(q)}</label><textarea rows="3" data-k="${n}-${i}">${esc(S.notes[n+'-'+i]||'')}</textarea>`).join('')}<button class="mx-b1" type="submit">Save answers</button></form>`,(el,close)=>{
-  el.querySelector('.mx-mc').classList.add('wide');el.querySelector('form').onsubmit=e=>{e.preventDefault();el.querySelectorAll('textarea').forEach(t=>S.notes[t.dataset.k]=t.value.trim());save();close();toast('Saved to your journal');go('book',true)}})}
+  el.querySelector('.mx-mc').classList.add('wide');el.querySelector('form').onsubmit=e=>{e.preventDefault();el.querySelectorAll('textarea').forEach(t=>S.notes[t.dataset.k]=t.value.trim());save();close();toast('Saved to your journal');go(view,true)}})}
 function events(el){
  el.innerHTML=`<div class="mx-vh"><h1>Live sessions</h1></div>
  <div class="mx-list">${C.events.map((e,i)=>`<div class="mx-card mx-evr">${dateBox(e[2])}<div class="mx-evb"><h3>${esc(e[0])}</h3><p>${esc(e[1])}</p><small class="mx-mut">${ic('video')}Online · about 45 minutes · hosted by Manuel R. Aragon</small></div><button class="mx-b${S.rsvp[i]?'2':'1'} sm" data-r="${i}">${S.rsvp[i]?ic('check')+'Going':'Save my seat'}</button></div>`).join('')}</div>
@@ -219,6 +223,25 @@ function members(el){
  const all=[[M,'Author','Host of this community'],[S.name+' (you)','',S.email.includes('@')?'Member':'Member'],...C.members];
  el.innerHTML=`<div class="mx-vh"><h1>Members</h1></div>
  <div class="mx-mem">${all.map(([n,a,b],i)=>`<div class="mx-card mx-mb">${av(n.replace(' (you)',''),'lg',i===1)}<b>${esc(n)}</b><small>${esc(a||'')}</small><span>${esc(b)}</span>${i===0?'<em class="mx-tg au">Author</em>':''}</div>`).join('')}</div>`}
+
+function drawer(e){e&&e.stopPropagation();const T=slug==='the-tax-perspective';
+ const it=(v,i,t,s)=>`<button class="mx-di" data-dv="${v}"><span class="mx-dic">${ic(i)}</span><span><b>${t}</b>${s?`<small>${s}</small>`:''}</span></button>`;
+ const el=document.createElement('div');el.className='mx-dr';
+ el.innerHTML=`<div class="mx-drp" role="dialog" aria-modal="true" aria-label="More"><div class="mx-drh"><b>More</b><button class="mx-x" aria-label="Close">${ic('x')}</button></div>
+ <div class="mx-dme">${av(S.name||'You','lg',1)}<div><b>${esc(S.name||'You')}</b><small>${esc(S.email)}</small></div><button class="mx-b2 sm" data-a="name">Edit</button></div>
+ <div class="mx-dg">${it('members','people','Members',(C.members.length+2)+' readers')}${T?it('calendar','cal','Tax calendar','Key dates for the year'):it('journalv','pen','My journal','Check Yourself answers')}${it('rules','check','Community rules','')}</div>
+ <div class="mx-dg"><a class="mx-di" href="${AMZ}" target="_blank" rel="noopener"><span class="mx-dic">${ic('book')}</span><span><b>Get the book</b><small>On Amazon</small></span></a><a class="mx-di" href="/"><span class="mx-dic">${ic('home')}</span><span><b>Manuel R. Aragon</b><small>Main site</small></span></a></div>
+ <div class="mx-dg"><button class="mx-di" data-a="out"><span class="mx-dic">${ic('out')}</span><span><b>Leave</b></span></button></div></div>`;
+ document.body.append(el);document.body.style.overflow='hidden';requestAnimationFrame(()=>el.classList.add('on'));
+ const close=()=>{el.classList.remove('on');document.body.style.overflow='';setTimeout(()=>el.remove(),250)};
+ el.onclick=ev=>{if(ev.target===el)return close();const x=ev.target.closest('.mx-x');if(x)return close();const d=ev.target.closest('[data-dv]');if(d){close();go(d.dataset.dv)}
+  const a=ev.target.closest('[data-a]')?.dataset.a;if(a==='name'){close();askName()}if(a==='out'&&confirm('Leave the community? Your notes and progress in this browser will be cleared.')){localStorage.removeItem(KEY);location.hash='';location.reload()}};
+ document.addEventListener('keydown',function k(ev){if(ev.key==='Escape'){close();document.removeEventListener('keydown',k)}})}
+function calendar(el){el.innerHTML=`<div class="mx-vh"><h1>${esc(C.extra.title)}</h1></div><div class="mx-card mx-cal">${C.extra.rows.map(([d,t])=>`<div><b>${d}</b><span>${esc(t)}</span></div>`).join('')}<small class="mx-mut">${esc(C.extra.note)}</small></div>`}
+function journalv(el){el.innerHTML=`<div class="mx-vh"><h1>My journal</h1></div><p class="mx-mut mx-jn">${ic('lock')}Private. Only you can see your answers.</p>
+ <div class="mx-chs">${C.chapters.map(ch=>{const n=ch[0],st=ch[2].filter((q,i)=>S.notes[n+'-'+i]).length;return`<button class="mx-chp mx-jc" data-j="${n}"><div class="mx-chn">${st===ch[2].length?ic('check'):n}</div><div class="mx-chb"><span class="mx-k">Chapter ${n}</span><b>${esc(ch[1])}</b><small>${st} of ${ch[2].length} answered</small></div></button>`}).join('')}</div>`;
+ el.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>journal(+b.dataset.j))}
+function rules(el){el.innerHTML=`<div class="mx-vh"><h1>Community rules</h1></div><div class="mx-card mx-rl">${RULES.map((r,i)=>`<div><span>${i+1}</span><b>${esc(r)}</b></div>`).join('')}</div>`}
 
 /* ---------------- start ---------------- */
 if(S&&S.email)document.addEventListener('DOMContentLoaded',()=>{},{once:true});
