@@ -649,3 +649,11 @@ body[data-community="your-past-is-a-lesson"] .mx-k,body[data-community="your-pas
 .mx-rl{padding:8px 22px}.mx-rl div{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}.mx-rl div:last-child{border:0}
 .mx-rl span{flex:none;width:30px;height:30px;border-radius:9px;background:var(--tint);color:var(--acc);display:grid;place-items:center;font:700 13px var(--sans)}.mx-rl b{font:600 15px/1.45 var(--sans);color:var(--ink)}
 @media(max-width:980px){.mx-tab .mx-more{flex:1;flex-direction:column;justify-content:center;gap:3px;height:52px;border-radius:12px;font:600 11px var(--sans);color:var(--mut)}.mx-tab .mx-more svg{width:21px;height:21px}.mx-tab .mx-more.on{color:var(--acc);background:var(--tint)}}
+/* polish */
+.mx-mb .mx-av{color:#fff;font:700 19px var(--sans)}
+.mx-mb .mx-av.mx-man{box-shadow:0 0 0 2.5px #fff,0 0 0 4.5px var(--acc2)}
+.mx-chs{align-items:stretch}
+.mx-chp .mx-chb{display:flex;flex-direction:column;align-self:stretch;flex:1}
+.mx-chp .mx-cha{margin-top:auto;padding-top:10px}
+.mx-qzr .mx-b1:disabled{background:var(--acc)}
+.mx-tile,.mx-qb,.mx-op,.mx-di{-webkit-tap-highlight-color:transparent}

@@ -170,7 +170,7 @@ function feed(el){
  el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filt=b.dataset.f;go('home',true)});wireComposer(el,()=>go('home',true));wire(el,()=>go('home',true))}
 function ask(el){
  const qs=sorted(p=>p.k==='question'),mine=qs.filter(p=>p.mine);
- el.innerHTML=` <form class="mx-card mx-af"><div class="mx-afh">${av(M)}<div><b>Your question for Manuel</b><small>${slug==='the-tax-perspective'?'General guidance only. Never share your SSN or account numbers.':'Keep private details private.'}</small></div></div><textarea rows="3" maxlength="1500" placeholder="Type your question…" required></textarea><div class="mx-cb"><small class="mx-mut">Visible to members of this community</small><button class="mx-b1 sm" type="submit">Send question</button></div></form>
+ el.innerHTML=` <form class="mx-card mx-af"><div class="mx-afh">${av(M)}<div><b>Your question for Manuel</b><small>${slug==='the-tax-perspective'?'General guidance only. Never share your SSN or account numbers.':'Keep private details private.'}</small></div></div><textarea rows="3" maxlength="1500" placeholder="Type your question…" required></textarea><div class="mx-cb"><small class="mx-mut">Visible to members</small><button class="mx-b1 sm" type="submit">Send question</button></div></form>
  ${mine.length?`<h2 class="mx-h2">Your questions</h2><div class="mx-list">${mine.map(postHTML).join('')}</div>`:''}
  <h2 class="mx-h2">Answered questions</h2><div class="mx-list">${qs.filter(p=>!p.mine&&p.c.some(c=>c.ans)).map(postHTML).join('')}</div>
  <h2 class="mx-h2">Waiting for an answer</h2><div class="mx-list">${qs.filter(p=>!p.mine&&!p.c.some(c=>c.ans)).map(postHTML).join('')||'<div class="mx-empty">All caught up.</div>'}</div>`;
@@ -222,7 +222,7 @@ function events(el){
 function members(el){
  const all=[[M,'Author','Host of this community'],[S.name+' (you)','',S.email.includes('@')?'Member':'Member'],...C.members];
  el.innerHTML=`<div class="mx-vh"><h1>Members</h1></div>
- <div class="mx-mem">${all.map(([n,a,b],i)=>`<div class="mx-card mx-mb">${av(n.replace(' (you)',''),'lg',i===1)}<b>${esc(n)}</b><small>${esc(a||'')}</small><span>${esc(b)}</span>${i===0?'<em class="mx-tg au">Author</em>':''}</div>`).join('')}</div>`}
+ <div class="mx-mem">${all.map(([n,a,b],i)=>`<div class="mx-card mx-mb">${av(n.replace(' (you)',''),'lg',i===1)}<b>${esc(n)}</b><small>${esc(a||'')}</small><span>${esc(b)}</span></div>`).join('')}</div>`}
 
 function drawer(e){e&&e.stopPropagation();const T=slug==='the-tax-perspective';
  const it=(v,i,t,s)=>`<button class="mx-di" data-dv="${v}"><span class="mx-dic">${ic(i)}</span><span><b>${t}</b>${s?`<small>${s}</small>`:''}</span></button>`;
