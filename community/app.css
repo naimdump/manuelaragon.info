@@ -588,3 +588,7 @@ body[data-community="your-past-is-a-lesson"] .mx-k,body[data-community="your-pas
 .mx-tiles{grid-template-columns:repeat(3,1fr)}
 @media(max-width:980px){.mx-tiles{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:640px){.mx-tiles{gap:8px}.mx-tile{align-items:center;text-align:center;padding:14px 8px}.mx-tile small{display:none}.mx-tile b{font-size:13.5px}.mx-ti{margin-bottom:4px}}
+/* calm page titles */
+.mx-vh h1{font:700 20px/1.3 var(--sans);letter-spacing:-.01em;color:var(--ink)}
+.mx-note{margin:0;padding:0 6px;font:400 12px/1.5 var(--sans);color:var(--mut)}.mx-note b{color:var(--ink);font-weight:600}
+.mx{padding-top:24px}

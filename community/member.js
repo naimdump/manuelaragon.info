@@ -110,9 +110,8 @@ function boot(){
  const hb=document.querySelector('.ch .hb');if(hb)hb.remove();
  const me=document.querySelector('#me');if(me){me.innerHTML=`<button class="mx-meb" id="mxm" aria-label="Your account">${av(S.name||'You','sm',1)}</button>`;me.querySelector('#mxm').onclick=menu}
  const app=document.querySelector('#app');app.className='wrap mx';
- app.innerHTML=`<div class="mx-pv">${ic('spark')}<span><b>Preview</b> · sample data, saved in this browser only</span></div>
- <div class="mx-grid"><aside class="mx-side"><nav class="mx-nav" id="mxnav">${VIEWS.map(([k,t,i])=>`<button data-v="${k}">${ic(i)}<span>${esc(t)}</span></button>`).join('')}</nav>
- <div class="mx-bk"><img src="${slug==='the-tax-perspective'?'/img/ttp.webp':'/img/ypl.webp'}" alt=""><div><b>${esc(C.name)}</b><small>${progress()}% read</small><i><em style="width:${progress()}%"></em></i></div></div></aside>
+ app.innerHTML=` <div class="mx-grid"><aside class="mx-side"><nav class="mx-nav" id="mxnav">${VIEWS.map(([k,t,i])=>`<button data-v="${k}">${ic(i)}<span>${esc(t)}</span></button>`).join('')}</nav>
+ <div class="mx-bk"><img src="${slug==='the-tax-perspective'?'/img/ttp.webp':'/img/ypl.webp'}" alt=""><div><b>${esc(C.name)}</b><small>${progress()}% read</small><i><em style="width:${progress()}%"></em></i></div></div><p class="mx-note"><b>Preview</b> · sample data, saved in this browser only</p></aside>
  <section class="mx-main" id="mxv"></section></div>
  <nav class="mx-tab" id="mxtab">${VIEWS.filter(v=>['home','ask','learn','book','members'].includes(v[0])).map(([k,t,i])=>`<button data-v="${k}">${ic(i)}<span>${esc(k==='learn'?C.learnShort:k==='book'?'Book':k==='ask'?'Ask':k==='members'?'Members':t)}</span></button>`).join('')}</nav>`;
  document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
@@ -161,15 +160,13 @@ function home(el){feed(el)}
 function feed(el){
  const first=(S.name||'').split(' ')[0];
  const F=[['all','All'],['question','Questions'],['win','Wins']];
- el.innerHTML=`<div class="mx-hi"><h1>Hi${first?', '+esc(first):''}</h1><p>Share progress, ask questions and cheer each other on.</p></div>
- ${composer([['post','Post'],['win','Win'],['question','Question']],'Share something with other readers…')}
+ el.innerHTML=` ${composer([['post','Post'],['win','Win'],['question','Question']],'Share something with other readers…')}
  <div class="mx-chips">${F.map(([k,t])=>`<button class="mx-ch${filt===k?' on':''}" data-f="${k}">${t}</button>`).join('')}</div>
  <div class="mx-list">${sorted(p=>filt==='all'||p.k===filt).map(postHTML).join('')||'<div class="mx-empty">Nothing here yet.</div>'}</div>`;
  el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filt=b.dataset.f;go('home',true)});wireComposer(el,()=>go('home',true));wire(el,()=>go('home',true))}
 function ask(el){
  const qs=sorted(p=>p.k==='question'),mine=qs.filter(p=>p.mine);
- el.innerHTML=`<div class="mx-vh"><h1>Ask Manuel</h1><p>Ask what you’re stuck on. Manuel answers readers’ questions every week, and answers show up for everyone.</p></div>
- <form class="mx-card mx-af"><div class="mx-afh">${av(M)}<div><b>Your question for Manuel</b><small>${slug==='the-tax-perspective'?'General guidance only. Never share your SSN or account numbers.':'Keep private details private.'}</small></div></div><textarea rows="3" maxlength="1500" placeholder="Type your question…" required></textarea><div class="mx-cb"><small class="mx-mut">Visible to members of this community</small><button class="mx-b1 sm" type="submit">Send question</button></div></form>
+ el.innerHTML=` <form class="mx-card mx-af"><div class="mx-afh">${av(M)}<div><b>Your question for Manuel</b><small>${slug==='the-tax-perspective'?'General guidance only. Never share your SSN or account numbers.':'Keep private details private.'}</small></div></div><textarea rows="3" maxlength="1500" placeholder="Type your question…" required></textarea><div class="mx-cb"><small class="mx-mut">Visible to members of this community</small><button class="mx-b1 sm" type="submit">Send question</button></div></form>
  ${mine.length?`<h2 class="mx-h2">Your questions</h2><div class="mx-list">${mine.map(postHTML).join('')}</div>`:''}
  <h2 class="mx-h2">Answered questions</h2><div class="mx-list">${qs.filter(p=>!p.mine&&p.c.some(c=>c.ans)).map(postHTML).join('')}</div>
  <h2 class="mx-h2">Waiting for an answer</h2><div class="mx-list">${qs.filter(p=>!p.mine&&!p.c.some(c=>c.ans)).map(postHTML).join('')||'<div class="mx-empty">All caught up.</div>'}</div>`;
@@ -177,13 +174,13 @@ function ask(el){
  wire(el,()=>go('ask',true))}
 function learn(el){
  const wk=weekIdx();
- el.innerHTML=`<div class="mx-vh"><h1>${esc(C.learnName)}</h1><p>${slug==='the-tax-perspective'?'One short tip from the book each week, with one thing to do.':'One lesson from the book each week, with one action step.'}</p></div>
+ el.innerHTML=`<div class="mx-vh"><h1>${esc(C.learnName)}</h1></div>
  <div class="mx-prog"><b>${Object.keys(S.done).length} of ${C.learn.length} done</b><i><em style="width:${Object.keys(S.done).length/C.learn.length*100}%"></em></i></div>
  <div class="mx-lessons">${C.learn.map((L,i)=>{const lock=i>wk+1,dn=S.done[i];return`<div class="mx-ls${dn?' dn':''}${lock?' lk':''}${i===wk?' now':''}"><div class="mx-lsn">${dn?ic('check'):lock?ic('lock'):i+1}</div><div class="mx-lsb"><span class="mx-k">Week ${i+1}${i===wk?' · This week':''} · Chapter ${L[3]}</span><h3>${esc(L[0])}</h3>${lock?`<p class="mx-mut">Opens in week ${i+1}.</p>`:`<p>${esc(L[1])}</p><div class="mx-act"><b>Do this:</b> ${esc(L[2])}</div><button class="mx-b2 sm" data-d="${i}">${dn?ic('check')+'Done':'Mark as done'}</button>`}</div></div>`}).join('')}</div>`;
  el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const i=b.dataset.d;if(S.done[i])delete S.done[i];else{S.done[i]=Date.now();toast('Nice work!')}save();go('learn',true)})}
 function book(el){
  const T=slug==='the-tax-perspective';
- el.innerHTML=`<div class="mx-vh"><h1>The book</h1><p>${T?'Track your reading, and keep the tax calendar handy.':'Track your reading, and answer the Check Yourself questions in your private journal.'}</p></div>
+ el.innerHTML=`<div class="mx-vh"><h1>The book</h1></div>
  <div class="mx-prog"><b>${Object.keys(S.read).length} of ${C.chapters.length} chapters read</b><i><em style="width:${progress()}%"></em></i></div>
  <div class="mx-chs">${C.chapters.map(ch=>{const n=ch[0],r=S.read[n];return`<div class="mx-chp${r?' rd':''}" data-n="${n}"><button class="mx-chk" aria-label="Mark chapter ${n} as read">${r?ic('check'):''}</button><div class="mx-chb"><span class="mx-k">Chapter ${n}</span><b>${esc(ch[1])}</b>${T?`<small>${esc(ch[2])}</small>`:`<button class="mx-jr">${ic('pen')}Check Yourself${Object.keys(S.notes).some(k=>k.startsWith(n+'-')&&S.notes[k])?' · <em>started</em>':''}</button>`}</div></div>`}).join('')}</div>
  ${T?`<h2 class="mx-h2">${ic('cal')}${esc(C.extra.title)}</h2><div class="mx-card mx-cal">${C.extra.rows.map(([d,t])=>`<div><b>${d}</b><span>${esc(t)}</span></div>`).join('')}<small class="mx-mut">${esc(C.extra.note)}</small></div>`:''}`;
@@ -193,13 +190,13 @@ function journal(n){const ch=C.chapters.find(c=>c[0]===n);
  modal(`<span class="mx-k">Chapter ${n} · Check Yourself</span><h2>${esc(ch[1])}</h2><p class="mx-mut">${ic('lock')} Private. Only you can see your answers.</p><form class="mx-jf">${ch[2].map((q,i)=>`<label>${esc(q)}</label><textarea rows="3" data-k="${n}-${i}">${esc(S.notes[n+'-'+i]||'')}</textarea>`).join('')}<button class="mx-b1" type="submit">Save answers</button></form>`,(el,close)=>{
   el.querySelector('.mx-mc').classList.add('wide');el.querySelector('form').onsubmit=e=>{e.preventDefault();el.querySelectorAll('textarea').forEach(t=>S.notes[t.dataset.k]=t.value.trim());save();close();toast('Saved to your journal');go('book',true)}})}
 function events(el){
- el.innerHTML=`<div class="mx-vh"><h1>Live sessions</h1><p>Live video sessions with Manuel and other readers. Sample schedule for the preview.</p></div>
+ el.innerHTML=`<div class="mx-vh"><h1>Live sessions</h1></div>
  <div class="mx-list">${C.events.map((e,i)=>`<div class="mx-card mx-evr">${dateBox(e[2])}<div class="mx-evb"><h3>${esc(e[0])}</h3><p>${esc(e[1])}</p><small class="mx-mut">${ic('video')}Online · about 45 minutes · hosted by Manuel R. Aragon</small></div><button class="mx-b${S.rsvp[i]?'2':'1'} sm" data-r="${i}">${S.rsvp[i]?ic('check')+'Going':'Save my seat'}</button></div>`).join('')}</div>
  <div class="mx-card mx-rec"><span class="mx-k">${ic('video')}Recordings</span><p>Recordings of past sessions will appear here after each live session.</p></div>`;
  el.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const i=b.dataset.r;if(S.rsvp[i])delete S.rsvp[i];else{S.rsvp[i]=1;toast('Seat saved. We’ll remind you by email.')}save();go('events',true)})}
 function members(el){
  const all=[[M,'Author','Host of this community'],[S.name+' (you)','',S.email.includes('@')?'Member':'Member'],...C.members];
- el.innerHTML=`<div class="mx-vh"><h1>Members</h1><p>${C.members.length+2} readers in this community.</p></div>
+ el.innerHTML=`<div class="mx-vh"><h1>Members</h1></div>
  <div class="mx-mem">${all.map(([n,a,b],i)=>`<div class="mx-card mx-mb">${av(n.replace(' (you)',''),'lg',i===1)}<b>${esc(n)}</b><small>${esc(a||'')}</small><span>${esc(b)}</span>${i===0?'<em class="mx-tg au">Author</em>':''}</div>`).join('')}</div>`}
 
 /* ---------------- start ---------------- */
