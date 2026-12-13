@@ -179,13 +179,34 @@ function learn(el){
  <div class="mx-lessons">${C.learn.map((L,i)=>{const lock=i>wk+1,dn=S.done[i];return`<div class="mx-ls${dn?' dn':''}${lock?' lk':''}${i===wk?' now':''}"><div class="mx-lsn">${dn?ic('check'):lock?ic('lock'):i+1}</div><div class="mx-lsb"><span class="mx-k">Week ${i+1}${i===wk?' · This week':''} · Chapter ${L[3]}</span><h3>${esc(L[0])}</h3>${lock?`<p class="mx-mut">Opens in week ${i+1}.</p>`:`<p>${esc(L[1])}</p><div class="mx-act"><b>Do this:</b> ${esc(L[2])}</div><button class="mx-b2 sm" data-d="${i}">${dn?ic('check')+'Done':'Mark as done'}</button>`}</div></div>`}).join('')}</div>`;
  el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const i=b.dataset.d;if(S.done[i])delete S.done[i];else{S.done[i]=Date.now();toast('Nice work!')}save();go('learn',true)})}
 function book(el){
- const T=slug==='the-tax-perspective';
- el.innerHTML=`<div class="mx-vh"><h1>The book</h1></div>
- <div class="mx-prog"><b>${Object.keys(S.read).length} of ${C.chapters.length} chapters read</b><i><em style="width:${progress()}%"></em></i></div>
- <div class="mx-chs">${C.chapters.map(ch=>{const n=ch[0],r=S.read[n];return`<div class="mx-chp${r?' rd':''}" data-n="${n}"><button class="mx-chk" aria-label="Mark chapter ${n} as read">${r?ic('check'):''}</button><div class="mx-chb"><span class="mx-k">Chapter ${n}</span><b>${esc(ch[1])}</b>${T?`<small>${esc(ch[2])}</small>`:`<button class="mx-jr">${ic('pen')}Check Yourself${Object.keys(S.notes).some(k=>k.startsWith(n+'-')&&S.notes[k])?' · <em>started</em>':''}</button>`}</div></div>`}).join('')}</div>
+ const T=slug==='the-tax-perspective',Q=(window.CM_QUIZ||{})[slug]||[];S.quiz=S.quiz||{};
+ const upto=S.upto||0,qn=n=>Q.filter(q=>q[0]===n).length;
+ const opts=C.chapters.map(ch=>`<option value="${ch[0]}"${ch[0]===upto?' selected':''}>Chapter ${ch[0]}: ${esc(ch[1])}</option>`).join('');
+ el.innerHTML=`<div class="mx-card mx-qz"><div class="mx-qzt"><span class="mx-ti">${ic('trophy')}</span><div><b>Quiz yourself</b><small>Pick how far you’ve read. The quiz only covers those chapters.</small></div></div>
+ <div class="mx-qzr"><label class="mx-sel"><span>I’ve read up to</span><select id="upto"><option value="0"${upto?'':' selected'}>Choose a chapter</option>${opts}</select></label><button class="mx-b1" id="qgo"${upto?'':' disabled'}>Start quiz ${ic('arrow')}</button></div>
+ ${S.quiz.all?`<small class="mx-mut">Last score: ${S.quiz.all}</small>`:''}</div>
+ <h2 class="mx-h2">Chapter by chapter</h2>
+ <div class="mx-chs">${C.chapters.map(ch=>{const n=ch[0],r=n<=upto,sc=S.quiz['c'+n];return`<div class="mx-chp${r?' rd':''}"><div class="mx-chn">${r?ic('check'):n}</div><div class="mx-chb"><span class="mx-k">Chapter ${n}</span><b>${esc(ch[1])}</b>${T?`<small>${esc(ch[2])}</small>`:''}
+ <div class="mx-cha">${qn(n)?`<button class="mx-qb${sc?' ok':''}" data-q="${n}">${ic(sc?'check':'trophy')}${sc?'Quiz '+sc+' · Retake':'Take quiz'}</button>`:''}${T?'':`<button class="mx-jr" data-j="${n}">${ic('pen')}Check Yourself</button>`}</div></div></div>`}).join('')}</div>
  ${T?`<h2 class="mx-h2">${ic('cal')}${esc(C.extra.title)}</h2><div class="mx-card mx-cal">${C.extra.rows.map(([d,t])=>`<div><b>${d}</b><span>${esc(t)}</span></div>`).join('')}<small class="mx-mut">${esc(C.extra.note)}</small></div>`:''}`;
- el.querySelectorAll('.mx-chp').forEach(c=>{const n=+c.dataset.n;c.querySelector('.mx-chk').onclick=()=>{if(S.read[n])delete S.read[n];else S.read[n]=Date.now();save();go('book',true)};
-  const j=c.querySelector('.mx-jr');if(j)j.onclick=()=>journal(n)})}
+ const sel=el.querySelector('#upto');sel.onchange=()=>{const v=+sel.value;S.upto=v;S.read={};for(let i=1;i<=v;i++)S.read[i]=Date.now();save();go('book',true)};
+ el.querySelector('#qgo').onclick=()=>{const pool=shuffle(Q.filter(q=>q[0]<=S.upto)).slice(0,10);quiz(pool,`Chapters 1–${S.upto}`,'all')};
+ el.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const n=+b.dataset.q;quiz(Q.filter(q=>q[0]===n),`Chapter ${n}`,'c'+n)});
+ el.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>journal(+b.dataset.j))}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function quiz(qs,label,key){if(!qs.length)return;let i=0,score=0;
+ modal('<div class="mx-qm"></div>',(el,close)=>{el.querySelector('.mx-mc').classList.add('wide');const box=el.querySelector('.mx-qm');
+  const show=()=>{const q=qs[i],order=shuffle(q[2].map((t,k)=>[t,k]));
+   box.innerHTML=`<div class="mx-qh"><span class="mx-k">${esc(label)}</span><span class="mx-qc">${i+1} / ${qs.length}</span></div><div class="mx-qbar"><em style="width:${i/qs.length*100}%"></em></div>
+   <h2>${esc(q[1])}</h2><div class="mx-ops">${order.map(([t,k])=>`<button class="mx-op" data-k="${k}"><span>${esc(t)}</span></button>`).join('')}</div><div class="mx-ex" hidden></div>`;
+   box.querySelectorAll('.mx-op').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,ok=k===q[3];if(ok)score++;
+    box.querySelectorAll('.mx-op').forEach(x=>{x.disabled=true;if(+x.dataset.k===q[3])x.classList.add('ok')});if(!ok)b.classList.add('no');
+    const ex=box.querySelector('.mx-ex');ex.hidden=false;ex.innerHTML=`<b class="${ok?'ok':'no'}">${ok?'Correct!':'Not quite.'}</b><p>${esc(q[4])}</p><button class="mx-b1" id="qn">${i+1<qs.length?'Next question':'See my score'} ${ic('arrow')}</button>`;
+    ex.querySelector('#qn').onclick=()=>{i++;i<qs.length?show():end()};ex.scrollIntoView({block:'nearest',behavior:'smooth'})})};
+  const end=()=>{const pct=Math.round(score/qs.length*100);S.quiz[key]=score+'/'+qs.length;save();
+   box.innerHTML=`<div class="mx-qend"><div class="mx-ring" style="--p:${pct}"><b>${score}/${qs.length}</b></div><h2>${pct===100?'Perfect score!':pct>=60?'Nice work!':'Keep going!'}</h2><p>${pct===100?'You know this part of the book well.':pct>=60?'You’ve got most of it. Review the ones you missed.':'Reread the chapter and try again.'}</p><div class="mx-qea"><button class="mx-b2" id="qr">Try again</button><button class="mx-b1" id="qd">Done</button></div></div>`;
+   box.querySelector('#qr').onclick=()=>{i=0;score=0;qs=shuffle(qs);show()};box.querySelector('#qd').onclick=()=>{close();go('book',true)}};
+  show()})}
 function journal(n){const ch=C.chapters.find(c=>c[0]===n);
  modal(`<span class="mx-k">Chapter ${n} · Check Yourself</span><h2>${esc(ch[1])}</h2><p class="mx-mut">${ic('lock')} Private. Only you can see your answers.</p><form class="mx-jf">${ch[2].map((q,i)=>`<label>${esc(q)}</label><textarea rows="3" data-k="${n}-${i}">${esc(S.notes[n+'-'+i]||'')}</textarea>`).join('')}<button class="mx-b1" type="submit">Save answers</button></form>`,(el,close)=>{
   el.querySelector('.mx-mc').classList.add('wide');el.querySelector('form').onsubmit=e=>{e.preventDefault();el.querySelectorAll('textarea').forEach(t=>S.notes[t.dataset.k]=t.value.trim());save();close();toast('Saved to your journal');go('book',true)}})}
