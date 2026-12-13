@@ -148,19 +148,28 @@ async function hub(){
 }
 
 
-/* ---------- landing (simple community page) ---------- */
+/* ---------- landing (visual community page) ---------- */
 const HOOK={
- 'your-past-is-a-lesson':{p:'A free community for readers of the book. Ask Manuel what you’re stuck on, take one lesson a week, and quiz yourself chapter by chapter.'},
- 'the-tax-perspective':{p:'A free community for readers of the book. Ask Manuel your tax questions, get a short tip every week, and quiz yourself chapter by chapter.'}};
+ 'your-past-is-a-lesson':{p2:'A free community for readers of the book. Ask Manuel what you’re stuck on, take one lesson a week, and quiz yourself chapter by chapter.',h:'Don’t build your way out alone.',p:'Readers of Your Past Is a Lesson, building together with Manuel.',t:[['q','Ask Manuel','Get unstuck with answers from the author.'],['tip','Weekly lessons','One lesson. One action. Every week.'],['people','Readers like you','People on the same road as you.']],steps:['Get the book','Paste your order ID','Join the circle']},
+ 'the-tax-perspective':{p2:'A free community for readers of the book. Ask Manuel your tax questions, get a short tip every week, and quiz yourself chapter by chapter.',h:'Tax questions? Ask the author.',p:'Readers of The Tax Perspective, getting clear answers from Manuel.',t:[['q','Ask Manuel','Real answers to your tax questions.'],['tip','Weekly tax tips','New rules and smart moves, every week.'],['people','Readers like you','Families and owners in the same spot.']],steps:['Get the book','Paste your order ID','Ask your first question']}};
 async function landing(slug){
  const B=BOOKS[slug],H=HOOK[slug],root=$('#app');document.body.classList.add('lp');
- root.innerHTML=`<section class="x-s"><div class="x-st2"><span class="x-lb">By Manuel R. Aragon</span><h1>${esc(B.short||B.name)}<br><span>Reader Community</span></h1><p>${esc(H.p)}</p>
- <form id="af" class="x-f" novalidate><input id="aid" type="text" inputmode="email" autocomplete="email" placeholder="Email or Amazon order ID" aria-label="Email or Amazon order ID"><button class="x-b1" type="submit">Get access</button></form>
- <div class="x-am" id="am" role="status"></div>${B.amazon?`<p class="x-nb">Don’t have the book yet? <a href="${B.amazon}" target="_blank" rel="noopener">Get it on Amazon</a></p>`:''}</div>
- <div class="x-cv2"><img src="${B.cover}" alt="${esc(B.name)} cover"></div></section>`;
+ const buy=B.amazon?`<a class="x-b2" href="${B.amazon}" target="_blank" rel="noopener">${ic('book')}Get the book</a>`:`<span class="x-b2 x-off">${ic('book')}Book coming soon</span>`;
+ const sk=(w)=>`<i class="x-sk1" style="width:${w}%"></i>`;
+ const mockQ=`<div class="x-mk x-mq"><div class="x-mrow"><span class="x-av2 x-g">R</span><div class="x-ml">${sk(78)}${sk(52)}</div></div><div class="x-mrow x-ans"><span class="x-av2 x-m"><img src="/your-past-is-a-lesson/manuel.jpg" alt=""></span><div class="x-ml"><span class="x-bd2">${ic('check')}Answered by Manuel</span>${sk(90)}${sk(64)}</div></div></div>`;
+ const mockL=`<div class="x-mk x-ml2">${[1,2,3].map(n=>`<div class="x-lr${n<3?' x-dn':''}"><span class="x-ck">${n<3?ic('check'):n}</span><b>Lesson ${n}</b>${sk(n<3?48:34)}</div>`).join('')}</div>`;
+ const mockR=`<div class="x-mk x-mr"><div class="x-stk">${['A','J','M','D','C'].map((c,k)=>`<span class="x-av2 x-c${k}">${c}</span>`).join('')}<span class="x-av2 x-more">+</span></div><div class="x-rx"><span>${ic('heart')}${sk(30)}</span><span>${ic('chat')}${sk(26)}</span></div></div>`;
+ const mocks=[mockQ,mockL,mockR];
+ root.innerHTML=`<section class="x-s"><div class="x-st2"><span class="x-lb">By Manuel R. Aragon</span><h1>${esc(slug==='the-tax-perspective'?'The Tax Perspective':B.short)}<br><span>Reader Community</span></h1><p>${esc(H.p2)}</p><div class="x-cta"><a class="x-b1" href="#access">Get access ${ic('arrow')}</a>${buy}</div></div>
+ <div class="x-cv2"><img src="${B.cover}" alt="${esc(B.name)} cover"></div></section>
+ <section class="x-ins"><h2>Inside the community</h2><div class="x-tg">${H.t.map(([i,t,d],k)=>`<div class="x-tc"><div class="x-vis">${mocks[k]}</div><div class="x-tt"><span class="x-ti">${ic(i)}</span><div><b>${esc(t)}</b><small>${esc(d)}</small></div></div></div>`).join('')}</div></section>
+ <section class="x-how"><h2>Get in, in 3 steps</h2><div class="x-st">${H.steps.map((x,k)=>`<div class="x-sp"><span class="x-n">${k+1}</span><b>${esc(x)}</b>${k===0?(B.amazon?`<a href="${B.amazon}" target="_blank" rel="noopener">Buy on Amazon ${ic('arrow')}</a>`:'<em>Coming soon</em>'):''}</div>`).join(`<span class="x-sa">${ic('arrow')}</span>`)}</div></section>
+ <section class="x-ga" id="access"><div class="x-gac"><div class="x-gcv"><img src="${B.cover}" alt=""></div><div class="x-gf"><h2>Get access</h2><p>Paste your purchase ID or email and get access to the community.</p><form id="af" novalidate><input id="aid" type="text" inputmode="email" autocomplete="email" placeholder="Amazon order ID or email" aria-label="Amazon order ID or email"><button class="x-b1" type="submit">Get access ${ic('arrow')}</button></form><div class="x-am" id="am" role="status"></div>${B.amazon?`<a class="x-gb" href="${B.amazon}" target="_blank" rel="noopener">No book yet? Get it on Amazon ${ic('arrow')}</a>`:''}</div></div></section>
+ <section class="x-fm" id="fm" hidden><h2>From Manuel</h2><div class="list" id="pub"></div></section>`;
  const f=$('#af'),i=$('#aid'),m=$('#am');f.onsubmit=e=>{e.preventDefault();const v=i.value.trim();const ok=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)||/^(\d{3}|D\d{2})-\d{7}-\d{7}$/i.test(v);
   if(!ok){m.className='x-am x-er';m.textContent='Enter the email you bought with, or an order ID like 112-1234567-1234567.';i.focus();return}
-  m.className='x-am x-ok';m.textContent='Opening the community…';if(window.CMX)setTimeout(()=>{window.scrollTo(0,0);CMX.enter(v)},350)};
+  m.className='x-am x-ok';m.innerHTML='<b>You’re in!</b> Opening the community…';if(window.CMX)setTimeout(()=>{window.scrollTo(0,0);CMX.enter(v)},450)};
+ const pub=await DB.publicPosts(slug).catch(()=>[]);if(pub.length){$('#fm').hidden=false;$('#pub').innerHTML=pub.map(p=>`<article class="card post${p.kind==='tip'?' tipc':''}"><div class="hd"><div class="av adm">MA</div><div class="who"><b>${esc(p.name)} <span class="tag au">Author</span></b><small>${ago(p.at)}</small></div></div><p class="bd">${esc(p.body)}</p></article>`).join('')}
 }
 
 /* ---------- community ---------- */

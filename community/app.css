@@ -671,3 +671,5 @@ body[data-community="your-past-is-a-lesson"] .mx-k,body[data-community="your-pas
 .x-nb{margin:14px 0 0;font:400 14.5px var(--sans);color:var(--mut)}.x-nb a{color:var(--acc);font-weight:600}
 .x-cv2{display:grid;place-items:center}.x-cv2 img{width:min(320px,80%);aspect-ratio:2/3;height:auto;object-fit:cover;border-radius:3px 8px 8px 3px;box-shadow:0 30px 60px rgba(10,25,40,.25),0 8px 18px rgba(10,25,40,.14)}
 @media(max-width:860px){.x-s{grid-template-columns:1fr;gap:28px;min-height:0;padding:24px 0 48px}.x-cv2{order:-1}.x-cv2 img{width:190px}.x-f{flex-direction:column}.x-f .x-b1{width:100%}}
+.x-s .x-cta{margin-top:28px}
+.x-s{min-height:0;padding:56px 0 72px}
