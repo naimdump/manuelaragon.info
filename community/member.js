@@ -103,7 +103,7 @@ function seed(email,name){
 window.CMX={active:()=>!!(S&&S.email),enter(email){S=seed(email,'');save();boot()},boot};
 
 /* ---------------- shell ---------------- */
-const VIEWS=[['home','Home','home'],['feed','Community','feed'],['ask','Ask Manuel','q'],['learn',C.learnName,'tip'],['book','The book','book'],['events','Live sessions','video'],['members','Members','people']];
+const VIEWS=[['home','Home','home'],['feed','Community','feed'],['ask','Ask Manuel','q'],['learn',C.learnName,'tip'],['book','The book','book'],['members','Members','people']];
 let view='home';
 function boot(){
  if(!S)return;document.body.classList.remove('lp');document.body.classList.add('mx-on');
@@ -156,12 +156,11 @@ const sorted=f=>S.posts.filter(f).sort((a,b)=>(b.pin-a.pin)||b.at-a.at);
 
 /* ---------------- views ---------------- */
 function home(el){
- const first=(S.name||'').split(' ')[0],ev=C.events[0],wk=weekIdx(),T=C.learn[wk],dn=S.done[wk];
+ const first=(S.name||'').split(' ')[0],wk=weekIdx(),T=C.learn[wk],dn=S.done[wk];
  const latest=sorted(p=>!p.pin).slice(0,3);
- const d=new Date(NOW+ev[2]*D);const ds=d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
  const tile=(go,i,t,s)=>`<button class="mx-tile" data-go="${go}"><span class="mx-ti">${ic(i)}</span><b>${t}</b><small>${s}</small></button>`;
  el.innerHTML=`<div class="mx-hi"><h1>Hi${first?', '+esc(first):''}</h1><p>What would you like to do today?</p></div>
- <div class="mx-tiles">${tile('ask','q','Ask Manuel','Get an answer from the author')}${tile('learn','tip','This week’s '+C.unit,esc(T[0]))}${tile('book','book','Keep reading',progress()+'% of the book read')}${tile('events','video','Live session',ds+' · 6 PM MT')}</div>
+ <div class="mx-tiles">${tile('ask','q','Ask Manuel','Get an answer from the author')}${tile('learn','tip','This week’s '+C.unit,esc(T[0]))}${tile('book','book','Keep reading',progress()+'% of the book read')}</div>
  <div class="mx-card mx-wk2"><div class="mx-wkh"><span class="mx-k">Week ${wk+1} · Chapter ${T[3]}</span>${dn?`<span class="mx-tg ok">${ic('check')}Done</span>`:''}</div><h3>${esc(T[0])}</h3><p>${esc(T[1])}</p><div class="mx-act"><b>Do this:</b> ${esc(T[2])}</div><button class="mx-b${dn?'2':'1'} sm" id="hwd">${dn?ic('check')+'Done':'Mark as done'}</button></div>
  <div class="mx-hr"><h2 class="mx-h2">Latest in the community</h2><button class="mx-lnk" data-go="feed">See all ${ic('arrow')}</button></div><div class="mx-list mx-hl">${latest.map(postHTML).join('')}</div>
  <div class="mx-ql"><button data-go="members">${ic('people')}Members</button><button data-go="feed">${ic('feed')}Community</button></div>`;

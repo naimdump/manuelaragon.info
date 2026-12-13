@@ -584,3 +584,7 @@ body[data-community="the-tax-perspective"] .mx-au1{color:#8A6E2A}
 @media(max-width:980px){.mx-tiles{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.mx-tile{padding:15px}.mx-ti{width:38px;height:38px;margin-bottom:6px}.mx-hi h1{font-size:30px}}
 body[data-community="your-past-is-a-lesson"] .mx-k,body[data-community="your-past-is-a-lesson"] .mx-au1{color:#A86F06}
+
+.mx-tiles{grid-template-columns:repeat(3,1fr)}
+@media(max-width:980px){.mx-tiles{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.mx-tiles{gap:8px}.mx-tile{align-items:center;text-align:center;padding:14px 8px}.mx-tile small{display:none}.mx-tile b{font-size:13.5px}.mx-ti{margin-bottom:4px}}
