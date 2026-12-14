@@ -19,6 +19,23 @@ export async function onRequest({ request, next, env }) {
     const p = u.pathname;
     const cm = '/community/' + slug + '/';
     const serve = path => env.ASSETS.fetch(new Request(new URL(path, u), request));
+    // The Tax Perspective: state guides at /states, plus this domain's own sitemap and robots
+    if (slug === 'the-tax-perspective') {
+      if (p === '/sitemap.xml' || p === '/robots.txt') return serve('/ttp-states' + p);
+      if (p === '/states' || p === '/states/' || p === '/states/index.html') {
+        if (p !== '/states') return Response.redirect('https://' + host + '/states', 301);
+        return serve('/ttp-states/');
+      }
+      const sm = p.match(/^\/states\/([a-z-]+)(\/|\/index\.html)?$/);
+      if (sm) {
+        if (sm[2]) return Response.redirect('https://' + host + '/states/' + sm[1], 301);
+        return serve('/ttp-states/' + sm[1] + '/');
+      }
+      if (p.startsWith('/ttp-states')) {
+        const rest = p.slice('/ttp-states'.length).replace(/\/(index\.html)?$/, '');
+        return Response.redirect('https://' + host + '/states' + rest, 301);
+      }
+    }
     // Book landing page at the root of the book's own domain
     if (p === '/' || p === '/index.html') return serve('/site/' + slug + '/');
     // The book's reader community at /community
@@ -36,6 +53,10 @@ export async function onRequest({ request, next, env }) {
 
   // On the main site, a book's community and landing page now live on the book's own domain
   if (host === MAIN) {
+    if (u.pathname.startsWith('/ttp-states')) {
+      const rest = u.pathname.slice('/ttp-states'.length).replace(/\/(index\.html)?$/, '');
+      if (!rest.includes('.')) return Response.redirect('https://thetaxperspective.com/states' + rest, 301);
+    }
     for (const [dom, sl] of Object.entries(COMMUNITY)) {
       if (u.pathname.startsWith('/community/' + sl)) return Response.redirect('https://' + dom + '/community', 301);
       if (u.pathname.startsWith('/site/' + sl)) return Response.redirect('https://' + dom + '/', 301);
