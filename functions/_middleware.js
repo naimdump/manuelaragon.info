@@ -26,10 +26,11 @@ export async function onRequest({ request, next, env }) {
         if (p !== '/states') return Response.redirect('https://' + host + '/states', 301);
         return serve('/ttp-states/');
       }
-      const sm = p.match(/^\/states\/([a-z-]+)(\/|\/index\.html)?$/);
+      const sm = p.match(/^\/states\/([a-z-]+)(\/(?:income-tax|sales-property-tax|deadlines|about))?(\/|\/index\.html)?$/);
       if (sm) {
-        if (sm[2]) return Response.redirect('https://' + host + '/states/' + sm[1], 301);
-        return serve('/ttp-states/' + sm[1] + '/');
+        const base = '/states/' + sm[1] + (sm[2] || '');
+        if (sm[3]) return Response.redirect('https://' + host + base, 301);
+        return serve('/ttp-states/' + sm[1] + (sm[2] || '') + '/');
       }
       if (p.startsWith('/ttp-states')) {
         const rest = p.slice('/ttp-states'.length).replace(/\/(index\.html)?$/, '');
