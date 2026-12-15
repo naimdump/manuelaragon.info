@@ -33,7 +33,7 @@ export async function onRequest({ request, next, env }) {
         return serve('/ttp-states/' + sm[1] + (sm[2] || '') + '/');
       }
       if (p === '/free-book' || p === '/free-book/' || p === '/free-book/index.html') {
-        if (p !== '/free-book') return Response.redirect('https://' + host + '/free-book', 301);
+        if (p !== '/free-book') return Response.redirect('https://' + host + '/free-book' + u.search, 301);
         return serve('/ttp-free-book/');
       }
       if (p.startsWith('/ttp-states')) {
