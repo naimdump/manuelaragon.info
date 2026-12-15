@@ -32,6 +32,10 @@ export async function onRequest({ request, next, env }) {
         if (sm[3]) return Response.redirect('https://' + host + base, 301);
         return serve('/ttp-states/' + sm[1] + (sm[2] || '') + '/');
       }
+      if (p === '/free-book' || p === '/free-book/' || p === '/free-book/index.html') {
+        if (p !== '/free-book') return Response.redirect('https://' + host + '/free-book', 301);
+        return serve('/ttp-free-book/');
+      }
       if (p.startsWith('/ttp-states')) {
         const rest = p.slice('/ttp-states'.length).replace(/\/(index\.html)?$/, '');
         return Response.redirect('https://' + host + '/states' + rest, 301);
