@@ -334,6 +334,58 @@ h1,.sh h2,.rkw h2,.chx h3{text-wrap:balance}
 .dl h3{margin:0 0 6px;font:700 18px Inter,sans-serif;color:var(--ink)}.dl p{margin:0;color:var(--mut)}
 @media(max-width:700px){.dl li{grid-template-columns:1fr;gap:8px;padding:18px}}
 .sgn .sn{display:none}@media(max-width:900px){.sgn .ln{display:none}.sgn .sn{display:inline}.sg .nv{justify-content:space-between;overflow:visible}}
+/* ---- per-site headers: full-width bars, six distinct styles (no pill) ---- */
+.site .hd{padding:0;pointer-events:auto;background:#fff;box-shadow:0 1px 0 var(--line)}
+.site .hd .w{width:min(1120px,100% - 40px);background:none;border-radius:0;box-shadow:none;padding:14px 0;gap:24px}
+.site .sgn a{border-radius:8px}
+/* A: solid brand colour bar */
+.site.LA .hd{background:var(--acc);box-shadow:none}
+.site.LA .lg b{color:#fff}.site.LA .lg small{color:rgba(255,255,255,.62)}
+.site.LA .slg{background:var(--acc2)}.site.LA .slg .shape{fill:var(--acc)}
+.site.LA .sgn a{color:rgba(255,255,255,.72)}.site.LA .sgn a:hover{background:rgba(255,255,255,.1);color:#fff}
+.site.LA .sgn a[aria-current]{background:rgba(255,255,255,.14);color:#fff}
+.site.LA .hd .b1{background:var(--acc2);color:var(--acc)}
+/* B: white bar, underline active */
+.site.LB .hd{box-shadow:0 1px 0 var(--line2)}
+.site.LB .sgn{margin-left:auto}
+.site.LB .sgn a{border-radius:0;padding:8px 4px;margin:0 10px;background:none!important;box-shadow:inset 0 -2px 0 transparent}
+.site.LB .sgn a[aria-current]{color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc2)}
+/* C: centered masthead, nav row underneath */
+@media(min-width:901px){
+ .site.LC .hd .w{flex-wrap:wrap;justify-content:center;position:relative;padding:18px 0 0;row-gap:12px}
+ .site.LC .lg{margin:0 auto}
+ .site.LC .lg b{font-family:"Playfair Display",Georgia,serif;font-size:21px;letter-spacing:0}
+ .site.LC .sgn{order:3;width:100%;justify-content:center;gap:6px;border-top:1px solid var(--line);padding:8px 0}
+ .site.LC .hd .b1{position:absolute;right:0;top:18px}
+}
+.site.LC .sgn a[aria-current]{color:var(--acc);background:var(--tint)}
+/* D: tinted bar, filled pills for active */
+.site.LD .hd{background:var(--tint);box-shadow:0 1px 0 var(--line2)}
+.site.LD .sgn a[aria-current]{background:var(--acc);color:#fff}
+/* E: accent top rule, small-caps nav */
+.site.LE .hd{border-top:4px solid var(--acc2)}
+.site.LE .sgn a{text-transform:uppercase;letter-spacing:.09em;font-size:12.5px;font-weight:700}
+.site.LE .sgn a[aria-current]{color:var(--acc);background:none;box-shadow:inset 0 -2px 0 var(--acc)}
+.site.LE .slg{border-radius:50%}
+/* F: deep gradient bar, serif name, gold active */
+.site.LF .hd{background:linear-gradient(90deg,var(--acc),color-mix(in srgb,var(--acc) 78%,#000));box-shadow:none;border-bottom:2px solid var(--acc2)}
+.site.LF .lg b{color:#fff;font-family:"Playfair Display",Georgia,serif;font-size:19px;letter-spacing:0}.site.LF .lg small{color:var(--acc2)}
+.site.LF .slg{background:transparent;box-shadow:inset 0 0 0 1.5px var(--acc2)}.site.LF .slg .shape{fill:var(--acc2)}
+.site.LF .sgn a{color:rgba(255,255,255,.75)}.site.LF .sgn a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.site.LF .sgn a[aria-current]{color:var(--acc2);background:none;box-shadow:inset 0 -2px 0 var(--acc2);border-radius:0}
+.site.LF .hd .b1{background:var(--acc2);color:var(--acc)}
+@media(max-width:900px){.site .hd .w{padding:10px 0 6px;row-gap:6px}.site.LB .sgn a{margin:0;padding:7px 8px}}
+/* page heroes follow each site's style */
+.site.LA .pgh,.site.LF .pgh{background:var(--acc);color:#fff}
+.site.LA .pgh h1,.site.LF .pgh h1{color:#fff}.site.LA .pgh .sub,.site.LF .pgh .sub{color:rgba(255,255,255,.78)}
+.site.LA .pgh .k,.site.LF .pgh .k{color:var(--acc2)}
+.site.LA .pgm .shape,.site.LF .pgm .shape{fill:var(--acc2)}
+.site.LF .pgh{background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 70%,#000))}
+.site.LB .pgh{background:#fff;border-bottom:1px solid var(--line)}
+.site.LC .pgh{text-align:center;background:radial-gradient(60% 80% at 50% 0%,var(--tint),transparent)}
+.site.LC .pgw{grid-template-columns:1fr}.site.LC .pgm{display:none}.site.LC .pgh .sub{margin:0 auto}
+.site.LE .pgh{background:var(--tint)}.site.LE .pgm .shape{fill:var(--acc2)}
+@media(max-width:900px){.site.LE .sgn a{text-transform:none;letter-spacing:0;font-size:13.5px;font-weight:600}}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Idaho Taxes Explained (2026): What You Pay and How to Keep More", "description": "Idaho taxes income at one flat rate of 5.3% in 2026, whatever you earn. Rates, deadlines and what they mean for your paycheck, home and refund. A guide by Manuel R. Aragon.", "url": "https://thetaxperspective.com/states/idaho", "inLanguage": "en-US", "isPartOf": {"@type": "WebSite", "name": "Idaho Tax Guide", "url": "https://thetaxperspective.com/states/idaho"}, "author": {"@type": "Person", "name": "Manuel R. Aragon"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Idaho Tax Guide", "item": "https://thetaxperspective.com/states/idaho"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Idaho have a state income tax?", "acceptedAnswer": {"@type": "Answer", "text": "Idaho taxes income at one flat rate of 5.3% in 2026, whatever you earn."}}, {"@type": "Question", "name": "When is the Idaho return due in 2027?", "acceptedAnswer": {"@type": "Answer", "text": "For 2026 income it is due April 15, 2027. The federal return is due April 15, 2027."}}, {"@type": "Question", "name": "How high are property taxes in Idaho?", "acceptedAnswer": {"@type": "Answer", "text": "Homeowners pay about 0.5% of their home’s value a year on average, the 43rd highest of the 50 states."}}, {"@type": "Question", "name": "What is the sales tax in Idaho?", "acceptedAnswer": {"@type": "Answer", "text": "The state rate is 6%, and with local taxes the average is about 6.03%."}}, {"@type": "Question", "name": "Does Idaho have an estate or inheritance tax?", "acceptedAnswer": {"@type": "Answer", "text": "No. Idaho has neither an estate tax nor an inheritance tax."}}, {"@type": "Question", "name": "How does Idaho’s tax system rank?", "acceptedAnswer": {"@type": "Answer", "text": "13th of 50 on the Tax Foundation’s 2027 State Tax Competitiveness Index, where 1st is the most competitive."}}, {"@type": "Question", "name": "Is The Tax Perspective useful for Idaho residents?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It explains federal taxes in plain English, and these chapters show how your state fits in: paychecks, deductions, homes, business and the yearly calendar."}}]}</script></head><body class="LB site">
 <header class="hd sg"><div class="w"><a class="lg" href="/states/idaho"><span class="slg"><svg class="shape" aria-hidden="true" viewBox="146.9 33.9 111.2 177.7" role="img" aria-label="Outline of Idaho"><path d="M170.5,102.3L170.3,99.9L171.2,98.4L170.9,95.5L170.1,94.1L170.7,92.4L174.5,75.7L178.3,58.6L180.4,49.6L183.5,35.9L198.0,39.0L193.2,61.5L193.5,61.6L194.8,64.9L195.5,65.7L195.5,67.1L196.8,68.7L196.4,69.6L196.8,71.0L195.8,71.7L196.4,72.5L196.4,73.5L197.0,74.2L195.2,74.2L197.8,76.9L197.9,78.0L199.5,79.2L200.8,79.7L201.5,82.3L202.3,82.9L203.4,85.1L203.7,86.9L204.4,87.0L205.3,88.3L204.7,89.6L205.4,90.9L206.8,91.9L206.8,93.8L208.0,93.0L209.1,94.0L208.6,94.5L208.8,95.5L211.1,96.1L211.9,95.6L212.9,95.6L213.4,96.2L212.3,99.2L211.5,99.3L211.6,100.6L210.7,101.7L210.6,102.9L210.0,104.1L209.4,104.2L209.4,106.4L208.3,106.3L208.0,107.2L208.9,108.0L208.1,109.0L208.2,110.2L209.1,111.3L208.6,111.7L209.0,113.0L208.6,113.6L207.2,113.4L205.8,114.9L206.5,116.2L206.4,117.4L205.3,117.9L205.5,118.7L205.1,119.7L206.5,119.9L207.0,121.2L208.0,122.6L209.3,122.0L209.7,120.9L210.6,121.3L211.6,121.0L212.9,119.7L213.8,119.3L213.9,118.3L214.5,118.2L215.6,119.8L216.9,121.0L216.1,122.7L217.2,122.9L216.6,124.3L217.1,125.9L216.8,127.4L217.3,129.1L218.4,130.8L218.5,132.3L219.4,132.7L219.2,133.2L220.2,134.2L219.9,136.4L219.0,136.5L219.3,138.5L220.7,139.8L220.8,140.6L222.4,140.0L224.0,141.5L224.3,143.3L224.7,143.8L224.7,145.1L224.1,145.4L225.0,147.4L224.6,148.0L224.8,149.1L226.4,150.6L226.9,151.6L227.5,151.2L227.3,150.2L228.4,148.9L229.5,148.7L230.3,149.3L232.1,149.6L232.8,150.2L233.3,149.9L234.6,150.9L235.3,149.1L236.6,148.4L237.3,148.6L238.1,149.5L239.3,150.0L240.6,149.6L241.4,150.0L243.2,149.7L243.8,151.0L245.6,150.5L245.9,150.2L247.2,150.7L247.7,150.5L249.0,151.2L249.6,151.0L248.9,149.7L249.9,148.4L249.9,147.5L251.0,147.6L251.5,146.7L252.5,147.5L253.7,150.0L253.5,151.0L254.7,152.2L254.9,153.2L256.0,153.8L249.8,193.3L248.9,198.2L247.1,209.5L239.5,208.3L228.5,206.5L228.2,206.4L200.1,201.6L197.7,201.0L188.6,199.2L184.8,198.3L181.4,197.7L176.8,196.8L159.5,193.1L148.8,190.7L157.9,150.4L158.2,149.3L158.9,149.3L159.1,148.2L160.4,146.0L160.0,144.4L160.8,144.3L161.6,143.2L161.4,142.3L160.7,142.0L160.9,141.1L159.6,141.0L159.0,139.7L157.8,139.9L157.2,138.8L157.9,138.1L157.4,136.6L158.0,136.0L158.1,134.7L159.5,133.9L159.8,133.1L161.9,129.9L164.2,129.1L166.5,126.1L166.3,125.0L166.7,124.1L167.7,123.4L169.1,121.9L170.9,118.1L172.8,115.7L173.4,115.3L173.8,114.3L175.6,112.3L174.9,110.6L175.0,109.0L174.4,108.2L173.3,107.9L173.0,106.9L171.9,106.8L170.8,104.2Z"/></svg></span><span><b>Idaho Tax Guide</b><small>By Manuel R. Aragon</small></span></a><nav class="nv sgn"><a href="/states/idaho" aria-current="page">Home</a><a href="/states/idaho/income-tax">Income tax</a><a href="/states/idaho/sales-property-tax"><span class=ln>Sales &amp; property</span><span class=sn>Sales</span></a><a href="/states/idaho/deadlines">Deadlines</a><a href="/states/idaho/about">About</a></nav><a class="b b1" href="https://www.amazon.com/dp/B0HVKPRMJW" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg><span>Get the book</span></a></div></header>
 <main><div class="hero hB"><div class="w hx"><div class="hBt"><span class="k">Gem State · 2026 tax guide</span><div class="huge">5.3%</div><p class="hul">flat income tax in Idaho</p><h1>Flat tax, real savings in Idaho.</h1><p class="sub">Idaho taxes income at one flat rate of 5.3% in 2026, whatever you earn. The Tax Perspective by Manuel R. Aragon shows what it means for your paycheck, your home and your refund.</p><div class="cx"><a class="bx bx1" href="https://www.amazon.com/dp/B0HVKPRMJW" target="_blank" rel="noopener"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg></span><span><b>Buy the book</b><small>Kindle on Amazon</small></span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>

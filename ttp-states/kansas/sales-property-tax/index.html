@@ -334,6 +334,58 @@ h1,.sh h2,.rkw h2,.chx h3{text-wrap:balance}
 .dl h3{margin:0 0 6px;font:700 18px Inter,sans-serif;color:var(--ink)}.dl p{margin:0;color:var(--mut)}
 @media(max-width:700px){.dl li{grid-template-columns:1fr;gap:8px;padding:18px}}
 .sgn .sn{display:none}@media(max-width:900px){.sgn .ln{display:none}.sgn .sn{display:inline}.sg .nv{justify-content:space-between;overflow:visible}}
+/* ---- per-site headers: full-width bars, six distinct styles (no pill) ---- */
+.site .hd{padding:0;pointer-events:auto;background:#fff;box-shadow:0 1px 0 var(--line)}
+.site .hd .w{width:min(1120px,100% - 40px);background:none;border-radius:0;box-shadow:none;padding:14px 0;gap:24px}
+.site .sgn a{border-radius:8px}
+/* A: solid brand colour bar */
+.site.LA .hd{background:var(--acc);box-shadow:none}
+.site.LA .lg b{color:#fff}.site.LA .lg small{color:rgba(255,255,255,.62)}
+.site.LA .slg{background:var(--acc2)}.site.LA .slg .shape{fill:var(--acc)}
+.site.LA .sgn a{color:rgba(255,255,255,.72)}.site.LA .sgn a:hover{background:rgba(255,255,255,.1);color:#fff}
+.site.LA .sgn a[aria-current]{background:rgba(255,255,255,.14);color:#fff}
+.site.LA .hd .b1{background:var(--acc2);color:var(--acc)}
+/* B: white bar, underline active */
+.site.LB .hd{box-shadow:0 1px 0 var(--line2)}
+.site.LB .sgn{margin-left:auto}
+.site.LB .sgn a{border-radius:0;padding:8px 4px;margin:0 10px;background:none!important;box-shadow:inset 0 -2px 0 transparent}
+.site.LB .sgn a[aria-current]{color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc2)}
+/* C: centered masthead, nav row underneath */
+@media(min-width:901px){
+ .site.LC .hd .w{flex-wrap:wrap;justify-content:center;position:relative;padding:18px 0 0;row-gap:12px}
+ .site.LC .lg{margin:0 auto}
+ .site.LC .lg b{font-family:"Playfair Display",Georgia,serif;font-size:21px;letter-spacing:0}
+ .site.LC .sgn{order:3;width:100%;justify-content:center;gap:6px;border-top:1px solid var(--line);padding:8px 0}
+ .site.LC .hd .b1{position:absolute;right:0;top:18px}
+}
+.site.LC .sgn a[aria-current]{color:var(--acc);background:var(--tint)}
+/* D: tinted bar, filled pills for active */
+.site.LD .hd{background:var(--tint);box-shadow:0 1px 0 var(--line2)}
+.site.LD .sgn a[aria-current]{background:var(--acc);color:#fff}
+/* E: accent top rule, small-caps nav */
+.site.LE .hd{border-top:4px solid var(--acc2)}
+.site.LE .sgn a{text-transform:uppercase;letter-spacing:.09em;font-size:12.5px;font-weight:700}
+.site.LE .sgn a[aria-current]{color:var(--acc);background:none;box-shadow:inset 0 -2px 0 var(--acc)}
+.site.LE .slg{border-radius:50%}
+/* F: deep gradient bar, serif name, gold active */
+.site.LF .hd{background:linear-gradient(90deg,var(--acc),color-mix(in srgb,var(--acc) 78%,#000));box-shadow:none;border-bottom:2px solid var(--acc2)}
+.site.LF .lg b{color:#fff;font-family:"Playfair Display",Georgia,serif;font-size:19px;letter-spacing:0}.site.LF .lg small{color:var(--acc2)}
+.site.LF .slg{background:transparent;box-shadow:inset 0 0 0 1.5px var(--acc2)}.site.LF .slg .shape{fill:var(--acc2)}
+.site.LF .sgn a{color:rgba(255,255,255,.75)}.site.LF .sgn a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.site.LF .sgn a[aria-current]{color:var(--acc2);background:none;box-shadow:inset 0 -2px 0 var(--acc2);border-radius:0}
+.site.LF .hd .b1{background:var(--acc2);color:var(--acc)}
+@media(max-width:900px){.site .hd .w{padding:10px 0 6px;row-gap:6px}.site.LB .sgn a{margin:0;padding:7px 8px}}
+/* page heroes follow each site's style */
+.site.LA .pgh,.site.LF .pgh{background:var(--acc);color:#fff}
+.site.LA .pgh h1,.site.LF .pgh h1{color:#fff}.site.LA .pgh .sub,.site.LF .pgh .sub{color:rgba(255,255,255,.78)}
+.site.LA .pgh .k,.site.LF .pgh .k{color:var(--acc2)}
+.site.LA .pgm .shape,.site.LF .pgm .shape{fill:var(--acc2)}
+.site.LF .pgh{background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 70%,#000))}
+.site.LB .pgh{background:#fff;border-bottom:1px solid var(--line)}
+.site.LC .pgh{text-align:center;background:radial-gradient(60% 80% at 50% 0%,var(--tint),transparent)}
+.site.LC .pgw{grid-template-columns:1fr}.site.LC .pgm{display:none}.site.LC .pgh .sub{margin:0 auto}
+.site.LE .pgh{background:var(--tint)}.site.LE .pgm .shape{fill:var(--acc2)}
+@media(max-width:900px){.site.LE .sgn a{text-transform:none;letter-spacing:0;font-size:13.5px;font-weight:600}}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Kansas Sales and Property Tax 2026, With Calculators", "description": "Kansas sales tax averages 8.69% and property tax 1.21%. Estimate your yearly cost and compare with neighboring states.", "url": "https://thetaxperspective.com/states/kansas/sales-property-tax", "inLanguage": "en-US", "isPartOf": {"@type": "WebSite", "name": "Kansas Tax Guide", "url": "https://thetaxperspective.com/states/kansas"}, "author": {"@type": "Person", "name": "Manuel R. Aragon"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Kansas Tax Guide", "item": "https://thetaxperspective.com/states/kansas"}, {"@type": "ListItem", "position": 2, "name": "Sales & property", "item": "https://thetaxperspective.com/states/kansas/sales-property-tax"}]}</script></head><body class="LC site">
 <header class="hd sg"><div class="w"><a class="lg" href="/states/kansas"><span class="slg"><svg class="shape" aria-hidden="true" viewBox="387.7 269.9 137.2 76.1" role="img" aria-label="Outline of Kansas"><path d="M393.8,271.8L404.7,272.5L422.4,273.4L432.3,273.9L443.4,274.3L453.9,274.6L464.7,274.8L479.9,275.1L495.3,275.2L509.9,275.2L511.7,277.3L512.8,277.5L513.0,278.0L514.6,278.2L515.0,277.4L516.4,277.6L516.2,278.3L517.4,279.1L516.5,279.9L516.8,280.6L517.5,280.3L517.3,281.4L516.0,280.9L515.8,282.3L514.8,282.8L514.2,284.8L513.4,284.9L513.5,285.7L514.4,286.6L514.6,287.3L515.6,287.9L516.5,289.2L517.3,289.0L516.9,289.9L517.1,291.1L518.0,291.8L518.5,293.2L519.3,293.3L520.0,294.1L520.8,293.7L521.3,294.3L522.5,294.4L522.3,295.2L522.3,306.9L522.5,322.0L522.5,326.0L522.8,343.8L506.7,343.9L489.0,343.9L471.7,343.8L458.9,343.5L443.2,343.1L432.5,342.7L428.4,342.5L414.1,341.9L401.9,341.3L389.6,340.6L390.5,326.6L391.1,316.6L392.1,300.4Z"/></svg></span><span><b>Kansas Tax Guide</b><small>By Manuel R. Aragon</small></span></a><nav class="nv sgn"><a href="/states/kansas">Home</a><a href="/states/kansas/income-tax">Income tax</a><a href="/states/kansas/sales-property-tax" aria-current="page"><span class=ln>Sales &amp; property</span><span class=sn>Sales</span></a><a href="/states/kansas/deadlines">Deadlines</a><a href="/states/kansas/about">About</a></nav><a class="b b1" href="https://www.amazon.com/dp/B0HVKPRMJW" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg><span>Get the book</span></a></div></header>
 <main><div class="pgh"><div class="w"><div class="pgw"><div><span class="k">Kansas Tax Guide · Sales &amp; property tax</span><h1>Sales and property tax in Kansas</h1><p class="sub">Average combined sales tax of 8.69% and an effective property tax rate of 1.21% on homes. Estimate what they cost you.</p></div><div class="pgm"><svg class="shape" aria-hidden="true" viewBox="387.7 269.9 137.2 76.1" role="img" aria-label="Outline of Kansas"><path d="M393.8,271.8L404.7,272.5L422.4,273.4L432.3,273.9L443.4,274.3L453.9,274.6L464.7,274.8L479.9,275.1L495.3,275.2L509.9,275.2L511.7,277.3L512.8,277.5L513.0,278.0L514.6,278.2L515.0,277.4L516.4,277.6L516.2,278.3L517.4,279.1L516.5,279.9L516.8,280.6L517.5,280.3L517.3,281.4L516.0,280.9L515.8,282.3L514.8,282.8L514.2,284.8L513.4,284.9L513.5,285.7L514.4,286.6L514.6,287.3L515.6,287.9L516.5,289.2L517.3,289.0L516.9,289.9L517.1,291.1L518.0,291.8L518.5,293.2L519.3,293.3L520.0,294.1L520.8,293.7L521.3,294.3L522.5,294.4L522.3,295.2L522.3,306.9L522.5,322.0L522.5,326.0L522.8,343.8L506.7,343.9L489.0,343.9L471.7,343.8L458.9,343.5L443.2,343.1L432.5,342.7L428.4,342.5L414.1,341.9L401.9,341.3L389.6,340.6L390.5,326.6L391.1,316.6L392.1,300.4Z"/></svg></div></div><div class=pgs><div><b>5.58%</b><span>top income tax rate</span></div><div><b>8.69%</b><span>average sales tax</span></div><div><b>1.21%</b><span>property tax on homes</span></div><div><b>#19</b><span>of 50 for tax competitiveness</span></div></div></div></div><section id="facts" class=""><div class="w"><div class="scw"><div><span class="k">Kansas scorecard</span><div class="sh" style="margin:0"><h2>Every Kansas tax on one card</h2><p>Kansas has a graduated income tax in 2026, from 5.2% up to 5.58%.</p></div><p class="src">Tax Foundation, 2026 rates and 2027 index. Confirm on <a href="https://www.ksrevenue.gov/" target="_blank" rel="noopener">Kansas’s official tax website</a>.</p></div><div class="sct"><div class="scr"><span>Income tax</span><b>5.2% to 5.58%</b></div><div class="scr"><span>State sales tax</span><b>6.5%</b></div><div class="scr"><span>Average sales tax with local</span><b>8.69%</b></div><div class="scr"><span>Property tax (effective)</span><b>1.21%</b></div><div class="scr"><span>Estate or inheritance tax</span><b>None</b></div><div class="scr"><span>Local income tax</span><b>None</b></div><div class="scr"><span>State return due</span><b>April 15, 2027</b></div><div class="scr"><span>Competitiveness rank (2027)</span><b>19th of 50</b></div></div></div></div></section><section id="calcp" class="alt "><div class="w"><div class="cw"><div><span class="k">Quick estimate</span><div class="sh" style="margin:0"><h2>What property tax could cost you in Kansas</h2><p>Based on Kansas’s average effective rate of 1.21%. Your bill depends on your county and assessment.</p></div><p class="disc">A rough estimate, not tax advice.</p></div>
