@@ -6,12 +6,13 @@ B='/manuel-aragon'
 AWARDS=[("Top Tax Specialist of the Year","IAOTP","2026"),("#1 Global Tax Specialist","Global Tax Leaders","2026"),("Emerging Leader","Marquis Who's Who","2025"),
  ("Honorary Doctorate in Finance","Azteca University",""),("Upcoming Entrepreneur of the Year","Dubai","2025"),("Global Power Leader","London",""),
  ("CREA Global Awards","Honoree",""),("Brainz 500 Global Awards","Honoree",""),
- ("Gold Winner","Best of Mile High","2026"),("Most Acclaimed Finance & Tax Expert of the Year","","2025"),("Leading Companies of the Year","","2026"),("Senior Contributor","Brainz Magazine","")]
+ ("Gold Winner","Best of Mile High","2026"),("Most Acclaimed Finance & Tax Expert of the Year","","2025"),("Leading Companies of the Year","","2026"),("Senior Contributor","Brainz Magazine",""),("Most Admired Companies of the Year","Business Fortune","2026")]
+AWARD_URL={"Most Admired Companies of the Year":"https://bizfortune.com/magazine/profile/aragon-tax-return-services-tax-financial-guidance"}
 LOGO_ALT={"Global Power Leader":"White Page International","Honorary Doctorate in Finance":"Universidad Azteca"}
 LOGO_PRE={"Global Power Leader"}
 LOGO_SUB={"#1 Global Tax Specialist":"2026","Global Power Leader":"London"}
 LOGO_CAP={"#1 Global Tax Specialist","Global Power Leader","Top Tax Specialist of the Year","Honorary Doctorate in Finance"}
-BADGE_IMG={"#1 Global Tax Specialist":"gtl","Global Power Leader":"wpi","Top Tax Specialist of the Year":"iaotp","Honorary Doctorate in Finance":"azteca","CREA Global Awards":"crea","Brainz 500 Global Awards":"brainz500","Emerging Leader":"marquis","Gold Winner":"milehigh","Senior Contributor":"brainz-senior","Most Acclaimed Finance & Tax Expert of the Year":"acclaimed","Leading Companies of the Year":"leading"}
+BADGE_IMG={"Most Admired Companies of the Year":"bizfortune","#1 Global Tax Specialist":"gtl","Global Power Leader":"wpi","Top Tax Specialist of the Year":"iaotp","Honorary Doctorate in Finance":"azteca","CREA Global Awards":"crea","Brainz 500 Global Awards":"brainz500","Emerging Leader":"marquis","Gold Winner":"milehigh","Senior Contributor":"brainz-senior","Most Acclaimed Finance & Tax Expert of the Year":"acclaimed","Leading Companies of the Year":"leading"}
 MAGS=[dict(t="Finance Republic",s="December 2026 · Cover story",img="mag-finance-republic.webp",u="",bg="#111",ac="#E9B93A",ft="December 2026",yr="",mh=["Finance"],hl=[]),
  dict(t='Titan Mag',s='December 2026 · Special issue',img='mag-titan-mag.webp',u='https://titanmag.org/manuel-r-aragon',bg="#222",ac="#F2C230",ft='December 2026 · Special issue',yr="",mh=[],hl=[]),
  dict(t='The Statesmen',s='December 2026 · Cover story',img='mag-the-statesmen.webp',u='https://statesmanmag.org/manuel-r-aragon',bg="#222",ac="#F2C230",ft='December 2026 · Cover story',yr="",mh=[],hl=[]),
@@ -705,12 +706,12 @@ WSL_CSS=r"""
 @media(max-width:820px){.wsl{--H:min(36svh,calc((100vw - 96px)/1.44));gap:4px}.wsl .arr{width:38px;height:38px}.aov .ph{height:min(52svh,100vw)}}
 @media(max-width:820px) and (max-height:700px){.wsl{--H:min(30svh,calc((100vw - 96px)/1.44))}}
 """
-AW3_JS="<script>(()=>{const A="+json.dumps([[t,' · '.join(x for x in (o,y) if x)] for t,o,y in AWARDS])+r""";
+AW3_JS="<script>(()=>{const A="+json.dumps([[t,' · '.join(x for x in (o,y) if x),AWARD_URL.get(t,'')] for t,o,y in AWARDS])+r""";
 const {whoosh,chime,slide,click,back}=SFX;
 const ov=document.createElement('div');ov.className='bov aov';ov.innerHTML='<button class="x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button><div class="ph"></div><div class="inf"></div>';document.body.appendChild(ov);
 let fly=null,srcEl=null,pend=null,pt=null;
 function fin(){clearTimeout(pt);if(!pend)return;const p=pend;pend=null;p.f.remove();p.e.style.visibility='';if(!fly)document.body.classList.remove('ov')}
-function pop(el,i){if(fly)return;fin();srcEl=el;const r0=el.getBoundingClientRect();ov.querySelector('.inf').innerHTML=`<div class="lb"><h3>${A[i][0]}</h3><div style="margin-top:10px;font:500 15px Inter,sans-serif;color:#6B7A93">${A[i][1]}</div></div>`;
+function pop(el,i){if(fly)return;fin();srcEl=el;const r0=el.getBoundingClientRect();ov.querySelector('.inf').innerHTML=`<div class="lb"><h3>${A[i][0]}</h3><div style="margin-top:10px;font:500 15px Inter,sans-serif;color:#6B7A93">${A[i][1]}</div>${A[i][2]?`<a href="${A[i][2]}" target="_blank" rel="noopener" style="display:inline-flex;margin-top:16px;padding:10px 16px;border-radius:var(--rad);background:var(--navy);color:#fff;font:600 14px Inter,sans-serif;text-decoration:none">Read the feature</a>`:''}</div>`;
  fly=document.createElement('div');fly.className='afly';const cl=el.cloneNode(true);cl.style.setProperty('--fw',r0.width+'px');cl.querySelector('.bx').insertAdjacentHTML('beforeend','<i class="gl"></i>');fly.appendChild(cl);
  Object.assign(fly.style,{width:r0.width+'px',height:r0.height+'px',transform:`translate(${r0.left}px,${r0.top}px)`});document.body.appendChild(fly);el.style.visibility='hidden';
  document.body.classList.add('ov');ov.classList.add('on');whoosh();
