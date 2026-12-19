@@ -6,13 +6,13 @@ B='/manuel-aragon'
 AWARDS=[("Top Tax Specialist of the Year","IAOTP","2026"),("#1 Global Tax Specialist","Global Tax Leaders","2026"),("Emerging Leader","Marquis Who's Who","2025"),
  ("Honorary Doctorate in Finance","Azteca University",""),("Upcoming Entrepreneur of the Year","Dubai","2025"),("Global Power Leader","London",""),
  ("CREA Global Awards","Honoree",""),("Brainz 500 Global Awards","Honoree",""),
- ("Gold Winner","Best of Mile High","2026"),("Most Acclaimed Finance & Tax Expert of the Year","","2025"),("Leading Companies of the Year","","2026"),("Senior Contributor","Brainz Magazine",""),("Most Admired Companies of the Year","Business Fortune","2026")]
+ ("Gold Winner","Best of Mile High","2026"),("Most Acclaimed Finance & Tax Expert of the Year","","2025"),("Leading Companies of the Year","","2026"),("Senior Contributor","Brainz Magazine",""),("Most Admired Companies of the Year","Business Fortune","2026"),("London Executive Top 50","Official List","")]
 AWARD_URL={"Most Admired Companies of the Year":"https://bizfortune.com/magazine/profile/aragon-tax-return-services-tax-financial-guidance"}
 LOGO_ALT={"Global Power Leader":"White Page International","Honorary Doctorate in Finance":"Universidad Azteca"}
 LOGO_PRE={"Global Power Leader"}
 LOGO_SUB={"#1 Global Tax Specialist":"2026","Global Power Leader":"London"}
 LOGO_CAP={"#1 Global Tax Specialist","Global Power Leader","Top Tax Specialist of the Year","Honorary Doctorate in Finance"}
-BADGE_IMG={"Most Admired Companies of the Year":"bizfortune","#1 Global Tax Specialist":"gtl","Global Power Leader":"wpi","Top Tax Specialist of the Year":"iaotp","Honorary Doctorate in Finance":"azteca","CREA Global Awards":"crea","Brainz 500 Global Awards":"brainz500","Emerging Leader":"marquis","Gold Winner":"milehigh","Senior Contributor":"brainz-senior","Most Acclaimed Finance & Tax Expert of the Year":"acclaimed","Leading Companies of the Year":"leading"}
+BADGE_IMG={"London Executive Top 50":"le50","Most Admired Companies of the Year":"bizfortune","#1 Global Tax Specialist":"gtl","Global Power Leader":"wpi","Top Tax Specialist of the Year":"iaotp","Honorary Doctorate in Finance":"azteca","CREA Global Awards":"crea","Brainz 500 Global Awards":"brainz500","Emerging Leader":"marquis","Gold Winner":"milehigh","Senior Contributor":"brainz-senior","Most Acclaimed Finance & Tax Expert of the Year":"acclaimed","Leading Companies of the Year":"leading"}
 MAGS=[dict(t="Finance Republic",s="December 2026 · Cover story",img="mag-finance-republic.webp",u="",bg="#111",ac="#E9B93A",ft="December 2026",yr="",mh=["Finance"],hl=[]),
  dict(t='Titan Mag',s='December 2026 · Special issue',img='mag-titan-mag.webp',u='https://titanmag.org/manuel-r-aragon',bg="#222",ac="#F2C230",ft='December 2026 · Special issue',yr="",mh=[],hl=[]),
  dict(t='The Statesmen',s='December 2026 · Cover story',img='mag-the-statesmen.webp',u='https://statesmanmag.org/manuel-r-aragon',bg="#222",ac="#F2C230",ft='December 2026 · Cover story',yr="",mh=[],hl=[]),
